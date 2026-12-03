@@ -1,0 +1,55 @@
+# Danh mục Tài nguyên Thực nghiệm (Kaggle Datasets, Notebooks & Results)
+
+Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets**, **Model Checkpoints**, **Kaggle Notebooks** và **Artifacts Kết quả** của dự án. Do giới hạn dung lượng của GitHub (< 100 MB/file), toàn bộ dữ liệu `.parquet` và trọng số `.safetensors` được lưu trữ công khai trên **Kaggle Datasets** và khai báo cấu trúc máy đọc tại [configs/artifacts_manifest.json](../../configs/artifacts_manifest.json).
+
+---
+
+## 1. Kaggle Datasets — Dữ liệu & Checkpoints Giai đoạn 1 (Baseline)
+
+| Tài nguyên | Kaggle Slug & Liên kết | Đường dẫn Mount trên Kaggle | Người phụ trách | Ghi chú kỹ thuật & Checksum |
+|---|---|---|---|---|
+| **Prepared Dataset** (`Dolly-15k`, `OASST1`, `WikiText PTX`, `Test sets`) | [`quctrnhu/dataset-instructgpt`](https://www.kaggle.com/datasets/quctrnhu/dataset-instructgpt) | `/kaggle/input/datasets/quctrnhu/dataset-instructgpt/prepared_instructgpt` | Trần Hữu Quốc | SFT `8,000 / 800 / 800`; PTX `1,800` train + `200` holdout zero-leakage; Test `300` mẫu (`tests/test.parquet`) |
+| **Stage 1 — SFT LoRA Adapter** | [`tanbrando/rlhf-instructgpt-rs-sft`](https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-sft) *(mirror: [`rnvnnht/sft-output`](https://www.kaggle.com/datasets/rnvnnht/sft-output))* | `/kaggle/input/datasets/tanbrando/rlhf-instructgpt-rs-sft/instructgpt_sft_experiment/checkpoints/best_lora_adapter` | Trần Hữu Quốc *(lưu trữ: Tấn)* | Best checkpoint Epoch 1 (Step 1000, `eval_loss = 1.7578`), SHA256 prefix `5943534efd7a` |
+| **Stage 2 — Reward Model (RM)** | [`tanbrando/rlhf-instructgpt-rs-rm`](https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-rm) | `/kaggle/input/datasets/tanbrando/rlhf-instructgpt-rs-rm/oasst1_pythia_rm` | Trần Văn Nhật *(lưu trữ: Tấn)* | `best_rm_adapter` + `reward_head.safetensors`; test `prompt_acc = 67.41%` |
+| **Stage 3 — PPO Pure ($\gamma = 0.0$)** | [`tanbrando/rlhf-instructgpt-rs-ppo-pure`](https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-ppo-pure) | `/kaggle/input/datasets/tanbrando/rlhf-instructgpt-rs-ppo-pure/ppo_pure_final` | Nguyễn Minh Tấn | 250 PPO steps, Adaptive KL (`beta_final = 0.0529`), kèm `ppo_pure_training_log.jsonl` |
+| **Stage 3 — PPO-ptx ($\gamma = 0.05$)** | [`tanbrando/rlhf-instructgpt-rs-ppo-ptx`](https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-ppo-ptx) | `/kaggle/input/datasets/tanbrando/rlhf-instructgpt-rs-ppo-ptx/ppo_ptx_final` | Nguyễn Minh Tấn | 250 PPO steps, `ptx_coef = 0.05`, kèm `ppo_ptx_training_log.jsonl` |
+
+---
+
+## 2. Kaggle Datasets — Checkpoints Giai đoạn 2 (Đang mở rộng)
+
+| Tài nguyên | Cấu hình chính | Người phụ trách | Kaggle Slug & Liên kết | Trạng thái |
+|---|---|---|---|---|
+| **PPO-ptx ($\gamma = 0.01$)** | `ptx_coef = 0.01`, 250 steps, `seed = 42` | Trần Hữu Quốc | *(Cập nhật sau khi xuất bản Public trên Kaggle)* | Planned |
+| **PPO-ptx ($\gamma = 0.20$)** | `ptx_coef = 0.20`, 250 steps, `seed = 42` | Trần Hữu Quốc | *(Cập nhật sau khi xuất bản Public trên Kaggle)* | Planned |
+| **PPO-ptx ($\gamma = 0.50$)** | `ptx_coef = 0.50`, 250 steps, `seed = 42` | Trần Hữu Quốc | *(Cập nhật sau khi xuất bản Public trên Kaggle)* | Planned |
+| **Length-Controlled PPO-ptx (`LC-PPO-ptx`)** | `ptx_coef = 0.05`, Soft Band `[30, 90]`, $\lambda_{\text{short}}=0.015$, $\lambda_{\text{long}}=0.010$ | Trần Văn Nhật | *(Cập nhật sau khi xuất bản Public trên Kaggle)* | Planned |
+
+---
+
+## 3. Danh mục Notebooks (Local Repository ↔ Kaggle Notebooks)
+
+| Giai đoạn | File trong Repository | Mục đích | Người phụ trách | Link Kaggle Notebook công khai |
+|---|---|---|---|---|
+| Stage 1 (SFT) | [01_train_sft.ipynb](../../notebooks/baseline/01_train_sft.ipynb) | Huấn luyện & đánh giá SFT trên Dolly-15k (800 mẫu test) | Trần Hữu Quốc | *(Cập nhật URL Kaggle Notebook)* |
+| Stage 2 (RM) | [02_train_rm.ipynb](../../notebooks/baseline/02_train_rm.ipynb) | Huấn luyện Reward Model Listwise Ranking trên OASST1 | Trần Văn Nhật | *(Cập nhật URL Kaggle Notebook)* |
+| Stage 3 (PPO Pure) | [03_train_ppo_pure.ipynb](../../notebooks/baseline/03_train_ppo_pure.ipynb) / [executed_ppo_pure_kaggle.ipynb](../../notebooks/baseline/executed_ppo_pure_kaggle.ipynb) | Huấn luyện PPO thuần ($\gamma = 0$) kèm bản chạy thật trên Kaggle | Nguyễn Minh Tấn | *(Cập nhật URL Kaggle Notebook)* |
+| Stage 3 (PPO-ptx) | [03_train_ppo_ptx.ipynb](../../notebooks/baseline/03_train_ppo_ptx.ipynb) / [executed_ppo_ptx_kaggle.ipynb](../../notebooks/baseline/executed_ppo_ptx_kaggle.ipynb) | Huấn luyện PPO-ptx ($\gamma = 0.05$) kèm bản chạy thật trên Kaggle | Nguyễn Minh Tấn | *(Cập nhật URL Kaggle Notebook)* |
+| Stage 4 (Eval 5-Pass) | [04_eval_and_visualize.ipynb](../../notebooks/baseline/04_eval_and_visualize.ipynb) / [executed_eval_kaggle.ipynb](../../notebooks/baseline/executed_eval_kaggle.ipynb) | Đánh giá 5-Pass, tính Alignment Tax & xuất 5 biểu đồ 300 DPI | Nguyễn Minh Tấn | *(Cập nhật URL Kaggle Notebook)* |
+| Extended ($\gamma$-Sweep) | `notebooks/extended/03c_gamma_sweep.ipynb` | Quét hệ số $\gamma \in \{0.01, 0.2, 0.5\}$ | Trần Hữu Quốc | *(Cập nhật sau khi chạy)* |
+| Extended (`LC-PPO-ptx`) | `notebooks/extended/03b_train_lc_ppo_ptx.ipynb` | Huấn luyện Length-Controlled PPO-ptx (Soft Band Penalty) | Trần Văn Nhật | *(Cập nhật sau khi chạy)* |
+| Extended (Unified Eval) | `notebooks/extended/04b_eval_unified.ipynb` | Đánh giá hợp nhất toàn bộ biến thể + TruthfulQA | Trần Hữu Quốc | *(Cập nhật sau khi chạy)* |
+
+---
+
+## 4. Danh mục Artifacts Kết quả (Results & Figures)
+
+| File kết quả trong Repository | Nội dung | Trạng thái |
+|---|---|---|
+| [results/baseline/metrics_summary.json](../../results/baseline/metrics_summary.json) | Toàn bộ chỉ số đánh giá 5-Pass Giai đoạn 1 (Mean Reward, Win/Tie/Lose, WikiText PPL, Alignment Tax, Length Correlation) | **Sẵn sàng** |
+| `results/gamma_sweep_summary.json` | Bảng số liệu đường cong Pareto đánh đổi Win-rate/Reward vs WikiText PPL theo $\gamma$ | Planned (WP2-A) |
+| `results/truthfulqa_summary.json` | Điểm TruthfulQA MC1/MC2 cho toàn bộ mô hình | Planned (WP2-A) |
+| `results/llm_judge_results.jsonl` | Log chấm cặp Position-Swapped bằng Gemini 2.5 Flash | Planned (WP2-A) |
+| `results/human_eval_summary.json` | Kết quả Blind Human Evaluation 50 mẫu & Fleiss' $\kappa$ | Planned (WP2-B) |
+| `results/benchmark_full_300.csv` | Bảng phản hồi chi tiết 300 mẫu của tất cả mô hình (dùng cho phân tích & Demo Offline Fallback) | Planned (WP2-A) |
+| `results/figures/*.png` | Tập biểu đồ chuẩn công bố 300 DPI phục vụ báo cáo IMRaD và Slide | Planned (WP2-A) |
