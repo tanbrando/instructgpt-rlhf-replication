@@ -8,8 +8,8 @@ Tài liệu tổng hợp đóng góp đã hoàn thành ở **Giai đoạn 1 (Bas
 
 | Thành viên | Hạng mục đã hoàn thành | Artifacts & Kết quả chính |
 |---|---|---|
-| **Trần Hữu Quốc** | Chuẩn bị & chuẩn hóa dữ liệu mở (`prepared_instructgpt`: Dolly-15k SFT, OASST1 RM, WikiText PTX zero-leakage, tập Test); triển khai và huấn luyện **Stage 1: Supervised Fine-Tuning (SFT)** (`Pythia-1.4B` + LoRA) | Dataset Kaggle `quctrnhu/dataset-instructgpt`, Notebook `01_train_sft.ipynb`, Checkpoint `best_lora_adapter` (Step 1000, ROUGE-L tăng từ `0.0816` → `0.3003`, `+268.01%`) |
-| **Trần Văn Nhật** | Triển khai và huấn luyện **Stage 2: Reward Model (RM)** với Listwise/Pairwise Ranking Loss trên OASST1, khởi tạo trực tiếp từ SFT adapter | Notebook `02_train_rm.ipynb`, Checkpoint `oasst1_pythia_rm` (`prompt_accuracy = 67.41%`, `pair_accuracy = 66.93%` trên 415 prompt test) |
+| **Trần Hữu Quốc** | Chuẩn bị & chuẩn hóa dữ liệu mở (`prepared_instructgpt`: Dolly-15k SFT, OASST1 RM, WikiText PTX zero-leakage, tập Test); triển khai và huấn luyện **Stage 1: Supervised Fine-Tuning (SFT)** (`Pythia-1.4B` + LoRA) | Dataset Kaggle `quctrnhu/dataset-instructgpt`, Notebook `01_train_sft_executed.ipynb`, Checkpoint `best_lora_adapter` (Step 1000, ROUGE-L tăng từ `0.0816` → `0.3003`, `+268.01%`) |
+| **Trần Văn Nhật** | Triển khai và huấn luyện **Stage 2: Reward Model (RM)** với Listwise/Pairwise Ranking Loss trên OASST1, khởi tạo trực tiếp từ SFT adapter | Notebook `02_train_rm_executed.ipynb`, Checkpoint `oasst1_pythia_rm` (`prompt_accuracy = 67.41%`, `pair_accuracy = 66.93%` trên 415 prompt test) |
 | **Nguyễn Minh Tấn** | Triển khai **Stage 3: PPO thuần ($\gamma=0$)**, **PPO-ptx ($\gamma=0.05$)** (GAE, Adaptive KL, PTX mix), xây dựng **Stage 4: Pipeline Đánh giá 5-Pass**, đo **Alignment Tax** và bộ kiểm thử tự động trên CPU | Scripts `src/train_ppo_ptx.py`, `src/eval_and_visualize.py`, bộ test `tests/test_pipeline_baseline.py` (24/24 pass), Checkpoints `ppo_pure_final` & `ppo_ptx_final` (phục hồi **98.42%** Alignment Tax trên WikiText PPL) |
 
 ---

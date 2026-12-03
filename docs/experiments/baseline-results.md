@@ -6,7 +6,7 @@ Tài liệu tổng hợp toàn bộ số liệu đã xác thực từ 4 giai đo
 
 ## 1. Stage 1 — Supervised Fine-Tuning (SFT trên Dolly-15k)
 
-- **Người thực hiện**: Trần Hữu Quốc ([01_train_sft.ipynb](../../notebooks/baseline/01_train_sft.ipynb))
+- **Người thực hiện**: Trần Hữu Quốc ([01_train_sft_executed.ipynb](../../notebooks/baseline/01_train_sft_executed.ipynb))
 - **Thiết lập**: `8,000` mẫu train / `800` mẫu validation / `800` mẫu test, LoRA (`fp32` adapter trên backbone `fp16`), Effective Batch Size = `8`, `adamw_bnb_8bit`, 2 epochs (`2,000` steps, `5,201s`, Peak VRAM `4.03 GiB`).
 - **Best Checkpoint**: Step `1000` (Epoch 1.0, `eval_loss = 1.7578`) — ghi nhận hiện tượng **SFT Overfitting nhẹ** sau Epoch 1 khi validation token-mean loss tăng nhẹ từ `1.8518` → `1.8536`, tương đồng xu hướng quan sát trong *Ouyang et al. (2022)*.
 
@@ -25,7 +25,7 @@ Tài liệu tổng hợp toàn bộ số liệu đã xác thực từ 4 giai đo
 
 ## 2. Stage 2 — Reward Model (RM trên OASST1)
 
-- **Người thực hiện**: Trần Văn Nhật ([02_train_rm.ipynb](../../notebooks/baseline/02_train_rm.ipynb))
+- **Người thực hiện**: Trần Văn Nhật ([02_train_rm_executed.ipynb](../../notebooks/baseline/02_train_rm_executed.ipynb))
 - **Thiết lập**: Khởi tạo từ SFT LoRA adapter (`SHA256: 5943534efd7a...`), gắn RM LoRA + scalar reward head (`6,293,504` trainable parameters), huấn luyện 1 epoch (`869` steps) bằng Listwise/Pairwise Ranking Loss trên `OASST1`.
 - **Kết quả**:
   - **Validation (`852` prompts @ step 869)**: `loss = 0.6109`, `prompt_accuracy = 67.31%`, `pair_accuracy = 67.99%`.
@@ -37,7 +37,7 @@ Tài liệu tổng hợp toàn bộ số liệu đã xác thực từ 4 giai đo
 
 ## 3. Stage 3 & 4 — PPO Pure vs PPO-ptx & Đo Alignment Tax
 
-- **Người thực hiện**: Nguyễn Minh Tấn ([executed_ppo_pure_kaggle.ipynb](../../notebooks/baseline/executed_ppo_pure_kaggle.ipynb), [executed_ppo_ptx_kaggle.ipynb](../../notebooks/baseline/executed_ppo_ptx_kaggle.ipynb), [executed_eval_kaggle.ipynb](../../notebooks/baseline/executed_eval_kaggle.ipynb))
+- **Người thực hiện**: Nguyễn Minh Tấn ([03_train_ppo_pure_executed.ipynb](../../notebooks/baseline/03_train_ppo_pure_executed.ipynb), [03_train_ppo_ptx_executed.ipynb](../../notebooks/baseline/03_train_ppo_ptx_executed.ipynb), [04_eval_and_visualize_executed.ipynb](../../notebooks/baseline/04_eval_and_visualize_executed.ipynb))
 - **Thiết lập PPO**: `250` steps, Rollout Batch Size = `16`, Adaptive KL (`beta_init = 0.05`, `kl_target = 6.0`), Reward Centering trừ `reward_bias = -2.7095` (mean RM trên 200 demonstration validation), PTX pretraining mix tách **zero-leakage** (`1,800` đoạn train PTX, giữ riêng `200` đoạn cuối tính WikiText PPL trên `31,195` tokens).
 
 ### 3.1. Bảng Tổng hợp Hiệu năng & Alignment Tax (`300` mẫu Test + `200` đoạn WikiText Holdout)
