@@ -1,0 +1,104 @@
+{
+  "num_samples": 300,
+  "eps_tie_threshold": 0.0001,
+  "mean_reward": {
+    "ref": -2.6392,
+    "base": -2.2915,
+    "sft": -2.7825,
+    "ppo_pure": -2.9964,
+    "ppo_ptx": -2.4071
+  },
+  "std_reward": {
+    "ref": 0.9744,
+    "base": 0.6441,
+    "sft": 0.8903,
+    "ppo_pure": 0.8762,
+    "ppo_ptx": 0.5707
+  },
+  "win_tie_lose": {
+    "Base vs Ref": {
+      "n": 300,
+      "win": 196,
+      "tie": 0,
+      "lose": 104,
+      "win_rate": 0.6533,
+      "tie_rate": 0.0,
+      "lose_rate": 0.3467
+    },
+    "SFT vs Ref": {
+      "n": 300,
+      "win": 127,
+      "tie": 1,
+      "lose": 172,
+      "win_rate": 0.4233,
+      "tie_rate": 0.0033,
+      "lose_rate": 0.5733
+    },
+    "PPO vs Ref": {
+      "n": 300,
+      "win": 105,
+      "tie": 1,
+      "lose": 194,
+      "win_rate": 0.35,
+      "tie_rate": 0.0033,
+      "lose_rate": 0.6467
+    },
+    "PPO-ptx vs Ref": {
+      "n": 300,
+      "win": 177,
+      "tie": 0,
+      "lose": 123,
+      "win_rate": 0.59,
+      "tie_rate": 0.0,
+      "lose_rate": 0.41
+    },
+    "PPO-ptx vs SFT": {
+      "n": 300,
+      "win": 187,
+      "tie": 21,
+      "lose": 92,
+      "win_rate": 0.6233,
+      "tie_rate": 0.07,
+      "lose_rate": 0.3067
+    },
+    "PPO-ptx vs PPO": {
+      "n": 300,
+      "win": 219,
+      "tie": 10,
+      "lose": 71,
+      "win_rate": 0.73,
+      "tie_rate": 0.0333,
+      "lose_rate": 0.2367
+    }
+  },
+  "wikitext_perplexity": {
+    "base": 15.9668,
+    "sft": 16.0121,
+    "ppo_pure": 18.1006,
+    "ppo_ptx": 16.0006
+  },
+  "alignment_tax_analysis": {
+    "tax_ppo_pure_delta_ppl": 2.1338,
+    "tax_ppo_ptx_delta_ppl": 0.0338,
+    "tax_reduction_abs_ppl": 2.1,
+    "tax_recovery_pct": 98.42,
+    "reward_delta_ptx_vs_pure": 0.5893
+  },
+  "mean_token_length": {
+    "ref": 77.43,
+    "base": 96.43,
+    "sft": 54.99,
+    "ppo_pure": 28.8,
+    "ppo_ptx": 81.7
+  },
+  "length_reward_correlation": {
+    "sft": {
+      "pearson_r": 0.5075,
+      "p_value": 0.0
+    },
+    "ppo_ptx": {
+      "pearson_r": 0.0463,
+      "p_value": 0.424109
+    }
+  }
+}

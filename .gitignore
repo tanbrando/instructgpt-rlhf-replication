@@ -1,0 +1,43 @@
+# === Superpowers & Agent Scratch ===
+docs/superpowers/
+.superpowers/
+**/superpowers/
+
+# === Model Weights, Checkpoints & Large Datasets (Hosted on Kaggle Datasets) ===
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.parquet
+*.arrow
+*.h5
+*.zip
+*.tar.gz
+*.7z
+
+# === Secrets & Environment ===
+.env
+.env.local
+.env.*.local
+kaggle.json
+
+# === Python & Jupyter ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.cache/
+
+# === Office Temp Files & Local Packaging ===
+~$*.docx
+~$*.pptx
+submission/
+.DS_Store
+Thumbs.db

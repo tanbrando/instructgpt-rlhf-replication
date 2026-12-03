@@ -1,0 +1,79 @@
+{
+  "project": "instructgpt-rlhf-replication",
+  "base_model": "EleutherAI/pythia-1.4b",
+  "kaggle_datasets": {
+    "prepared_dataset": {
+      "slug": "quctrnhu/dataset-instructgpt",
+      "url": "https://www.kaggle.com/datasets/quctrnhu/dataset-instructgpt",
+      "kaggle_mount": "/kaggle/input/datasets/quctrnhu/dataset-instructgpt/prepared_instructgpt",
+      "owner": "Trần Hữu Quốc",
+      "description": "Preprocessed Dolly-15k (SFT 8k/800/800), OASST1 (RM), WikiText PTX (1800 train + 200 zero-leakage holdout), and 300-sample evaluation test set"
+    },
+    "sft_adapter": {
+      "slug": "tanbrando/rlhf-instructgpt-rs-sft",
+      "url": "https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-sft",
+      "mirror_slug": "rnvnnht/sft-output",
+      "kaggle_mount": "/kaggle/input/datasets/tanbrando/rlhf-instructgpt-rs-sft/instructgpt_sft_experiment/checkpoints/best_lora_adapter",
+      "owner": "Trần Hữu Quốc (archived by Nguyễn Minh Tấn)",
+      "sha256_prefix": "5943534efd7a",
+      "description": "Stage 1 SFT best LoRA adapter (Epoch 1, Step 1000, eval_loss=1.7578)"
+    },
+    "reward_model": {
+      "slug": "tanbrando/rlhf-instructgpt-rs-rm",
+      "url": "https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-rm",
+      "kaggle_mount": "/kaggle/input/datasets/tanbrando/rlhf-instructgpt-rs-rm/oasst1_pythia_rm",
+      "owner": "Trần Văn Nhật (archived by Nguyễn Minh Tấn)",
+      "description": "Stage 2 OASST1 Reward Model (RM LoRA adapter + scalar reward_head.safetensors, test prompt_acc=67.41%)"
+    },
+    "ppo_pure_baseline": {
+      "slug": "tanbrando/rlhf-instructgpt-rs-ppo-pure",
+      "url": "https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-ppo-pure",
+      "kaggle_mount": "/kaggle/input/datasets/tanbrando/rlhf-instructgpt-rs-ppo-pure/ppo_pure_final",
+      "owner": "Nguyễn Minh Tấn",
+      "ptx_coef": 0.0,
+      "description": "Stage 3 Baseline PPO Pure checkpoint (gamma=0.0, 250 steps)"
+    },
+    "ppo_ptx_baseline": {
+      "slug": "tanbrando/rlhf-instructgpt-rs-ppo-ptx",
+      "url": "https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-ppo-ptx",
+      "kaggle_mount": "/kaggle/input/datasets/tanbrando/rlhf-instructgpt-rs-ppo-ptx/ppo_ptx_final",
+      "owner": "Nguyễn Minh Tấn",
+      "ptx_coef": 0.05,
+      "description": "Stage 3 Baseline PPO-ptx checkpoint (gamma=0.05, 250 steps)"
+    }
+  },
+  "extended_checkpoints_planned": {
+    "ppo_ptx_g001": {
+      "slug": "TBD",
+      "owner": "Trần Hữu Quốc",
+      "ptx_coef": 0.01,
+      "status": "planned"
+    },
+    "ppo_ptx_g020": {
+      "slug": "TBD",
+      "owner": "Trần Hữu Quốc",
+      "ptx_coef": 0.2,
+      "status": "planned"
+    },
+    "ppo_ptx_g050": {
+      "slug": "TBD",
+      "owner": "Trần Hữu Quốc",
+      "ptx_coef": 0.5,
+      "status": "planned"
+    },
+    "lc_ppo_ptx": {
+      "slug": "TBD",
+      "owner": "Trần Văn Nhật",
+      "ptx_coef": 0.05,
+      "length_control": {
+        "type": "soft_band_penalty",
+        "min_len": 30,
+        "max_len": 90,
+        "short_coef": 0.015,
+        "long_coef": 0.01,
+        "max_penalty": 0.75
+      },
+      "status": "planned"
+    }
+  }
+}
