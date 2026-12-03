@@ -71,7 +71,11 @@ Mỗi cặp mô hình $(M_1, M_2)$ trên cùng prompt $x$ được chấm **2 l�
 
 ## 5. Đánh giá Mù bởi Con người — Blind Human Evaluation & Fleiss' $\kappa$ (RQ2)
 
-- **Kích thước mẫu**: `50` prompt lấy mẫu ngẫu nhiên có cố định `seed = 42` từ `results/benchmark_full_300.csv`.
+- **Kích thước mẫu & Cặp đối chiếu trọng tâm**:
+  - Lấy mẫu ngẫu nhiên `50` prompt (cố định `seed = 42`, phân tầng đều theo danh mục tác vụ) từ `results/benchmark_full_300.csv`.
+  - Thực hiện chấm mù trên **2 cặp đối chiếu cốt lõi** (mỗi cặp 50 mẫu, có thể chia 25+25 nếu cần gọn thời gian chấm, nhưng ưu tiên đủ 50 mẫu/cặp để ước lượng độ tin cậy tốt):
+    1. **`PPO-ptx` vs `Base`** (kiểm chứng trực tiếp bằng con người xem nghịch lý RM `Base > PPO-ptx` có bị đảo ngược hay không).
+    2. **`LC-PPO-ptx` vs `PPO-ptx`** (đánh giá chất lượng trực giác của cải tiến Soft Band Length Penalty).
 - **Cơ chế chấm mù (Double-Blind Export)**:
   - Loại bỏ toàn bộ tên cột mô hình (`base`, `sft`, `ppo_pure`, `ppo_ptx`, `lc_ppo_ptx`) khỏi file CSV phân phát cho 3 thành viên.
   - Tráo ngẫu nhiên vị trí `Response_A` / `Response_B` với xác suất `50%` và lưu ánh xạ giải mã riêng tại `human_eval_key.json`.

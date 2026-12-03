@@ -1,7 +1,7 @@
 # Bảng Đặc tả Công việc — Nguyễn Minh Tấn
 
 - **Vai trò Giai đoạn 1 (Đã hoàn thành)**: Triển khai **Stage 3: PPO thuần ($\gamma=0$)**, **PPO-ptx ($\gamma=0.05$)**, xây dựng **Stage 4: Pipeline Đánh giá 5-Pass & Alignment Tax** (phục hồi `98.42%` Alignment Tax trên WikiText PPL), và bộ kiểm thử tự động 24 test cases.
-- **Vai trò Giai đoạn 2**: Phụ trách **Quản trị Repository, Hệ thống Tài liệu Kỹ thuật, Chủ biên Báo cáo Khoa học (IMRaD), Thiết kế Slide Trình bày & Kiểm thử Đóng gói** (WP0, WP3-B, WP4).
+- **Vai trò Giai đoạn 2**: Phụ trách **Quản trị Repository, Hệ thống Tài liệu Kỹ thuật, Chủ biên Báo cáo Khoa học (IMRaD), Thiết kế Slide Trình bày & Kiểm thử Đóng gói** (WP0, WP3.2, WP4).
 - **Nhánh Git đề xuất**: `main` (review & merge PR từ các thành viên), `docs/imrad-and-slides`.
 
 ---

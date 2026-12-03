@@ -19,19 +19,28 @@ Khi tạo hoặc nhân bản notebook trên Kaggle:
 
 ## 2. Chạy Huấn luyện Biến thể Mở rộng
 
+Trước khi chạy các script trong `src/`, clone repository vào `/kaggle/working`:
+
+```bash
+!git clone https://github.com/tanbrando/instructgpt-rlhf-replication.git /kaggle/working/repo
+%cd /kaggle/working/repo
+```
+
 Các script trong `src/train_ppo_ptx.py` tự động dò toàn bộ đường dẫn trong `/kaggle/input/datasets/...` (không cần sửa cứng đường dẫn thủ công).
 
 ### 2.1. Chạy Quét Hệ số PTX ($\gamma$-Sweep)
+> **Lưu ý quan trọng về `--work-dir`**: Ở bản baseline `src/train_ppo_ptx.py`, hàm `resolve_variant_name(ptx_coef)` ánh xạ mọi `ptx_coef > 0` thành tên biến thể `"ppo_ptx"`. Do đó, **bắt buộc truyền `--work-dir` riêng cho từng mốc $\gamma$** (tránh ghi đè `ppo_ptx_final/` và `ppo_ptx_training_log.jsonl`), rồi đổi tên thư mục thành `ppo_ptx_g001`, `ppo_ptx_g020`, `ppo_ptx_g050` trước khi xuất bản Kaggle Dataset (hoặc chạy trên 3 phiên notebook độc lập).
+
 Chạy từng mốc $\gamma \in \{0.01, 0.2, 0.5\}$ (~75–85 phút/lần trên Tesla T4):
 
 ```bash
-python src/train_ppo_ptx.py --ptx-coef 0.01 --max-steps 250
-python src/train_ppo_ptx.py --ptx-coef 0.20 --max-steps 250
-python src/train_ppo_ptx.py --ptx-coef 0.50 --max-steps 250
+python src/train_ppo_ptx.py --ptx-coef 0.01 --max-steps 250 --work-dir /kaggle/working/run_g001
+python src/train_ppo_ptx.py --ptx-coef 0.20 --max-steps 250 --work-dir /kaggle/working/run_g020
+python src/train_ppo_ptx.py --ptx-coef 0.50 --max-steps 250 --work-dir /kaggle/working/run_g050
 ```
 
 ### 2.2. Chạy Length-Controlled PPO-ptx (`LC-PPO-ptx`)
-Sau khi cài đặt cờ `--length-control` theo đặc tả [nhat-length-control-and-demo.md](../project/specs/nhat-length-control-and-demo.md):
+> **Điều kiện tiên quyết**: Chỉ chạy lệnh bên dưới **sau khi hạng mục `N1` đã được merge** vào `src/train_ppo_ptx.py` (vì bản baseline dùng `parse_known_args()` sẽ âm thầm bỏ qua cờ `--length-control` nếu chưa được cài đặt).
 
 ```bash
 python src/train_ppo_ptx.py \
@@ -42,7 +51,8 @@ python src/train_ppo_ptx.py \
   --lc-short-coef 0.015 \
   --lc-long-coef 0.010 \
   --lc-max-penalty 0.75 \
-  --max-steps 250
+  --max-steps 250 \
+  --work-dir /kaggle/working/run_lc_ppo_ptx
 ```
 
 ---

@@ -47,9 +47,10 @@ Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets*
 | File kết quả trong Repository | Nội dung | Trạng thái |
 |---|---|---|
 | [results/baseline/metrics_summary.json](../../results/baseline/metrics_summary.json) | Toàn bộ chỉ số đánh giá 5-Pass Giai đoạn 1 (Mean Reward, Win/Tie/Lose, WikiText PPL, Alignment Tax, Length Correlation) | **Sẵn sàng** |
-| `results/gamma_sweep_summary.json` | Bảng số liệu đường cong Pareto đánh đổi Win-rate/Reward vs WikiText PPL theo $\gamma$ | Planned (WP2-A) |
-| `results/truthfulqa_summary.json` | Điểm TruthfulQA MC1/MC2 cho toàn bộ mô hình | Planned (WP2-A) |
-| `results/llm_judge_results.jsonl` | Log chấm cặp Position-Swapped bằng Gemini 2.5 Flash | Planned (WP2-A) |
-| `results/human_eval_summary.json` | Kết quả Blind Human Evaluation 50 mẫu & Fleiss' $\kappa$ | Planned (WP2-B) |
-| `results/benchmark_full_300.csv` | Bảng phản hồi chi tiết 300 mẫu của tất cả mô hình (dùng cho phân tích & Demo Offline Fallback) | Planned (WP2-A) |
-| `results/figures/*.png` | Tập biểu đồ chuẩn công bố 300 DPI phục vụ báo cáo IMRaD và Slide | Planned (WP2-A) |
+| `results/metrics_summary.json` | Bảng tổng hợp chỉ số hợp nhất cho toàn bộ mô hình (Baseline + $\gamma$-Sweep + `LC-PPO-ptx`) | Planned (WP2.1) |
+| `results/gamma_sweep_summary.json` | Bảng số liệu đường cong Pareto đánh đổi Win-rate/Reward vs WikiText PPL theo $\gamma$ | Planned (WP2.1) |
+| `results/truthfulqa_summary.json` | Điểm TruthfulQA MC1/MC2 cho toàn bộ mô hình | Planned (WP2.1) |
+| `results/llm_judge_results.jsonl` | Log chấm cặp Position-Swapped bằng Gemini 2.5 Flash | Planned (WP2.1) |
+| `results/human_eval_summary.json` | Kết quả Blind Human Evaluation 50 mẫu/cặp & Fleiss' $\kappa$ | Planned (WP2.2) |
+| `results/benchmark_full_300.csv` | Bảng phản hồi chi tiết 300 mẫu của tất cả mô hình (dùng cho phân tích & Demo Offline Fallback) | Planned (WP2.1) |
+| `results/figures/*.png` | Tập biểu đồ chuẩn công bố 300 DPI phục vụ báo cáo IMRaD và Slide | Planned (WP2.1) |

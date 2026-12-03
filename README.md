@@ -33,10 +33,11 @@ instructgpt-rlhf-replication/
 ```bash
 # 1. Cài đặt môi trường cục bộ & kiểm thử pipeline (không cần GPU)
 pip install -r requirements.txt
+pip install torch --index-url https://download.pytorch.org/whl/cpu   # để chạy đủ 24/24 tests gồm toán PPO
 python -m unittest discover -s tests -v
 
 # 2. Cấu hình biến môi trường (Gemini API / Modal Endpoint)
-cp .env.example .env
+Copy-Item .env.example .env   # Windows PowerShell (Linux/macOS: cp .env.example .env)
 ```
 
 Chi tiết chạy huấn luyện trên Kaggle T4 xem tại [docs/guides/kaggle-deployment.md](docs/guides/kaggle-deployment.md).

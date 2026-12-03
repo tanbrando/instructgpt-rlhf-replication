@@ -1,7 +1,7 @@
 # Bảng Đặc tả Công việc — Trần Văn Nhật
 
 - **Vai trò Giai đoạn 1 (Đã hoàn thành)**: Triển khai & huấn luyện **Stage 2: Reward Model (RM)** theo Listwise/Pairwise Ranking Loss trên OASST1 (`02_train_rm.ipynb`, `prompt_accuracy = 67.41%`, `pair_accuracy = 66.93%`).
-- **Vai trò Giai đoạn 2**: Phụ trách **Cụm Cải tiến Kiểm soát Độ dài (`LC-PPO-ptx` với Soft Band Length Penalty)** và **Ứng dụng Demo Trực tuyến (Modal + Gradio)** (WP1-B, WP3-A).
+- **Vai trò Giai đoạn 2**: Phụ trách **Cụm Cải tiến Kiểm soát Độ dài (`LC-PPO-ptx` với Soft Band Length Penalty)** và **Ứng dụng Demo Trực tuyến (Modal + Gradio)** (WP1.2, WP3.1).
 - **Nhánh Git đề xuất**: `feat/lc-ppo-ptx` và `feat/modal-gradio-demo`.
 
 ---

@@ -18,6 +18,9 @@ python -m venv .venv
 
 # Cài đặt thư viện phụ thuộc cục bộ
 pip install -r requirements.txt
+
+# Cài thêm PyTorch CPU wheel để chạy đầy đủ 4 bài test toán PPO (TestPPOMath -> đủ 24/24 tests)
+pip install torch --index-url https://download.pytorch.org/whl/cpu
 ```
 
 ---
@@ -57,7 +60,7 @@ Yêu cầu bắt buộc: Mọi Pull Request phải đạt **100% test pass** tr�
 
 ---
 
-## 4. Triển khai & Chạy Ứng dụng Demo (Sau khi hoàn tất WP3-A)
+## 4. Triển khai & Chạy Ứng dụng Demo (Sau khi hoàn tất WP3.1)
 
 ### 4.1. Triển khai Backend Suy luận trên Modal (T4 GPU miễn phí trong hạn mức credit)
 ```bash
