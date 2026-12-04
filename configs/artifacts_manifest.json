@@ -47,18 +47,27 @@
       "slug": "TBD",
       "owner": "Trần Hữu Quốc",
       "ptx_coef": 0.01,
+      "notebook": "notebooks/extended/03c_gamma_sweep.ipynb",
+      "output_dir_name": "ppo_ptx_g001",
+      "training_log_name": "ppo_ptx_g001_training_log.jsonl",
       "status": "planned"
     },
     "ppo_ptx_g020": {
       "slug": "TBD",
       "owner": "Trần Hữu Quốc",
       "ptx_coef": 0.2,
+      "notebook": "notebooks/extended/03c_gamma_sweep.ipynb",
+      "output_dir_name": "ppo_ptx_g020",
+      "training_log_name": "ppo_ptx_g020_training_log.jsonl",
       "status": "planned"
     },
     "ppo_ptx_g050": {
       "slug": "TBD",
       "owner": "Trần Hữu Quốc",
       "ptx_coef": 0.5,
+      "notebook": "notebooks/extended/03c_gamma_sweep.ipynb",
+      "output_dir_name": "ppo_ptx_g050",
+      "training_log_name": "ppo_ptx_g050_training_log.jsonl",
       "status": "planned"
     },
     "lc_ppo_ptx": {
