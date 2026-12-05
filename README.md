@@ -7,7 +7,7 @@
 
 | Họ và tên | MSSV | GitHub ID | Vai trò chính |
 |---|---|---|---|
-| **Trần Hữu Quốc** | `1022202164` | [@THQuoc99](https://github.com/THQuoc99) | Data Preparation, SFT, Alignment Tax ($\gamma$-Sweep) & Multi-Axis Evaluation |
+| **Trần Hữu Quốc** | `102220164` | [@THQuoc99](https://github.com/THQuoc99) | Data Preparation, SFT, Alignment Tax ($\gamma$-Sweep) & Multi-Axis Evaluation |
 | **Nguyễn Minh Tấn** | `102220208` | [@tanbrando](https://github.com/tanbrando) | PPO/PPO-ptx Pipeline, Evaluation Engine, Repository Architecture & IMRaD Lead |
 | **Trần Văn Nhật** | `102220202` | [@vipcb04](https://github.com/vipcb04) | Reward Modeling, Length-Controlled PPO-ptx (`LC-PPO-ptx`) & Demo Engineering |
 
