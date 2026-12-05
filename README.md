@@ -1,5 +1,18 @@
 # InstructGPT RLHF Replication & Alignment Tax Study
 
+- **Học phần**: Các hệ thống thông minh — **Lớp HP**: `22Nh10`
+- **Tên đề tài (Bài báo)**: *Tái lập và Phân tích Alignment Tax trong Huấn luyện Mô hình Ngôn ngữ Tuân theo Chỉ dẫn (RLHF-InstructGPT) trên Mô hình Mã nguồn mở Cỡ nhỏ*
+
+### Thành viên Nhóm Thực hiện
+
+| Họ và tên | MSSV | GitHub ID | Vai trò chính |
+|---|---|---|---|
+| **Trần Hữu Quốc** | `1022202164` | [@THQuoc99](https://github.com/THQuoc99) | Data Preparation, SFT, Alignment Tax ($\gamma$-Sweep) & Multi-Axis Evaluation |
+| **Nguyễn Minh Tấn** | `102220208` | [@tanbrando](https://github.com/tanbrando) | PPO/PPO-ptx Pipeline, Evaluation Engine, Repository Architecture & IMRaD Lead |
+| **Trần Văn Nhật** | `102220202` | [@vipcb04](https://github.com/vipcb04) | Reward Modeling, Length-Controlled PPO-ptx (`LC-PPO-ptx`) & Demo Engineering |
+
+---
+
 Nghiên cứu tái lập và mở rộng quy trình **Reinforcement Learning from Human Feedback (RLHF)** theo công trình **InstructGPT** (*Ouyang et al., 2022*) trên nền tảng mô hình mã nguồn mở `EleutherAI/pythia-1.4b` kết hợp **Low-Rank Adaptation (LoRA)** trong điều kiện tài nguyên tính toán giới hạn (Kaggle Tesla T4).
 
 Dự án bao phủ trọn vẹn 4 giai đoạn **SFT → Reward Model → PPO / PPO-ptx → Multi-Axis Evaluation**, tập trung phân tích định lượng **Alignment Tax ($\gamma$-Sweep)**, lý giải **nghịch lý Length Bias của Reward Model khi lệch miền dữ liệu**, và thử nghiệm cải tiến **Soft Band Length Penalty (`LC-PPO-ptx`)**.
