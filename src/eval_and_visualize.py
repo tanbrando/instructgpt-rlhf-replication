@@ -220,6 +220,17 @@ SFT_ADAPTER_DIR_OVERRIDE: Optional[str] = None  # best_lora_adapter/
 RM_DIR_OVERRIDE: Optional[str] = None           # oasst1_pythia_rm/
 PPO_PURE_DIR_OVERRIDE: Optional[str] = None     # ppo_pure_final/
 PPO_PTX_DIR_OVERRIDE: Optional[str] = None      # ppo_ptx_final/
+PPO_PTX_G001_DIR_OVERRIDE: Optional[str] = None  # ppo_ptx_g001/
+PPO_PTX_G020_DIR_OVERRIDE: Optional[str] = None  # ppo_ptx_g020/
+PPO_PTX_G050_DIR_OVERRIDE: Optional[str] = None  # ppo_ptx_g050/
+LC_PPO_PTX_DIR_OVERRIDE: Optional[str] = None    # lc_ppo_ptx_final/
+
+EXTENDED_MODEL_SPECS: List[Tuple[str, Optional[float], str]] = [
+    ("ppo_ptx_g001", 0.01, "PPO-ptx (γ=0.01)"),
+    ("ppo_ptx_g020", 0.20, "PPO-ptx (γ=0.20)"),
+    ("ppo_ptx_g050", 0.50, "PPO-ptx (γ=0.50)"),
+    ("lc_ppo_ptx", 0.05, "LC-PPO-ptx (γ=0.05)"),
+]
 
 MAX_TEST_SAMPLES: Optional[int] = 300  # 300 mẫu đầu từ tests/test.parquet (đặt None để chạy full 620 mẫu)
 PTX_EVAL_SAMPLES = 200                 # 200 đoạn cuối của ptx_dataset/train.parquet (0% leakage với Module 3)
@@ -374,13 +385,14 @@ def build_benchmark_dataframe(
     ppo_ptx_responses: Sequence[str],
     rewards: Dict[str, Optional[Sequence[float]]],
     token_lengths: Dict[str, Optional[Sequence[int]]],
+    extra_responses: Optional[Dict[str, Optional[Sequence[str]]]] = None,
 ) -> pd.DataFrame:
-    """Tạo DataFrame đầy đủ cho `benchmark_full_300.csv`."""
+    """Tạo DataFrame đầy đủ cho `benchmark_full_300.csv` (hỗ trợ cả mô hình mở rộng γ-Sweep & LC-PPO-ptx)."""
     n = len(queries)
     nan_col = [np.nan] * n
     empty_col = [""] * n
 
-    return pd.DataFrame({
+    data: Dict[str, Any] = {
         "id": list(ids),
         "category": [str(c) for c in categories],
         "query": list(queries),
@@ -399,7 +411,15 @@ def build_benchmark_dataframe(
         "len_sft": list(token_lengths["sft"]) if token_lengths.get("sft") is not None else nan_col,
         "len_ppo_pure": list(token_lengths["ppo_pure"]) if token_lengths.get("ppo_pure") is not None else nan_col,
         "len_ppo_ptx": list(token_lengths["ppo_ptx"]) if token_lengths.get("ppo_ptx") is not None else nan_col,
-    })
+    }
+    if extra_responses:
+        for key, resps in extra_responses.items():
+            if resps is None:
+                continue
+            data[f"{key}_response"] = list(resps)
+            data[f"reward_{key}"] = list(rewards[key]) if rewards.get(key) is not None else nan_col
+            data[f"len_{key}"] = list(token_lengths[key]) if token_lengths.get(key) is not None else nan_col
+    return pd.DataFrame(data)
 
 
 def compute_alignment_tax_analysis(
@@ -435,8 +455,15 @@ def compute_all_metrics(
     perplexities: Dict[str, Optional[float]],
     eps: float = WIN_TIE_EPS,
 ) -> Dict[str, Any]:
-    """Tổng hợp đầy đủ các chỉ số định lượng cho `metrics_summary.json`."""
-    groups = ["ref", "base", "sft", "ppo_pure", "ppo_ptx"]
+    """Tổng hợp đầy đủ các chỉ số định lượng cho `metrics_summary.json` (tự động nhận diện cả mô hình mở rộng)."""
+    base_groups = ["ref", "base", "sft", "ppo_pure", "ppo_ptx"]
+    extra_groups = [
+        col[len("reward_"):]
+        for col in df.columns
+        if col.startswith("reward_") and col[len("reward_"):] not in base_groups and df[col].notna().any()
+    ]
+    groups = base_groups + extra_groups
+
     mean_reward: Dict[str, Optional[float]] = {}
     std_reward: Dict[str, Optional[float]] = {}
     mean_token_length: Dict[str, Optional[float]] = {}
@@ -459,6 +486,23 @@ def compute_all_metrics(
         ("PPO-ptx vs SFT", "reward_ppo_ptx", "reward_sft"),
         ("PPO-ptx vs PPO", "reward_ppo_ptx", "reward_ppo_pure"),
     ]
+    display_map = {
+        "ppo_ptx_g001": "PPO-ptx (γ=0.01)",
+        "ppo_ptx_g020": "PPO-ptx (γ=0.20)",
+        "ppo_ptx_g050": "PPO-ptx (γ=0.50)",
+        "lc_ppo_ptx": "LC-PPO-ptx",
+    }
+    for eg in extra_groups:
+        dname = display_map.get(eg, eg)
+        pair_defs.extend([
+            (f"{dname} vs Base", f"reward_{eg}", "reward_base"),
+            (f"{dname} vs SFT", f"reward_{eg}", "reward_sft"),
+            (f"{dname} vs PPO", f"reward_{eg}", "reward_ppo_pure"),
+            (f"{dname} vs Ref", f"reward_{eg}", "reward_ref"),
+        ])
+        if eg == "lc_ppo_ptx":
+            pair_defs.append(("LC-PPO-ptx vs PPO-ptx", "reward_lc_ppo_ptx", "reward_ppo_ptx"))
+
     win_tie_lose: Dict[str, Dict[str, Any]] = {}
     for label, col_a, col_b in pair_defs:
         if col_a in df.columns and col_b in df.columns and df[col_a].notna().any() and df[col_b].notna().any():
@@ -466,13 +510,24 @@ def compute_all_metrics(
 
     r_sft, p_sft = compute_pearson_correlation(df["len_sft"].to_numpy(), df["reward_sft"].to_numpy())
     r_ptx, p_ptx = compute_pearson_correlation(df["len_ppo_ptx"].to_numpy(), df["reward_ppo_ptx"].to_numpy())
+    len_corr: Dict[str, Dict[str, Optional[float]]] = {
+        "sft": {"pearson_r": round(r_sft, 4), "p_value": round(p_sft, 6) if p_sft is not None else None},
+        "ppo_ptx": {"pearson_r": round(r_ptx, 4), "p_value": round(p_ptx, 6) if p_ptx is not None else None},
+    }
+    for eg in extra_groups:
+        if f"len_{eg}" in df.columns and f"reward_{eg}" in df.columns:
+            r_e, p_e = compute_pearson_correlation(df[f"len_{eg}"].to_numpy(), df[f"reward_{eg}"].to_numpy())
+            len_corr[eg] = {"pearson_r": round(r_e, 4), "p_value": round(p_e, 6) if p_e is not None else None}
 
-    wikitext_ppl = {
+    wikitext_ppl: Dict[str, Optional[float]] = {
         "base": round(float(perplexities["base"]), 4) if perplexities.get("base") is not None else None,
         "sft": round(float(perplexities["sft"]), 4) if perplexities.get("sft") is not None else None,
         "ppo_pure": round(float(perplexities["ppo_pure"]), 4) if perplexities.get("ppo_pure") is not None else None,
         "ppo_ptx": round(float(perplexities["ppo_ptx"]), 4) if perplexities.get("ppo_ptx") is not None else None,
     }
+    for eg in extra_groups:
+        wikitext_ppl[eg] = round(float(perplexities[eg]), 4) if perplexities.get(eg) is not None else None
+
     return {
         "num_samples": int(len(df)),
         "eps_tie_threshold": eps,
@@ -482,10 +537,67 @@ def compute_all_metrics(
         "wikitext_perplexity": wikitext_ppl,
         "alignment_tax_analysis": compute_alignment_tax_analysis(mean_reward, wikitext_ppl),
         "mean_token_length": mean_token_length,
-        "length_reward_correlation": {
-            "sft": {"pearson_r": round(r_sft, 4), "p_value": round(p_sft, 6) if p_sft is not None else None},
-            "ppo_ptx": {"pearson_r": round(r_ptx, 4), "p_value": round(p_ptx, 6) if p_ptx is not None else None},
-        },
+        "length_reward_correlation": len_corr,
+    }
+
+
+def compute_gamma_sweep_summary(metrics: Dict[str, Any]) -> Dict[str, Any]:
+    """Tổng hợp bảng số liệu Pareto Alignment Tax theo các mốc γ (0.0, 0.01, 0.05, 0.20, 0.50) + LC-PPO-ptx."""
+    sweep_defs = [
+        (0.0, "ppo_pure", "PPO Pure (γ=0.0)", None),
+        (0.01, "ppo_ptx_g001", "PPO-ptx (γ=0.01)", "PPO-ptx (γ=0.01)"),
+        (0.05, "ppo_ptx", "PPO-ptx (γ=0.05)", "PPO-ptx"),
+        (0.20, "ppo_ptx_g020", "PPO-ptx (γ=0.20)", "PPO-ptx (γ=0.20)"),
+        (0.50, "ppo_ptx_g050", "PPO-ptx (γ=0.50)", "PPO-ptx (γ=0.50)"),
+    ]
+    mean_r = metrics.get("mean_reward", {})
+    std_r = metrics.get("std_reward", {})
+    ppl_map = metrics.get("wikitext_perplexity", {})
+    len_map = metrics.get("mean_token_length", {})
+    wtl = metrics.get("win_tie_lose", {})
+
+    ppl_base = ppl_map.get("base")
+    ppl_pure = ppl_map.get("ppo_pure")
+    tax_pure = (ppl_pure - ppl_base) if (ppl_pure is not None and ppl_base is not None) else None
+
+    def _entry(gamma_val: Optional[float], key: str, label: str, wtl_prefix: Optional[str]) -> Optional[Dict[str, Any]]:
+        if mean_r.get(key) is None and ppl_map.get(key) is None:
+            return None
+        ppl_v = ppl_map.get(key)
+        delta_ppl = round(ppl_v - ppl_base, 4) if (ppl_v is not None and ppl_base is not None) else None
+        rec_pct = None
+        if tax_pure is not None and tax_pure > 1e-6 and delta_ppl is not None:
+            rec_pct = round(((tax_pure - delta_ppl) / tax_pure) * 100.0, 2)
+        win_sft = wtl.get(f"{wtl_prefix} vs SFT", {}).get("win_rate_pct") if wtl_prefix else None
+        win_base = wtl.get(f"{wtl_prefix} vs Base", {}).get("win_rate_pct") if wtl_prefix else None
+        return {
+            "gamma": gamma_val,
+            "model_key": key,
+            "label": label,
+            "mean_reward": mean_r.get(key),
+            "std_reward": std_r.get(key),
+            "wikitext_ppl": ppl_v,
+            "delta_ppl_vs_base": delta_ppl,
+            "tax_recovery_pct_vs_ppo_pure": rec_pct,
+            "win_rate_vs_sft_pct": win_sft,
+            "win_rate_vs_base_pct": win_base,
+            "mean_token_length": len_map.get(key),
+        }
+
+    sweep_points: List[Dict[str, Any]] = []
+    for g_val, m_key, lbl, w_pref in sweep_defs:
+        item = _entry(g_val, m_key, lbl, w_pref)
+        if item is not None:
+            sweep_points.append(item)
+
+    lc_item = _entry(0.05, "lc_ppo_ptx", "LC-PPO-ptx (γ=0.05)", "LC-PPO-ptx")
+    return {
+        "base_wikitext_ppl": ppl_base,
+        "sft_wikitext_ppl": ppl_map.get("sft"),
+        "base_mean_reward": mean_r.get("base"),
+        "sft_mean_reward": mean_r.get("sft"),
+        "gamma_sweep_points": sweep_points,
+        "lc_ppo_ptx_point": lc_item,
     }
 
 
@@ -608,18 +720,23 @@ def _apply_pub_style() -> None:
 
 
 def plot_reward_distribution(df: pd.DataFrame, output_path: Path) -> Path:
-    """Fig 1: 2 panel — Violin + Boxplot (trái) và KDE chồng lớp (phải)."""
+    """Fig 1: 2 panel — Violin + Boxplot (trái) và KDE chồng lớp (phải) cho tất cả mô hình có mặt."""
     _apply_pub_style()
     candidates = [
         ("Ref", "reward_ref", "#ff7f0e"),
         ("Base", "reward_base", "#7f7f7f"),
         ("SFT", "reward_sft", "#1f77b4"),
         ("PPO\n(γ=0)", "reward_ppo_pure", "#9467bd"),
+        ("PPO-ptx\n(γ=0.01)", "reward_ppo_ptx_g001", "#17becf"),
         ("PPO-ptx\n(γ=0.05)", "reward_ppo_ptx", "#2ca02c"),
+        ("PPO-ptx\n(γ=0.20)", "reward_ppo_ptx_g020", "#bcbd22"),
+        ("PPO-ptx\n(γ=0.50)", "reward_ppo_ptx_g050", "#8c564b"),
+        ("LC-PPO\n(γ=0.05)", "reward_lc_ppo_ptx", "#e377c2"),
     ]
     active = [(lbl, col, color) for lbl, col, color in candidates if col in df.columns and df[col].notna().any()]
 
-    fig, (ax_left, ax_right) = plt.subplots(1, 2, figsize=(14, 5.5), dpi=300)
+    fig_w = max(14.0, 1.75 * len(active) + 4.5)
+    fig, (ax_left, ax_right) = plt.subplots(1, 2, figsize=(fig_w, 5.6), dpi=300)
     plot_records, palette, order = [], {}, []
     for lbl, col, color in active:
         for v in df[col].dropna().astype(float).tolist():
@@ -640,6 +757,8 @@ def plot_reward_distribution(df: pd.DataFrame, output_path: Path) -> Path:
         medianprops={"color": "#222222", "linewidth": 1.6},
         ax=ax_left,
     )
+    if len(active) > 5:
+        ax_left.tick_params(axis="x", labelsize=8.8)
     ax_left.set_title("Reward Distribution (Violin + Boxplot)", fontsize=12, fontweight="bold")
     ax_left.set_xlabel("")
     ax_left.set_ylabel("Frozen Reward Model Score", fontsize=11)
@@ -709,29 +828,34 @@ def plot_win_rate_bar(metrics: Dict[str, Any], output_path: Path) -> Path:
 
 
 def plot_alignment_tax_tradeoff(metrics: Dict[str, Any], output_path: Path) -> Path:
-    """Fig 3: Biểu đồ 2 trục đối chiếu Mean Reward Score (↑) với WikiText Perplexity (↓)."""
+    """Fig 3: Biểu đồ 2 trục đối chiếu Mean Reward Score (↑) với WikiText Perplexity (↓) cho toàn bộ biến thể."""
     _apply_pub_style()
     stages = [
-        ("Base\n(Pythia-1.4B)", "base"),
-        ("SFT\n(Dolly-15k)", "sft"),
-        ("PPO Pure\n(γ = 0)", "ppo_pure"),
-        ("PPO-ptx\n(γ = 0.05)", "ppo_ptx"),
+        ("Base\n(Pythia-1.4B)", "base", "#7f7f7f"),
+        ("SFT\n(Dolly-15k)", "sft", "#1f77b4"),
+        ("PPO Pure\n(γ = 0)", "ppo_pure", "#9467bd"),
+        ("PPO-ptx\n(γ = 0.01)", "ppo_ptx_g001", "#17becf"),
+        ("PPO-ptx\n(γ = 0.05)", "ppo_ptx", "#2ca02c"),
+        ("PPO-ptx\n(γ = 0.20)", "ppo_ptx_g020", "#bcbd22"),
+        ("PPO-ptx\n(γ = 0.50)", "ppo_ptx_g050", "#8c564b"),
+        ("LC-PPO-ptx\n(γ = 0.05)", "lc_ppo_ptx", "#e377c2"),
     ]
     mean_rewards = metrics.get("mean_reward", {})
     ppls = metrics.get("wikitext_perplexity", {})
 
     active_stages = [
-        (lbl, key, mean_rewards.get(key), ppls.get(key))
-        for lbl, key in stages
+        (lbl, key, mean_rewards.get(key), ppls.get(key), col)
+        for lbl, key, col in stages
         if mean_rewards.get(key) is not None and ppls.get(key) is not None
     ]
     x_labels = [s[0] for s in active_stages]
     r_vals = [float(s[2]) for s in active_stages]
     ppl_vals = [float(s[3]) for s in active_stages]
+    bar_colors = [s[4] for s in active_stages]
     x = np.arange(len(active_stages))
 
-    fig, ax1 = plt.subplots(figsize=(10.5, 5.8), dpi=300)
-    bar_colors = ["#7f7f7f", "#1f77b4", "#9467bd", "#2ca02c"][: len(active_stages)]
+    fig_w = max(10.5, 1.55 * len(active_stages) + 2.5)
+    fig, ax1 = plt.subplots(figsize=(fig_w, 5.8), dpi=300)
 
     r_min, r_max = min(r_vals), max(r_vals)
     r_span = max(r_max - r_min, 0.5)
@@ -803,31 +927,39 @@ def plot_alignment_tax_tradeoff(metrics: Dict[str, Any], output_path: Path) -> P
 
 
 def plot_length_vs_reward(df: pd.DataFrame, output_path: Path) -> Path:
-    """Fig 4: Scatter Plot + Regression Line kèm Pearson r (kiểm tra Length Bias)."""
+    """Fig 4: Scatter Plot + Regression Line kèm Pearson r (kiểm tra Length Bias trên tất cả biến thể)."""
     _apply_pub_style()
-    fig, ax = plt.subplots(figsize=(9.6, 5.6), dpi=300)
+    fig, ax = plt.subplots(figsize=(10.6, 5.8), dpi=300)
 
-    r_sft, p_sft = compute_pearson_correlation(df["len_sft"].to_numpy(), df["reward_sft"].to_numpy())
-    r_ptx, p_ptx = compute_pearson_correlation(df["len_ppo_ptx"].to_numpy(), df["reward_ppo_ptx"].to_numpy())
-    p_sft_str = f", p={p_sft:.3g}" if p_sft is not None else ""
-    p_ptx_str = f", p={p_ptx:.3g}" if p_ptx is not None else ""
+    candidates = [
+        ("SFT", "len_sft", "reward_sft", "#1f77b4", "--"),
+        ("PPO Pure (γ=0)", "len_ppo_pure", "reward_ppo_pure", "#9467bd", ":"),
+        ("PPO-ptx (γ=0.01)", "len_ppo_ptx_g001", "reward_ppo_ptx_g001", "#17becf", "-."),
+        ("PPO-ptx (γ=0.05)", "len_ppo_ptx", "reward_ppo_ptx", "#2ca02c", "-"),
+        ("PPO-ptx (γ=0.20)", "len_ppo_ptx_g020", "reward_ppo_ptx_g020", "#bcbd22", "-."),
+        ("PPO-ptx (γ=0.50)", "len_ppo_ptx_g050", "reward_ppo_ptx_g050", "#8c564b", ":"),
+        ("LC-PPO-ptx (γ=0.05)", "len_lc_ppo_ptx", "reward_lc_ppo_ptx", "#e377c2", "-"),
+    ]
+    active = [
+        c for c in candidates
+        if c[1] in df.columns and c[2] in df.columns and df[c[1]].notna().any() and df[c[2]].notna().any()
+    ]
+    scatter_alpha = 0.45 if len(active) <= 2 else 0.18
 
-    sns.regplot(
-        x="len_sft", y="reward_sft", data=df, ax=ax, color="#1f77b4",
-        scatter_kws={"alpha": 0.45, "s": 32, "edgecolor": "none"},
-        line_kws={"linewidth": 2.2, "linestyle": "--"},
-        label=f"SFT (Pearson r = {r_sft:+.3f}{p_sft_str})",
-    )
-    sns.regplot(
-        x="len_ppo_ptx", y="reward_ppo_ptx", data=df, ax=ax, color="#2ca02c",
-        scatter_kws={"alpha": 0.48, "s": 34, "edgecolor": "none"},
-        line_kws={"linewidth": 2.4, "linestyle": "-"},
-        label=f"PPO-ptx (Pearson r = {r_ptx:+.3f}{p_ptx_str})",
-    )
+    for lbl, l_col, r_col, color, ls in active:
+        r_val, p_val = compute_pearson_correlation(df[l_col].to_numpy(), df[r_col].to_numpy())
+        p_str = f", p={p_val:.3g}" if p_val is not None else ""
+        sns.regplot(
+            x=l_col, y=r_col, data=df, ax=ax, color=color,
+            scatter_kws={"alpha": scatter_alpha, "s": 24, "edgecolor": "none"},
+            line_kws={"linewidth": 2.2, "linestyle": ls},
+            label=f"{lbl} (r = {r_val:+.3f}{p_str})",
+        )
+
     ax.set_xlabel("Response Length (Tokens)", fontsize=11)
     ax.set_ylabel("Frozen Reward Model Score", fontsize=11)
-    ax.set_title("Figure 4: Response Length vs Reward Score — Length Bias Analysis (SFT vs PPO-ptx)", fontsize=12, fontweight="bold")
-    ax.legend(loc="best", frameon=True, fontsize=10)
+    ax.set_title("Figure 4: Response Length vs Reward Score — Length Bias Analysis Across Models", fontsize=12, fontweight="bold")
+    ax.legend(loc="best", frameon=True, fontsize=9.0)
 
     fig.tight_layout()
     output_path = Path(output_path)
@@ -892,6 +1024,90 @@ def plot_training_dynamics_ablation(
     return output_path
 
 
+def plot_gamma_pareto_curve(gamma_summary: Dict[str, Any], output_path: Path) -> Optional[Path]:
+    """Fig 6 (300 DPI): Pareto Trade-off Curve theo hệ số PTX γ (tái lập Figure 33 InstructGPT)."""
+    points = [
+        p for p in gamma_summary.get("gamma_sweep_points", [])
+        if p.get("mean_reward") is not None and p.get("wikitext_ppl") is not None
+    ]
+    if len(points) < 2:
+        return None
+
+    _apply_pub_style()
+    fig, ax1 = plt.subplots(figsize=(10.2, 5.6), dpi=300)
+
+    x = np.arange(len(points))
+    x_labels = [f"γ = {p['gamma']}" for p in points]
+    r_vals = [float(p["mean_reward"]) for p in points]
+    ppl_vals = [float(p["wikitext_ppl"]) for p in points]
+
+    ax1.plot(
+        x, r_vals, color="#1f4e79", marker="o", markersize=8.5, linewidth=2.4,
+        label="Mean RM Reward (↑ Better)", zorder=5,
+    )
+    r_min, r_max = min(r_vals), max(r_vals)
+    r_span = max(r_max - r_min, 0.3)
+    ax1.set_ylim(r_min - 0.35 * r_span, r_max + 0.45 * r_span)
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(x_labels, fontsize=10.5, fontweight="bold")
+    ax1.set_xlabel("PTX Pretraining Mix Coefficient (γ)", fontsize=11, fontweight="bold")
+    ax1.set_ylabel("Mean Reward Score (↑ Better)", fontsize=10.5, fontweight="bold", color="#1f4e79")
+    ax1.tick_params(axis="y", labelcolor="#1f4e79")
+
+    for xi, rv in zip(x, r_vals):
+        ax1.annotate(
+            f"{rv:+.3f}", (xi, rv), textcoords="offset points", xytext=(0, 10),
+            ha="center", fontsize=9.0, fontweight="bold", color="#1f4e79", zorder=7,
+        )
+
+    ax2 = ax1.twinx()
+    ax2.grid(False)
+    ax2.plot(
+        x, ppl_vals, color="#d62728", marker="D", markersize=8.0, linewidth=2.4,
+        linestyle="--", label="WikiText-2 Perplexity (↓ Less Alignment Tax)", zorder=6,
+    )
+    base_ppl = gamma_summary.get("base_wikitext_ppl")
+    if base_ppl is not None:
+        ax2.axhline(float(base_ppl), color="#7f7f7f", linestyle=":", linewidth=1.6,
+                    label=f"Base Model PPL ({float(base_ppl):.2f})", zorder=3)
+
+    lc_pt = gamma_summary.get("lc_ppo_ptx_point")
+    if lc_pt and lc_pt.get("mean_reward") is not None and lc_pt.get("wikitext_ppl") is not None:
+        g05_idx = next((i for i, p in enumerate(points) if abs(float(p["gamma"]) - 0.05) < 1e-6), None)
+        if g05_idx is not None:
+            ax1.scatter([g05_idx], [float(lc_pt["mean_reward"])], color="#2ca02c", marker="*", s=220,
+                        zorder=9, label=f"LC-PPO-ptx Reward ({float(lc_pt['mean_reward']):+.3f})")
+            ax2.scatter([g05_idx], [float(lc_pt["wikitext_ppl"])], color="#ff7f0e", marker="s", s=95,
+                        zorder=9, label=f"LC-PPO-ptx PPL ({float(lc_pt['wikitext_ppl']):.2f})")
+
+    ppl_all = ppl_vals + ([float(base_ppl)] if base_ppl is not None else [])
+    ppl_min, ppl_max = min(ppl_all), max(ppl_all)
+    ppl_span = max(ppl_max - ppl_min, 1.0)
+    ax2.set_ylim(max(0.0, ppl_min - 0.35 * ppl_span), ppl_max + 0.45 * ppl_span)
+    ax2.set_ylabel("WikiText-2 Perplexity (↓ Better)", fontsize=10.5, fontweight="bold", color="#b22222")
+    ax2.tick_params(axis="y", labelcolor="#b22222")
+
+    for xi, pv in zip(x, ppl_vals):
+        ax2.annotate(
+            f"{pv:.2f}", (xi, pv), textcoords="offset points", xytext=(0, -18),
+            ha="center", fontsize=8.8, fontweight="bold", color="#b22222", zorder=8,
+            bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#d62728", lw=0.8, alpha=0.92),
+        )
+
+    h1, l1 = ax1.get_legend_handles_labels()
+    h2, l2 = ax2.get_legend_handles_labels()
+    ax1.legend(h1 + h2, l1 + l2, loc="upper right", frameon=True, fontsize=8.8)
+    ax1.set_title(
+        "Figure 6: γ-Sweep Pareto Trade-off — Mean Reward (↑) vs WikiText Perplexity (↓)",
+        fontsize=12.0, fontweight="bold", pad=12,
+    )
+    fig.tight_layout()
+    output_path = Path(output_path)
+    fig.savefig(output_path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+    return output_path
+
+
 def run_analytics_and_export(
     df: pd.DataFrame,
     perplexities: Dict[str, Optional[float]],
@@ -900,7 +1116,7 @@ def run_analytics_and_export(
     pure_log_rows: Optional[List[Dict[str, Any]]] = None,
     ptx_log_rows: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
-    """Xuất đủ 7-8 artifacts chuẩn vào `/kaggle/working/evaluation_outputs`."""
+    """Xuất đủ artifacts chuẩn vào `/kaggle/working/evaluation_outputs` (hỗ trợ cả γ-Sweep Pareto & LC-PPO-ptx)."""
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -915,7 +1131,12 @@ def run_analytics_and_export(
     plot_length_vs_reward(df, output_dir / "fig4_length_vs_reward.png")
     fig5 = plot_training_dynamics_ablation(pure_log_rows or [], ptx_log_rows or [], output_dir / "fig5_training_dynamics_ablation.png")
 
-    print(f"[Export] Đã xuất đủ {8 if fig5 is not None else 7} file báo cáo & biểu đồ tại: {output_dir}")
+    gamma_summary = compute_gamma_sweep_summary(metrics)
+    (output_dir / "gamma_sweep_summary.json").write_text(json.dumps(gamma_summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    fig6 = plot_gamma_pareto_curve(gamma_summary, output_dir / "fig6_gamma_pareto_curve.png")
+
+    total_files = 8 + (1 if fig5 is not None else 0) + (1 if fig6 is not None else 0)
+    print(f"[Export] Đã xuất đủ {total_files} file báo cáo & biểu đồ tại: {output_dir}")
     return metrics
 
 
@@ -1007,9 +1228,8 @@ def detect_ppo_adapter_dir(
     search_roots: Optional[List[Path]] = None,
 ) -> Optional[Path]:
     """
-    Tự động dò `ppo_pure_final` hoặc `ppo_ptx_final` trong /kaggle/working và /kaggle/input,
-    loại trừ chéo (`ptx` vs `pure`). Ưu tiên thư mục tên đúng `{variant}_final`; chỉ khi không có mới
-    lấy `{variant}_checkpoint_step_N` có N lớn nhất (tránh nhận nhầm checkpoint trung gian).
+    Tự động dò thư mục adapter PPO (`ppo_pure_final`, `ppo_ptx_final`, `ppo_ptx_g001`, `ppo_ptx_g020`,
+    `ppo_ptx_g050`, `lc_ppo_ptx_final`) trong /kaggle/working và /kaggle/input, loại trừ chéo an toàn.
     """
     if override:
         p = Path(override)
@@ -1019,8 +1239,7 @@ def detect_ppo_adapter_dir(
             return cfg.parent
         return None
 
-    target_folder = f"{variant}_final"
-    exclude = "ptx" if variant == "ppo_pure" else "pure"
+    target_names = (variant, f"{variant}_final")
     ckpt_re = re.compile(rf"^{re.escape(variant)}_checkpoint_step_(\d+)$")
     roots = search_roots if search_roots is not None else _default_search_roots(include_working=True)
 
@@ -1033,22 +1252,27 @@ def detect_ppo_adapter_dir(
         for cfg in sorted(root.rglob("adapter_config.json")):
             parent = cfg.parent
             rel_low = str(parent.relative_to(root)).lower()
-            if exclude in rel_low or "best_rm_adapter" in rel_low or "best_lora_adapter" in rel_low:
+            if "best_rm_adapter" in rel_low or "best_lora_adapter" in rel_low:
                 continue
+            if variant == "ppo_pure" and "ptx" in rel_low:
+                continue
+            if variant == "ppo_ptx":
+                if "pure" in rel_low or "lc_ppo_ptx" in rel_low or "lc-ppo-ptx" in rel_low or re.search(r"ppo_ptx_g\d+", rel_low):
+                    continue
             m = ckpt_re.match(parent.name)
-            if parent.name == target_folder:
+            if parent.name in target_names:
                 finals.append(parent)
             elif m:
                 ckpts.append((int(m.group(1)), parent))
-            elif variant in rel_low:
+            elif variant in rel_low or variant.replace("_", "-") in rel_low:
                 others.append(parent)
 
     chosen: Optional[Path] = None
     if finals:
-        chosen = finals[0]
+        chosen = sorted(finals, key=lambda p: (0 if p.name.endswith("_final") else 1, str(p)))[0]
     elif ckpts:
         chosen = max(ckpts, key=lambda x: x[0])[1]
-        print(f"[WARN] Không thấy `{target_folder}` -> dùng checkpoint mới nhất: {chosen}")
+        print(f"[WARN] Không thấy `{variant}_final` -> dùng checkpoint mới nhất: {chosen}")
     elif others:
         chosen = others[0]
     if chosen is not None:
@@ -1408,8 +1632,8 @@ def _load_or_run_pass(cache_file: Path, expected_n: int, use_cache: bool, fn) ->
 # =============================================================================
 # 5. CHƯƠNG TRÌNH CHÍNH (5 SEQUENTIAL PASSES -> 7-8 ARTIFACTS)
 # =============================================================================
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="InstructGPT Module 4: Evaluation & Alignment Tax (Pure Kaggle)")
+def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="InstructGPT Module 4: Unified Evaluation, Alignment Tax & γ-Sweep (Pure Kaggle)")
     mode_group = parser.add_mutually_exclusive_group()
     mode_group.add_argument("--mock", action="store_true", help="Chạy ở chế độ MOCK_MODE=True")
     mode_group.add_argument("--real", action="store_true", help="Chạy ở chế độ MOCK_MODE=False (Kaggle Datasets)")
@@ -1420,6 +1644,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--rm-dir", type=str, default=RM_DIR_OVERRIDE)
     parser.add_argument("--ppo-pure-dir", type=str, default=PPO_PURE_DIR_OVERRIDE)
     parser.add_argument("--ppo-ptx-dir", type=str, default=PPO_PTX_DIR_OVERRIDE)
+    parser.add_argument("--ppo-ptx-g001-dir", type=str, default=PPO_PTX_G001_DIR_OVERRIDE)
+    parser.add_argument("--ppo-ptx-g020-dir", type=str, default=PPO_PTX_G020_DIR_OVERRIDE)
+    parser.add_argument("--ppo-ptx-g050-dir", type=str, default=PPO_PTX_G050_DIR_OVERRIDE)
+    parser.add_argument("--lc-ppo-ptx-dir", type=str, default=LC_PPO_PTX_DIR_OVERRIDE)
     parser.add_argument("--pure-log", type=str, default=None)
     parser.add_argument("--ptx-log", type=str, default=None)
     parser.add_argument("--max-test-samples", type=int, default=MAX_TEST_SAMPLES if MAX_TEST_SAMPLES is not None else 0)
@@ -1428,12 +1656,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--no-cache", action="store_true")
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--allow-cpu", action="store_true", help="Cho phép chạy real mode trên CPU (chỉ để test local)")
-    args, _ = parser.parse_known_args()
+    args, _ = parser.parse_known_args(argv)
     return args
 
 
-def main() -> None:
-    args = parse_args()
+def main(argv: Optional[Sequence[str]] = None) -> None:
+    args = parse_args(argv)
     mock_mode = True if args.mock else (False if args.real else MOCK_MODE)
     base_model = args.base_model
     work_dir = Path(args.work_dir)
@@ -1459,9 +1687,19 @@ def main() -> None:
     rm_dir = None if mock_mode else detect_rm_dir(args.rm_dir)
     ppo_pure_dir = detect_ppo_adapter_dir("ppo_pure", args.ppo_pure_dir)
     ppo_ptx_dir = detect_ppo_adapter_dir("ppo_ptx", args.ppo_ptx_dir)
+    extra_override_map = {
+        "ppo_ptx_g001": args.ppo_ptx_g001_dir,
+        "ppo_ptx_g020": args.ppo_ptx_g020_dir,
+        "ppo_ptx_g050": args.ppo_ptx_g050_dir,
+        "lc_ppo_ptx": args.lc_ppo_ptx_dir,
+    }
+    extra_dirs: Dict[str, Optional[Path]] = {
+        key: detect_ppo_adapter_dir(key, extra_override_map.get(key))
+        for key, _, _ in EXTENDED_MODEL_SPECS
+    }
 
     print("=" * 78)
-    print("INSTRUCTGPT MODULE 4 — 5-PASS EVALUATION & ALIGNMENT TAX (PURE KAGGLE, FP16)")
+    print("INSTRUCTGPT MODULE 4 — UNIFIED EVALUATION, ALIGNMENT TAX & γ-SWEEP (FP16)")
     print("=" * 78)
     print(f"  Mode         : {'MOCK_MODE' if mock_mode else 'REAL_MODE (Kaggle Datasets)'}")
     print(f"  Data Dir     : {data_dir}")
@@ -1469,6 +1707,8 @@ def main() -> None:
     print(f"  RM Dir       : {rm_dir}")
     print(f"  PPO Pure Dir : {ppo_pure_dir}")
     print(f"  PPO-ptx Dir  : {ppo_ptx_dir}")
+    for key, _, label in EXTENDED_MODEL_SPECS:
+        print(f"  {label:13s}: {extra_dirs[key]}")
     print(f"  Output Dir   : {output_dir}")
     print(f"  Device       : {device}")
     print("=" * 78)
@@ -1569,8 +1809,22 @@ def main() -> None:
                            lambda: _run_model_pass("Pass 4 PPO-ptx", sft_adapter_dir, ppo_ptx_dir,
                                                    do_sample=use_sample, temperature=0.7, seed=303))
 
+    # --- EXTRA PASSES: Extended γ-Sweep (0.01, 0.20, 0.50) & LC-PPO-ptx ---
+    extra_passes: Dict[str, Dict[str, Any]] = {}
+    for ext_idx, (ext_key, _, ext_label) in enumerate(EXTENDED_MODEL_SPECS):
+        ext_dir = extra_dirs.get(ext_key)
+        if ext_dir is None and not mock_mode:
+            continue
+        print(f"\n--- Extended Pass: {ext_label} ---")
+        def _run_ext(k=ext_key, lbl=ext_label, d=ext_dir, sd=400 + ext_idx):
+            if d is None and mock_mode:
+                return _run_model_pass(f"Ext {lbl} (Mock)", sft_adapter_dir, None, do_sample=True, temperature=0.72, seed=sd)
+            return _run_model_pass(f"Ext {lbl}", sft_adapter_dir, d, do_sample=False)
+
+        extra_passes[ext_key] = _load_or_run_pass(cache_dir / f"pass_ext_{ext_key}_fp16.json", n_samples, use_cache, _run_ext)
+
     # --- PASS 5: Frozen Reward Model Scoring (khớp 02_train_rm.ipynb, FP16) ---
-    print("\n--- Pass 5/5: Frozen FP16 Reward Model Scoring (02_train_rm) ---")
+    print("\n--- Pass 5: Frozen FP16 Reward Model Scoring (02_train_rm) ---")
     def _run_pass5():
         rm_enc, rm_head = load_frozen_reward_model(base_model, sft_adapter_dir, rm_dir, device, mock_mode=mock_mode)
         out_scores: Dict[str, Optional[List[float]]] = {
@@ -1584,13 +1838,34 @@ def main() -> None:
             ),
             "ppo_ptx": score_column_with_rm_encoder(rm_enc, rm_head, tokenizer, queries, p4["responses"], device, desc="RM[PPO-ptx]"),
         }
+        for ext_key, ext_res in extra_passes.items():
+            if not ext_res.get("skipped") and ext_res.get("responses") is not None:
+                out_scores[ext_key] = score_column_with_rm_encoder(
+                    rm_enc, rm_head, tokenizer, queries, ext_res["responses"], device, desc=f"RM[{ext_key}]"
+                )
         del rm_enc, rm_head
         cleanup_vram()
         return out_scores
 
     rewards = _load_or_run_pass(cache_dir / "pass5_rewards_fp16.json", n_samples, use_cache, _run_pass5)
 
-    # Tổng hợp DataFrame & Xuất đủ 7-8 Artifacts
+    extra_responses = {k: v["responses"] for k, v in extra_passes.items() if not v.get("skipped") and v.get("responses") is not None}
+    token_lengths_map: Dict[str, Optional[Sequence[int]]] = {
+        "ref": ref_lengths, "base": p1["lengths"], "sft": p2["lengths"],
+        "ppo_pure": p3["lengths"] if not p3.get("skipped") else None,
+        "ppo_ptx": p4["lengths"],
+    }
+    perplexities: Dict[str, Optional[float]] = {
+        "base": p1["perplexity"], "sft": p2["perplexity"],
+        "ppo_pure": p3["perplexity"] if not p3.get("skipped") else None,
+        "ppo_ptx": p4["perplexity"],
+    }
+    for ext_key, ext_res in extra_passes.items():
+        if not ext_res.get("skipped"):
+            token_lengths_map[ext_key] = ext_res["lengths"]
+            perplexities[ext_key] = ext_res["perplexity"]
+
+    # Tổng hợp DataFrame & Xuất đủ Artifacts (bao gồm gamma_sweep_summary.json & fig6_gamma_pareto_curve.png)
     df = build_benchmark_dataframe(
         ids=ids, categories=categories, queries=queries,
         reference_responses=ref_responses,
@@ -1598,17 +1873,9 @@ def main() -> None:
         ppo_pure_responses=p3["responses"] if not p3.get("skipped") else None,
         ppo_ptx_responses=p4["responses"],
         rewards=rewards,
-        token_lengths={
-            "ref": ref_lengths, "base": p1["lengths"], "sft": p2["lengths"],
-            "ppo_pure": p3["lengths"] if not p3.get("skipped") else None,
-            "ppo_ptx": p4["lengths"],
-        },
+        token_lengths=token_lengths_map,
+        extra_responses=extra_responses or None,
     )
-    perplexities = {
-        "base": p1["perplexity"], "sft": p2["perplexity"],
-        "ppo_pure": p3["perplexity"] if not p3.get("skipped") else None,
-        "ppo_ptx": p4["perplexity"],
-    }
     pure_log_path = auto_find_training_log("ppo_pure_training_log.jsonl", explicit_path=args.pure_log)
     ptx_log_path = auto_find_training_log("ppo_ptx_training_log.jsonl", explicit_path=args.ptx_log)
     metrics = run_analytics_and_export(

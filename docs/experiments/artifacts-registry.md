@@ -38,7 +38,7 @@ Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets*
 | Stage 4 (Eval 5-Pass) | [04_eval_and_visualize_executed.ipynb](../../notebooks/baseline/04_eval_and_visualize_executed.ipynb) | Đánh giá 5-Pass, tính Alignment Tax & xuất 5 biểu đồ 300 DPI | Nguyễn Minh Tấn | *(Cập nhật URL Kaggle Notebook)* |
 | Extended ($\gamma$-Sweep) | [03c_gamma_sweep.ipynb](../../notebooks/extended/03c_gamma_sweep.ipynb) | Quét hệ số $\gamma \in \{0.01, 0.20, 0.50\}$ tuần tự trong 1 notebook | Trần Hữu Quốc | *(Cập nhật sau khi chạy trên Kaggle)* |
 | Extended (`LC-PPO-ptx`) | `notebooks/extended/03b_train_lc_ppo_ptx.ipynb` | Huấn luyện Length-Controlled PPO-ptx (Soft Band Penalty) | Trần Văn Nhật | *(Cập nhật sau khi chạy)* |
-| Extended (Unified Eval) | `notebooks/extended/04b_eval_unified.ipynb` | Đánh giá hợp nhất toàn bộ biến thể + TruthfulQA | Trần Hữu Quốc | *(Cập nhật sau khi chạy)* |
+| Extended (Unified Eval) | [04b_eval_unified.ipynb](../../notebooks/extended/04b_eval_unified.ipynb) | Đánh giá hợp nhất toàn bộ biến thể ($\gamma$-Sweep + `LC-PPO-ptx`) & Pareto Curve | Trần Hữu Quốc | *(Cập nhật sau khi chạy trên Kaggle)* |
 
 ---
 
