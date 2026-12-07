@@ -62,9 +62,14 @@
       "status": "planned"
     },
     "lc_ppo_ptx": {
-      "slug": "TBD",
+      "slug": "rnvnnht/run-lc-ppo-ptx",
+      "url": "https://www.kaggle.com/datasets/rnvnnht/run-lc-ppo-ptx",
+      "kaggle_mount": "/kaggle/input/datasets/rnvnnht/run-lc-ppo-ptx/run_lc_ppo_ptx/lc_ppo_ptx_final",
+      "notebook_url": "https://www.kaggle.com/code/rnvnnht/rlhf-instructgpt-lc-ppo-ptx",
       "owner": "Trần Văn Nhật",
       "ptx_coef": 0.05,
+      "steps": 250,
+      "finished": true,
       "length_control": {
         "type": "soft_band_penalty",
         "min_len": 30,
@@ -73,7 +78,15 @@
         "long_coef": 0.01,
         "max_penalty": 0.75
       },
-      "status": "planned"
+      "summary_last_50_steps": {
+        "mean_valid_response_len": 53.63,
+        "mean_rm_raw_reward": -2.8801,
+        "mean_lc_norm_reward": -0.3062,
+        "mean_length_penalty": 0.1356,
+        "mean_kl": 7.3146,
+        "mean_ptx_loss": 0.1403
+      },
+      "status": "completed"
     }
   }
 }
