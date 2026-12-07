@@ -65,7 +65,7 @@
       "slug": "rnvnnht/run-lc-ppo-ptx",
       "url": "https://www.kaggle.com/datasets/rnvnnht/run-lc-ppo-ptx",
       "kaggle_mount": "/kaggle/input/datasets/rnvnnht/run-lc-ppo-ptx/run_lc_ppo_ptx/lc_ppo_ptx_final",
-      "notebook_url": "https://www.kaggle.com/code/rnvnnht/notebook480755a52e",
+      "notebook_url": "https://www.kaggle.com/code/rnvnnht/rlhf-instructgpt-lc-ppo-ptx",
       "owner": "Trần Văn Nhật",
       "ptx_coef": 0.05,
       "steps": 250,

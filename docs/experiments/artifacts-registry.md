@@ -37,7 +37,7 @@ Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets*
 | Stage 3 (PPO-ptx) | [03_train_ppo_ptx_executed.ipynb](../../notebooks/baseline/03_train_ppo_ptx_executed.ipynb) | Huấn luyện & log kết quả chạy thật PPO-ptx ($\gamma = 0.05$) trên Kaggle | Nguyễn Minh Tấn | [RLHF-InstructGPT (PPO-ptx)](https://www.kaggle.com/code/tanbrando/rlhf-instructgpt-ppo-ptx) |
 | Stage 4 (Eval 5-Pass) | [04_eval_and_visualize_executed.ipynb](../../notebooks/baseline/04_eval_and_visualize_executed.ipynb) | Đánh giá 5-Pass, tính Alignment Tax & xuất 5 biểu đồ 300 DPI | Nguyễn Minh Tấn | [RLHF-InstructGPT (Eval)](https://www.kaggle.com/code/tanbrando/rlhf-instructgpt-eval) |
 | Extended ($\gamma$-Sweep) | `notebooks/extended/03c_gamma_sweep.ipynb` | Quét hệ số $\gamma \in \{0.01, 0.2, 0.5\}$ | Trần Hữu Quốc | *(Cập nhật sau khi chạy)* |
-| Extended (`LC-PPO-ptx`) | [03b_train_lc_ppo_ptx.ipynb](../../notebooks/extended/03b_train_lc_ppo_ptx.ipynb) | Huấn luyện Length-Controlled PPO-ptx (Soft Band Penalty) | Trần Văn Nhật | [LC-PPO-ptx Training Notebook](https://www.kaggle.com/code/rnvnnht/notebook480755a52e) |
+| Extended (`LC-PPO-ptx`) | [03b_train_lc_ppo_ptx.ipynb](../../notebooks/extended/03b_train_lc_ppo_ptx.ipynb) | Huấn luyện Length-Controlled PPO-ptx (Soft Band Penalty) | Trần Văn Nhật | [RLHF-InstructGPT (LC-PPO-ptx)](https://www.kaggle.com/code/rnvnnht/rlhf-instructgpt-lc-ppo-ptx) |
 | Extended (Unified Eval) | `notebooks/extended/04b_eval_unified.ipynb` | Đánh giá hợp nhất toàn bộ biến thể + TruthfulQA | Trần Hữu Quốc | *(Cập nhật sau khi chạy)* |
 
 ---
