@@ -39,7 +39,7 @@ Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets*
 | Extended ($\gamma$-Sweep) | [03c_gamma_sweep.ipynb](../../notebooks/extended/03c_gamma_sweep.ipynb) | Quét hệ số $\gamma \in \{0.01, 0.20, 0.50\}$ tuần tự trong 1 notebook | Trần Hữu Quốc | [03c-gamma-sweep](https://www.kaggle.com/code/quctrnhu/03c-gamma-sweep) |
 | Extended (`LC-PPO-ptx`) | [03b_train_lc_ppo_ptx.ipynb](../../notebooks/extended/03b_train_lc_ppo_ptx.ipynb) | Huấn luyện Length-Controlled PPO-ptx (Soft Band Penalty) | Trần Văn Nhật | [RLHF-InstructGPT (LC-PPO-ptx)](https://www.kaggle.com/code/rnvnnht/rlhf-instructgpt-lc-ppo-ptx) |
 | Extended (Unified Eval) | [04b_eval_unified.ipynb](../../notebooks/extended/04b_eval_unified.ipynb) | Đánh giá hợp nhất toàn bộ biến thể ($\gamma$-Sweep + `LC-PPO-ptx`) & Pareto Curve | Trần Hữu Quốc | [04b-eval-unified](https://www.kaggle.com/code/quctrnhu/04b-eval-unified) |
-| Extended (TruthfulQA) | [04c_truthfulqa_eval.ipynb](../../notebooks/extended/04c_truthfulqa_eval.ipynb) | Đánh giá TruthfulQA MC1/MC2 (200 mẫu) cho toàn bộ biến thể & xuất biểu đồ | Trần Hữu Quốc | *(Cập nhật sau khi chạy trên Kaggle)* |
+| Extended (TruthfulQA) | [04c_truthfulqa_eval.ipynb](../../notebooks/extended/04c_truthfulqa_eval.ipynb) | Đánh giá TruthfulQA MC1/MC2 (200 mẫu) cho toàn bộ biến thể & xuất biểu đồ | Trần Hữu Quốc | [04c-truthfulqa-eval](https://www.kaggle.com/code/quctrnhu/04c-truthfulqa-eval) |
 
 ---
 
