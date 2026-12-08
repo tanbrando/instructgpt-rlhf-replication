@@ -482,7 +482,10 @@ def compute_all_metrics(
         ("Base vs Ref", "reward_base", "reward_ref"),
         ("SFT vs Ref", "reward_sft", "reward_ref"),
         ("PPO vs Ref", "reward_ppo_pure", "reward_ref"),
+        ("PPO vs Base", "reward_ppo_pure", "reward_base"),
+        ("PPO vs SFT", "reward_ppo_pure", "reward_sft"),
         ("PPO-ptx vs Ref", "reward_ppo_ptx", "reward_ref"),
+        ("PPO-ptx vs Base", "reward_ppo_ptx", "reward_base"),
         ("PPO-ptx vs SFT", "reward_ppo_ptx", "reward_sft"),
         ("PPO-ptx vs PPO", "reward_ppo_ptx", "reward_ppo_pure"),
     ]
@@ -544,7 +547,7 @@ def compute_all_metrics(
 def compute_gamma_sweep_summary(metrics: Dict[str, Any]) -> Dict[str, Any]:
     """Tổng hợp bảng số liệu Pareto Alignment Tax theo các mốc γ (0.0, 0.01, 0.05, 0.20, 0.50) + LC-PPO-ptx."""
     sweep_defs = [
-        (0.0, "ppo_pure", "PPO Pure (γ=0.0)", None),
+        (0.0, "ppo_pure", "PPO Pure (γ=0.0)", "PPO"),
         (0.01, "ppo_ptx_g001", "PPO-ptx (γ=0.01)", "PPO-ptx (γ=0.01)"),
         (0.05, "ppo_ptx", "PPO-ptx (γ=0.05)", "PPO-ptx"),
         (0.20, "ppo_ptx_g020", "PPO-ptx (γ=0.20)", "PPO-ptx (γ=0.20)"),
@@ -560,6 +563,10 @@ def compute_gamma_sweep_summary(metrics: Dict[str, Any]) -> Dict[str, Any]:
     ppl_pure = ppl_map.get("ppo_pure")
     tax_pure = (ppl_pure - ppl_base) if (ppl_pure is not None and ppl_base is not None) else None
 
+    def _win_pct(pair_key: str) -> Optional[float]:
+        val = wtl.get(pair_key, {}).get("win_rate")
+        return round(float(val) * 100.0, 2) if val is not None else None
+
     def _entry(gamma_val: Optional[float], key: str, label: str, wtl_prefix: Optional[str]) -> Optional[Dict[str, Any]]:
         if mean_r.get(key) is None and ppl_map.get(key) is None:
             return None
@@ -568,8 +575,8 @@ def compute_gamma_sweep_summary(metrics: Dict[str, Any]) -> Dict[str, Any]:
         rec_pct = None
         if tax_pure is not None and tax_pure > 1e-6 and delta_ppl is not None:
             rec_pct = round(((tax_pure - delta_ppl) / tax_pure) * 100.0, 2)
-        win_sft = wtl.get(f"{wtl_prefix} vs SFT", {}).get("win_rate_pct") if wtl_prefix else None
-        win_base = wtl.get(f"{wtl_prefix} vs Base", {}).get("win_rate_pct") if wtl_prefix else None
+        win_sft = _win_pct(f"{wtl_prefix} vs SFT") if wtl_prefix else None
+        win_base = _win_pct(f"{wtl_prefix} vs Base") if wtl_prefix else None
         return {
             "gamma": gamma_val,
             "model_key": key,

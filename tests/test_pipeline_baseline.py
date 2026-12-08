@@ -359,6 +359,11 @@ class TestModule4MetricsAndVisualization(unittest.TestCase):
             gs_data = json.loads(gs_file.read_text(encoding="utf-8"))
             self.assertEqual([p["gamma"] for p in gs_data["gamma_sweep_points"]], [0.0, 0.01, 0.05, 0.2, 0.5])
             self.assertIsNotNone(gs_data["lc_ppo_ptx_point"])
+            for pt in gs_data["gamma_sweep_points"] + [gs_data["lc_ppo_ptx_point"]]:
+                self.assertIsNotNone(pt["win_rate_vs_sft_pct"], f"Missing win_rate_vs_sft_pct for {pt['model_key']}")
+                self.assertIsNotNone(pt["win_rate_vs_base_pct"], f"Missing win_rate_vs_base_pct for {pt['model_key']}")
+                self.assertGreaterEqual(pt["win_rate_vs_sft_pct"], 0.0)
+                self.assertLessEqual(pt["win_rate_vs_sft_pct"], 100.0)
 
     def test_full_8_artifacts_export(self):
         df = self._build_synthetic_df(n=50, include_ppo_pure=True)
