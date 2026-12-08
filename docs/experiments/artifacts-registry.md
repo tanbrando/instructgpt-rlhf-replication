@@ -53,5 +53,5 @@ Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets*
 | `results/truthfulqa_summary.json` | Điểm TruthfulQA MC1/MC2 cho toàn bộ mô hình | Planned (WP2.1) |
 | `results/llm_judge_results.jsonl` | Log chấm cặp Position-Swapped bằng Gemini 2.5 Flash | Planned (WP2.1) |
 | `results/human_eval_summary.json` | Kết quả Blind Human Evaluation 50 mẫu/cặp & Fleiss' $\kappa$ | Planned (WP2.2) |
-| `results/benchmark_full_300.csv` | Bảng phản hồi chi tiết 300 mẫu của tất cả mô hình (dùng cho phân tích & Demo Offline Fallback) | Planned (WP2.1) |
+| [results/benchmark_full_300.csv](../../results/benchmark_full_300.csv) | Bảng phản hồi chi tiết 300 mẫu của tất cả mô hình (dùng cho phân tích & Demo Offline Fallback) | **Sẵn sàng** |
 | [results/figures/*.png](../../results/figures) | Tập biểu đồ chuẩn công bố 300 DPI (`fig1`–`fig6`) phục vụ báo cáo IMRaD và Slide | **Sẵn sàng** |
