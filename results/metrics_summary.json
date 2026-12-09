@@ -1,0 +1,289 @@
+{
+  "num_samples": 300,
+  "eps_tie_threshold": 0.0001,
+  "mean_reward": {
+    "ref": -2.6392,
+    "base": -2.2915,
+    "sft": -2.7825,
+    "ppo_pure": -2.9964,
+    "ppo_ptx": -2.4071,
+    "ppo_ptx_g001": -2.7104,
+    "ppo_ptx_g020": -2.425,
+    "ppo_ptx_g050": -2.4121,
+    "lc_ppo_ptx": -2.7036
+  },
+  "std_reward": {
+    "ref": 0.9744,
+    "base": 0.6441,
+    "sft": 0.8903,
+    "ppo_pure": 0.8762,
+    "ppo_ptx": 0.5707,
+    "ppo_ptx_g001": 0.7631,
+    "ppo_ptx_g020": 0.5726,
+    "ppo_ptx_g050": 0.5996,
+    "lc_ppo_ptx": 0.7098
+  },
+  "win_tie_lose": {
+    "Base vs Ref": {
+      "n": 300,
+      "win": 196,
+      "tie": 0,
+      "lose": 104,
+      "win_rate": 0.6533,
+      "tie_rate": 0.0,
+      "lose_rate": 0.3467
+    },
+    "SFT vs Ref": {
+      "n": 300,
+      "win": 127,
+      "tie": 1,
+      "lose": 172,
+      "win_rate": 0.4233,
+      "tie_rate": 0.0033,
+      "lose_rate": 0.5733
+    },
+    "PPO vs Ref": {
+      "n": 300,
+      "win": 105,
+      "tie": 1,
+      "lose": 194,
+      "win_rate": 0.35,
+      "tie_rate": 0.0033,
+      "lose_rate": 0.6467
+    },
+    "PPO-ptx vs Ref": {
+      "n": 300,
+      "win": 177,
+      "tie": 0,
+      "lose": 123,
+      "win_rate": 0.59,
+      "tie_rate": 0.0,
+      "lose_rate": 0.41
+    },
+    "PPO-ptx vs SFT": {
+      "n": 300,
+      "win": 187,
+      "tie": 21,
+      "lose": 92,
+      "win_rate": 0.6233,
+      "tie_rate": 0.07,
+      "lose_rate": 0.3067
+    },
+    "PPO-ptx vs PPO": {
+      "n": 300,
+      "win": 219,
+      "tie": 10,
+      "lose": 71,
+      "win_rate": 0.73,
+      "tie_rate": 0.0333,
+      "lose_rate": 0.2367
+    },
+    "PPO-ptx (γ=0.01) vs Base": {
+      "n": 300,
+      "win": 81,
+      "tie": 0,
+      "lose": 219,
+      "win_rate": 0.27,
+      "tie_rate": 0.0,
+      "lose_rate": 0.73
+    },
+    "PPO-ptx (γ=0.01) vs SFT": {
+      "n": 300,
+      "win": 163,
+      "tie": 10,
+      "lose": 127,
+      "win_rate": 0.5433,
+      "tie_rate": 0.0333,
+      "lose_rate": 0.4233
+    },
+    "PPO-ptx (γ=0.01) vs PPO": {
+      "n": 300,
+      "win": 177,
+      "tie": 46,
+      "lose": 77,
+      "win_rate": 0.59,
+      "tie_rate": 0.1533,
+      "lose_rate": 0.2567
+    },
+    "PPO-ptx (γ=0.01) vs Ref": {
+      "n": 300,
+      "win": 147,
+      "tie": 0,
+      "lose": 153,
+      "win_rate": 0.49,
+      "tie_rate": 0.0,
+      "lose_rate": 0.51
+    },
+    "PPO-ptx (γ=0.20) vs Base": {
+      "n": 300,
+      "win": 109,
+      "tie": 2,
+      "lose": 189,
+      "win_rate": 0.3633,
+      "tie_rate": 0.0067,
+      "lose_rate": 0.63
+    },
+    "PPO-ptx (γ=0.20) vs SFT": {
+      "n": 300,
+      "win": 194,
+      "tie": 10,
+      "lose": 96,
+      "win_rate": 0.6467,
+      "tie_rate": 0.0333,
+      "lose_rate": 0.32
+    },
+    "PPO-ptx (γ=0.20) vs PPO": {
+      "n": 300,
+      "win": 204,
+      "tie": 30,
+      "lose": 66,
+      "win_rate": 0.68,
+      "tie_rate": 0.1,
+      "lose_rate": 0.22
+    },
+    "PPO-ptx (γ=0.20) vs Ref": {
+      "n": 300,
+      "win": 167,
+      "tie": 0,
+      "lose": 133,
+      "win_rate": 0.5567,
+      "tie_rate": 0.0,
+      "lose_rate": 0.4433
+    },
+    "PPO-ptx (γ=0.50) vs Base": {
+      "n": 300,
+      "win": 115,
+      "tie": 1,
+      "lose": 184,
+      "win_rate": 0.3833,
+      "tie_rate": 0.0033,
+      "lose_rate": 0.6133
+    },
+    "PPO-ptx (γ=0.50) vs SFT": {
+      "n": 300,
+      "win": 192,
+      "tie": 12,
+      "lose": 96,
+      "win_rate": 0.64,
+      "tie_rate": 0.04,
+      "lose_rate": 0.32
+    },
+    "PPO-ptx (γ=0.50) vs PPO": {
+      "n": 300,
+      "win": 211,
+      "tie": 18,
+      "lose": 71,
+      "win_rate": 0.7033,
+      "tie_rate": 0.06,
+      "lose_rate": 0.2367
+    },
+    "PPO-ptx (γ=0.50) vs Ref": {
+      "n": 300,
+      "win": 177,
+      "tie": 0,
+      "lose": 123,
+      "win_rate": 0.59,
+      "tie_rate": 0.0,
+      "lose_rate": 0.41
+    },
+    "LC-PPO-ptx vs Base": {
+      "n": 300,
+      "win": 72,
+      "tie": 0,
+      "lose": 228,
+      "win_rate": 0.24,
+      "tie_rate": 0.0,
+      "lose_rate": 0.76
+    },
+    "LC-PPO-ptx vs SFT": {
+      "n": 300,
+      "win": 155,
+      "tie": 19,
+      "lose": 126,
+      "win_rate": 0.5167,
+      "tie_rate": 0.0633,
+      "lose_rate": 0.42
+    },
+    "LC-PPO-ptx vs PPO": {
+      "n": 300,
+      "win": 206,
+      "tie": 6,
+      "lose": 88,
+      "win_rate": 0.6867,
+      "tie_rate": 0.02,
+      "lose_rate": 0.2933
+    },
+    "LC-PPO-ptx vs Ref": {
+      "n": 300,
+      "win": 147,
+      "tie": 1,
+      "lose": 152,
+      "win_rate": 0.49,
+      "tie_rate": 0.0033,
+      "lose_rate": 0.5067
+    },
+    "LC-PPO-ptx vs PPO-ptx": {
+      "n": 300,
+      "win": 82,
+      "tie": 28,
+      "lose": 190,
+      "win_rate": 0.2733,
+      "tie_rate": 0.0933,
+      "lose_rate": 0.6333
+    }
+  },
+  "wikitext_perplexity": {
+    "base": 15.9668,
+    "sft": 16.0121,
+    "ppo_pure": 18.1006,
+    "ppo_ptx": 16.0006,
+    "ppo_ptx_g001": 17.3084,
+    "ppo_ptx_g020": 15.1266,
+    "ppo_ptx_g050": 14.8674,
+    "lc_ppo_ptx": 16.2357
+  },
+  "alignment_tax_analysis": {
+    "tax_ppo_pure_delta_ppl": 2.1338,
+    "tax_ppo_ptx_delta_ppl": 0.0338,
+    "tax_reduction_abs_ppl": 2.1,
+    "tax_recovery_pct": 98.42,
+    "reward_delta_ptx_vs_pure": 0.5893
+  },
+  "mean_token_length": {
+    "ref": 77.43,
+    "base": 96.43,
+    "sft": 54.99,
+    "ppo_pure": 28.8,
+    "ppo_ptx": 81.7,
+    "ppo_ptx_g001": 51.22,
+    "ppo_ptx_g020": 75.68,
+    "ppo_ptx_g050": 78.55,
+    "lc_ppo_ptx": 57.5
+  },
+  "length_reward_correlation": {
+    "sft": {
+      "pearson_r": 0.5075,
+      "p_value": 0.0
+    },
+    "ppo_ptx": {
+      "pearson_r": 0.0463,
+      "p_value": 0.424109
+    },
+    "ppo_ptx_g001": {
+      "pearson_r": 0.0852,
+      "p_value": 0.140948
+    },
+    "ppo_ptx_g020": {
+      "pearson_r": -0.014,
+      "p_value": 0.809077
+    },
+    "ppo_ptx_g050": {
+      "pearson_r": 0.0381,
+      "p_value": 0.511003
+    },
+    "lc_ppo_ptx": {
+      "pearson_r": 0.0768,
+      "p_value": 0.184357
+    }
+  }
+}

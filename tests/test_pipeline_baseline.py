@@ -292,6 +292,79 @@ class TestModule4MetricsAndVisualization(unittest.TestCase):
             shutil.rmtree(dirs["ppo_pure_final"])
             self.assertEqual(mod_eval.detect_ppo_adapter_dir("ppo_pure", search_roots=[root]), dirs["ppo_pure_checkpoint_step_200"])
 
+    def test_detect_extended_gamma_and_lc_no_collision(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            names = ["ppo_pure_final", "ppo_ptx_final", "ppo_ptx_g001", "ppo_ptx_g020", "ppo_ptx_g050", "lc_ppo_ptx_final"]
+            dirs = {}
+            for nm in names:
+                d = root / nm
+                d.mkdir(parents=True)
+                (d / "adapter_config.json").write_text("{}", encoding="utf-8")
+                dirs[nm] = d
+
+            self.assertEqual(mod_eval.detect_ppo_adapter_dir("ppo_ptx", search_roots=[root]), dirs["ppo_ptx_final"])
+            self.assertEqual(mod_eval.detect_ppo_adapter_dir("ppo_ptx_g001", search_roots=[root]), dirs["ppo_ptx_g001"])
+            self.assertEqual(mod_eval.detect_ppo_adapter_dir("ppo_ptx_g020", search_roots=[root]), dirs["ppo_ptx_g020"])
+            self.assertEqual(mod_eval.detect_ppo_adapter_dir("ppo_ptx_g050", search_roots=[root]), dirs["ppo_ptx_g050"])
+            self.assertEqual(mod_eval.detect_ppo_adapter_dir("lc_ppo_ptx", search_roots=[root]), dirs["lc_ppo_ptx_final"])
+
+    def test_extended_gamma_sweep_summary_and_pareto_export(self):
+        df = self._build_synthetic_df(n=20, include_ppo_pure=True)
+        rng = np.random.default_rng(7)
+        extra_resps = {
+            "ppo_ptx_g001": ["G001 resp." for _ in range(20)],
+            "ppo_ptx_g020": ["G020 resp." for _ in range(20)],
+            "ppo_ptx_g050": ["G050 resp." for _ in range(20)],
+            "lc_ppo_ptx": ["LC resp." for _ in range(20)],
+        }
+        df_ext = mod_eval.build_benchmark_dataframe(
+            ids=df["id"].tolist(), categories=df["category"].tolist(), queries=df["query"].tolist(),
+            reference_responses=df["reference_response"].tolist(),
+            base_responses=df["base_response"].tolist(), sft_responses=df["sft_response"].tolist(),
+            ppo_pure_responses=df["ppo_pure_response"].tolist(), ppo_ptx_responses=df["ppo_ptx_response"].tolist(),
+            rewards={
+                "ref": df["reward_ref"].tolist(), "base": df["reward_base"].tolist(),
+                "sft": df["reward_sft"].tolist(), "ppo_pure": df["reward_ppo_pure"].tolist(),
+                "ppo_ptx": df["reward_ppo_ptx"].tolist(),
+                "ppo_ptx_g001": (rng.normal(-2.8, 0.4, 20)).tolist(),
+                "ppo_ptx_g020": (rng.normal(-3.1, 0.4, 20)).tolist(),
+                "ppo_ptx_g050": (rng.normal(-3.3, 0.4, 20)).tolist(),
+                "lc_ppo_ptx": (rng.normal(-2.6, 0.4, 20)).tolist(),
+            },
+            token_lengths={
+                "ref": df["len_ref"].tolist(), "base": df["len_base"].tolist(),
+                "sft": df["len_sft"].tolist(), "ppo_pure": df["len_ppo_pure"].tolist(),
+                "ppo_ptx": df["len_ppo_ptx"].tolist(),
+                "ppo_ptx_g001": [52] * 20, "ppo_ptx_g020": [48] * 20, "ppo_ptx_g050": [46] * 20, "lc_ppo_ptx": [55] * 20,
+            },
+            extra_responses=extra_resps,
+        )
+        perplexities = {
+            "base": 11.4, "sft": 12.1, "ppo_pure": 16.8,
+            "ppo_ptx_g001": 14.5, "ppo_ptx": 12.5, "ppo_ptx_g020": 11.9, "ppo_ptx_g050": 11.6,
+            "lc_ppo_ptx": 12.2,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "eval_unified"
+            metrics = mod_eval.run_analytics_and_export(df_ext, perplexities, out_dir)
+            self.assertIn("ppo_ptx_g001", metrics["mean_reward"])
+            self.assertIn("lc_ppo_ptx", metrics["wikitext_perplexity"])
+            self.assertIn("LC-PPO-ptx vs PPO-ptx", metrics["win_tie_lose"])
+
+            gs_file = out_dir / "gamma_sweep_summary.json"
+            fig6_file = out_dir / "fig6_gamma_pareto_curve.png"
+            self.assertTrue(gs_file.exists() and gs_file.stat().st_size > 0)
+            self.assertTrue(fig6_file.exists() and fig6_file.stat().st_size > 0)
+            gs_data = json.loads(gs_file.read_text(encoding="utf-8"))
+            self.assertEqual([p["gamma"] for p in gs_data["gamma_sweep_points"]], [0.0, 0.01, 0.05, 0.2, 0.5])
+            self.assertIsNotNone(gs_data["lc_ppo_ptx_point"])
+            for pt in gs_data["gamma_sweep_points"] + [gs_data["lc_ppo_ptx_point"]]:
+                self.assertIsNotNone(pt["win_rate_vs_sft_pct"], f"Missing win_rate_vs_sft_pct for {pt['model_key']}")
+                self.assertIsNotNone(pt["win_rate_vs_base_pct"], f"Missing win_rate_vs_base_pct for {pt['model_key']}")
+                self.assertGreaterEqual(pt["win_rate_vs_sft_pct"], 0.0)
+                self.assertLessEqual(pt["win_rate_vs_sft_pct"], 100.0)
+
     def test_full_8_artifacts_export(self):
         df = self._build_synthetic_df(n=50, include_ppo_pure=True)
         perplexities = {"base": 11.40, "sft": 12.10, "ppo_pure": 16.85, "ppo_ptx": 12.45}

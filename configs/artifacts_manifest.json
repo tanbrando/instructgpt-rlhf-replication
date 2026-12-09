@@ -44,22 +44,37 @@
   },
   "extended_checkpoints_planned": {
     "ppo_ptx_g001": {
-      "slug": "TBD",
+      "slug": "quctrnhu/rlhf-instructgpt-gamma-sweep",
+      "url": "https://www.kaggle.com/datasets/quctrnhu/rlhf-instructgpt-gamma-sweep",
+      "kaggle_mount": "/kaggle/input/datasets/quctrnhu/rlhf-instructgpt-gamma-sweep/ppo_ptx_g001",
       "owner": "Trần Hữu Quốc",
       "ptx_coef": 0.01,
-      "status": "planned"
+      "notebook": "notebooks/extended/03c_gamma_sweep.ipynb",
+      "output_dir_name": "ppo_ptx_g001",
+      "training_log_name": "ppo_ptx_g001_training_log.jsonl",
+      "status": "completed"
     },
     "ppo_ptx_g020": {
-      "slug": "TBD",
+      "slug": "quctrnhu/rlhf-instructgpt-gamma-sweep",
+      "url": "https://www.kaggle.com/datasets/quctrnhu/rlhf-instructgpt-gamma-sweep",
+      "kaggle_mount": "/kaggle/input/datasets/quctrnhu/rlhf-instructgpt-gamma-sweep/ppo_ptx_g020",
       "owner": "Trần Hữu Quốc",
       "ptx_coef": 0.2,
-      "status": "planned"
+      "notebook": "notebooks/extended/03c_gamma_sweep.ipynb",
+      "output_dir_name": "ppo_ptx_g020",
+      "training_log_name": "ppo_ptx_g020_training_log.jsonl",
+      "status": "completed"
     },
     "ppo_ptx_g050": {
-      "slug": "TBD",
+      "slug": "quctrnhu/rlhf-instructgpt-gamma-sweep",
+      "url": "https://www.kaggle.com/datasets/quctrnhu/rlhf-instructgpt-gamma-sweep",
+      "kaggle_mount": "/kaggle/input/datasets/quctrnhu/rlhf-instructgpt-gamma-sweep/ppo_ptx_g050",
       "owner": "Trần Hữu Quốc",
       "ptx_coef": 0.5,
-      "status": "planned"
+      "notebook": "notebooks/extended/03c_gamma_sweep.ipynb",
+      "output_dir_name": "ppo_ptx_g050",
+      "training_log_name": "ppo_ptx_g050_training_log.jsonl",
+      "status": "completed"
     },
     "lc_ppo_ptx": {
       "slug": "rnvnnht/run-lc-ppo-ptx",
