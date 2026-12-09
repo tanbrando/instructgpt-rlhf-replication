@@ -108,7 +108,7 @@
       "url": "https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-rm-v2",
       "kaggle_mount": "/kaggle/input/datasets/tanbrando/rlhf-instructgpt-rs-rm-v2/oasst1_pythia_rm_v2",
       "notebook_url": "https://www.kaggle.com/code/tanbrando/rlhf-instructgpt-rm-v2",
-      "owner": "Trần Văn Nhật / Nguyễn Minh Tấn",
+      "owner": "Nguyễn Minh Tấn",
       "notebook": "notebooks/extended/02b_train_rm_v2_debiased.ipynb",
       "output_dir_name": "oasst1_pythia_rm_v2",
       "debiasing": {
@@ -124,7 +124,7 @@
       "url": "https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-ppo-ptx-w-rmv2",
       "kaggle_mount": "/kaggle/input/datasets/tanbrando/rlhf-instructgpt-rs-ppo-ptx-w-rmv2/run_ppo_ptx_rm_v2/ppo_ptx_final",
       "notebook_url": "https://www.kaggle.com/code/tanbrando/rlhf-instructgpt-ppo-ptx-w-rmv2",
-      "owner": "Trần Văn Nhật / Nguyễn Minh Tấn",
+      "owner": "Nguyễn Minh Tấn",
       "ptx_coef": 0.05,
       "steps": 250,
       "reward_model": "rm_v2_debiased",

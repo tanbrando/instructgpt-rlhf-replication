@@ -18,14 +18,14 @@ Thay vì dừng lại ở việc tái lập các giai đoạn huấn luyện cơ
 flowchart LR
     Base["Base Model<br/>Pythia-1.4B (FP16)"] --> SFT["Stage 1: SFT<br/>Dolly-15k + LoRA<br/>(Quốc)"]
     SFT --> RM1["Stage 2a: RM_v1<br/>OASST1 Listwise Ranking<br/>(Nhật)"]
-    SFT --> RM2["Stage 2b: RM_v2 (Debiased)<br/>OASST1 + Repetition Negatives<br/>(Nhật & Tấn)"]
+    SFT --> RM2["Stage 2b: RM_v2 (Debiased)<br/>OASST1 + Repetition Negatives<br/>(Tấn)"]
     SFT --> PPO["Stage 3a: PPO Pure & PPO-ptx<br/>Baseline gamma=0, 0.05<br/>(Tấn)"]
     RM1 --> PPO
     SFT --> Sweep["Stage 3b: Alignment Tax Sweep<br/>gamma in {0.01, 0.20, 0.50}<br/>(Quốc)"]
     RM1 --> Sweep
     SFT --> LC["Stage 3c: LC-PPO-ptx<br/>Soft Band Penalty [30, 90]<br/>(Nhật)"]
     RM1 --> LC
-    SFT --> PPORM2["Stage 3d: PPO-ptx (RM_v2)<br/>gamma=0.05<br/>(Nhật & Tấn)"]
+    SFT --> PPORM2["Stage 3d: PPO-ptx (RM_v2)<br/>gamma=0.05<br/>(Tấn)"]
     RM2 --> PPORM2
     Base --> Eval["Stage 4: Unified Multi-Axis Eval<br/>RM + PPL + 4-gram Rep + TruthfulQA + Gemini-3.5-Flash-Lite + Human Eval<br/>(Quốc & Cả nhóm)"]
     SFT --> Eval

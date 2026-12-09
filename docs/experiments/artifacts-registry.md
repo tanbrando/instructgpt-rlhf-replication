@@ -24,8 +24,8 @@ Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets*
 | **PPO-ptx ($\gamma = 0.20$)** | `ptx_coef = 0.20`, 250 steps, `seed = 42` | Trần Hữu Quốc | [`quctrnhu/rlhf-instructgpt-gamma-sweep`](https://www.kaggle.com/datasets/quctrnhu/rlhf-instructgpt-gamma-sweep) | **Completed** |
 | **PPO-ptx ($\gamma = 0.50$)** | `ptx_coef = 0.50`, 250 steps, `seed = 42` | Trần Hữu Quốc | [`quctrnhu/rlhf-instructgpt-gamma-sweep`](https://www.kaggle.com/datasets/quctrnhu/rlhf-instructgpt-gamma-sweep) | **Completed** |
 | **Length-Controlled PPO-ptx (`LC-PPO-ptx`)** | `ptx_coef = 0.05`, Soft Band `[30, 90]`, $\lambda_{\text{short}}=0.015$, $\lambda_{\text{long}}=0.010$, 250 steps (mean valid len 50 step cuối = `53.63` token) | Trần Văn Nhật | [`rnvnnht/run-lc-ppo-ptx`](https://www.kaggle.com/datasets/rnvnnht/run-lc-ppo-ptx) | **Completed** |
-| **Debiased Reward Model (`RM_v2`)** | OASST1 + `25%` synthetic repetition negatives (`train`-only) | Trần Văn Nhật / Nguyễn Minh Tấn | [`tanbrando/rlhf-instructgpt-rs-rm-v2`](https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-rm-v2) | **Completed** |
-| **PPO-ptx (`RM_v2`)** | `ptx_coef = 0.05`, 250 steps, dùng `RM_v2` làm hàm thưởng | Trần Văn Nhật / Nguyễn Minh Tấn | [`tanbrando/rlhf-instructgpt-rs-ppo-ptx-w-rmv2`](https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-ppo-ptx-w-rmv2) | **Completed** |
+| **Debiased Reward Model (`RM_v2`)** | OASST1 + `25%` synthetic repetition negatives (`train`-only) | Nguyễn Minh Tấn | [`tanbrando/rlhf-instructgpt-rs-rm-v2`](https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-rm-v2) | **Completed** |
+| **PPO-ptx (`RM_v2`)** | `ptx_coef = 0.05`, 250 steps, dùng `RM_v2` làm hàm thưởng | Nguyễn Minh Tấn | [`tanbrando/rlhf-instructgpt-rs-ppo-ptx-w-rmv2`](https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-ppo-ptx-w-rmv2) | **Completed** |
 
 ---
 
@@ -42,8 +42,8 @@ Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets*
 | Extended (`LC-PPO-ptx`) | [03b_train_lc_ppo_ptx.ipynb](../../notebooks/extended/03b_train_lc_ppo_ptx.ipynb) | Huấn luyện Length-Controlled PPO-ptx (Soft Band Penalty) | Trần Văn Nhật | [RLHF-InstructGPT (LC-PPO-ptx)](https://www.kaggle.com/code/rnvnnht/rlhf-instructgpt-lc-ppo-ptx) |
 | Extended (Unified Eval) | [04b_eval_unified.ipynb](../../notebooks/extended/04b_eval_unified.ipynb) | Đánh giá hợp nhất toàn bộ biến thể ($\gamma$-Sweep + `LC-PPO-ptx`) & Pareto Curve | Trần Hữu Quốc | [04b-eval-unified](https://www.kaggle.com/code/quctrnhu/04b-eval-unified) |
 | Extended (TruthfulQA) | [04c_truthfulqa_eval.ipynb](../../notebooks/extended/04c_truthfulqa_eval.ipynb) | Đánh giá TruthfulQA MC1/MC2 (200 mẫu) cho toàn bộ biến thể & xuất biểu đồ | Trần Hữu Quốc | *(Cập nhật sau khi chạy trên Kaggle)* |
-| Extended (`RM_v2`) | [02b_train_rm_v2_debiased.ipynb](../../notebooks/extended/02b_train_rm_v2_debiased.ipynb) | Huấn luyện Anti-Repetition Debiased RM (`RM_v2`, OASST1 + mẫu âm lặp câu chỉ trên `train`) | Trần Văn Nhật / Nguyễn Minh Tấn | [RLHF-InstructGPT (RM-v2)](https://www.kaggle.com/code/tanbrando/rlhf-instructgpt-rm-v2) |
-| Extended (`PPO-ptx RM_v2`) | [03d_train_ppo_ptx_rm_v2.ipynb](../../notebooks/extended/03d_train_ppo_ptx_rm_v2.ipynb) | Huấn luyện `PPO-ptx` ($\gamma = 0.05$) với `RM_v2` để đối chứng trực tiếp với `LC-PPO-ptx` | Trần Văn Nhật / Nguyễn Minh Tấn | [RLHF-InstructGPT (PPO-ptx w/ RM_v2)](https://www.kaggle.com/code/tanbrando/rlhf-instructgpt-ppo-ptx-w-rmv2) |
+| Extended (`RM_v2`) | [02b_train_rm_v2_debiased.ipynb](../../notebooks/extended/02b_train_rm_v2_debiased.ipynb) | Huấn luyện Anti-Repetition Debiased RM (`RM_v2`, OASST1 + mẫu âm lặp câu chỉ trên `train`) | Nguyễn Minh Tấn | [RLHF-InstructGPT (RM-v2)](https://www.kaggle.com/code/tanbrando/rlhf-instructgpt-rm-v2) |
+| Extended (`PPO-ptx RM_v2`) | [03d_train_ppo_ptx_rm_v2.ipynb](../../notebooks/extended/03d_train_ppo_ptx_rm_v2.ipynb) | Huấn luyện `PPO-ptx` ($\gamma = 0.05$) với `RM_v2` để đối chứng trực tiếp với `LC-PPO-ptx` | Nguyễn Minh Tấn | [RLHF-InstructGPT (PPO-ptx w/ RM_v2)](https://www.kaggle.com/code/tanbrando/rlhf-instructgpt-ppo-ptx-w-rmv2) |
 
 ---
 
