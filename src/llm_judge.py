@@ -35,7 +35,7 @@ except ImportError:
     load_dotenv = None  # type: ignore
 
 
-DEFAULT_MODEL = "gemini-3.1-flash-lite-preview"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_CSV_PATH = Path("results/benchmark_full_300.csv")
 DEFAULT_OUT_JSONL = Path("results/llm_judge_results.jsonl")
 DEFAULT_OUT_DIR = Path("results")
@@ -125,40 +125,113 @@ def resolve_swapped_verdicts(verdict_ab: str, verdict_ba: str) -> Tuple[str, boo
     return "TIE", False
 
 
+class QuotaExhaustedError(RuntimeError):
+    """Ném ra khi toàn bộ danh sách GEMINI_API_KEYS đều đã chạm quota (429)."""
+
+
+def parse_api_keys(raw_keys: Optional[Any]) -> List[str]:
+    """Chuẩn hóa danh sách API key từ chuỗi (phân tách `,`, `;`, xuống dòng) hoặc sequence."""
+    if raw_keys is None:
+        return []
+    tokens: List[str] = []
+    if isinstance(raw_keys, str):
+        tokens = re.split(r"[,;\r\n]+", raw_keys)
+    else:
+        for item in raw_keys:
+            tokens.extend(re.split(r"[,;\r\n]+", str(item or "")))
+    cleaned: List[str] = []
+    seen = set()
+    for tok in tokens:
+        k = tok.strip().strip('"').strip("'")
+        if not k or "your_gemini_api_key" in k.lower():
+            continue
+        if k not in seen:
+            seen.add(k)
+            cleaned.append(k)
+    return cleaned
+
+
+def load_api_keys_from_env() -> List[str]:
+    """Đọc danh sách key từ `GEMINI_API_KEYS` và fallback `GEMINI_API_KEY` (khử trùng lặp, giữ thứ tự)."""
+    keys = parse_api_keys(os.environ.get("GEMINI_API_KEYS", ""))
+    for k in parse_api_keys(os.environ.get("GEMINI_API_KEY", "")):
+        if k not in keys:
+            keys.append(k)
+    return keys
+
+
 def _is_retryable_error(exc: Exception) -> bool:
     msg = f"{type(exc).__name__}: {exc}".lower()
     return any(tok in msg for tok in ("429", "rate limit", "rate_limit", "quota", "resource_exhausted", "503", "500", "timeout", "temporarily"))
 
 
+def _is_quota_429(exc: Exception) -> bool:
+    msg = f"{type(exc).__name__}: {exc}".lower()
+    return any(tok in msg for tok in ("429", "quota exceeded", "resource_exhausted", "free_tier_requests"))
+
+
+def _is_daily_quota_429(exc: Exception) -> bool:
+    msg = f"{type(exc).__name__}: {exc}".lower()
+    return _is_quota_429(exc) and any(tok in msg for tok in ("per day", "free_tier_requests", "daily"))
+
+
 class GeminiJudgeClient:
-    """Client gọi Gemini API (`gemini-2.5-flash`) có exponential backoff & jitter khi gặp lỗi 429."""
+    """Client gọi Gemini API có xoay vòng danh sách API key & exponential backoff khi gặp 429/503."""
 
     def __init__(
         self,
-        api_key: str,
+        api_key: Optional[str] = None,
         model: str = DEFAULT_MODEL,
         max_retries: int = 5,
         base_delay: float = 2.0,
         timeout: float = 60.0,
+        api_keys: Optional[Sequence[str]] = None,
     ) -> None:
-        if not api_key or "your_gemini_api_key" in api_key:
-            raise ValueError("Thiếu GEMINI_API_KEY hợp lệ. Hãy điền key thật vào file `.env` hoặc biến môi trường.")
-        self.api_key = api_key
+        merged: List[str] = []
+        for src in (api_keys, api_key):
+            for k in parse_api_keys(src):
+                if k not in merged:
+                    merged.append(k)
+        if not merged:
+            raise ValueError("Thiếu GEMINI_API_KEYS hoặc GEMINI_API_KEY hợp lệ trong `.env` hoặc biến môi trường.")
+        self.api_keys = merged
+        self.api_key = merged[0]
         self.model = model
         self.max_retries = max_retries
         self.base_delay = base_delay
         self.timeout = timeout
-        self._genai_client = None
-        try:
-            from google import genai  # type: ignore
-            self._genai_client = genai.Client(api_key=api_key)
-        except Exception:
-            self._genai_client = None
+        self._key_cursor = 0
+        self._exhausted_indices: set[int] = set()
+        self._genai_clients: List[Any] = []
+        for k in self.api_keys:
+            client = None
+            try:
+                from google import genai  # type: ignore
+                client = genai.Client(api_key=k)
+            except Exception:
+                client = None
+            self._genai_clients.append(client)
 
-    def _call_once(self, user_prompt: str) -> str:
-        if self._genai_client is not None:
+    def _active_indices(self) -> List[int]:
+        return [i for i in range(len(self.api_keys)) if i not in self._exhausted_indices]
+
+    def _next_active_key_index(self) -> int:
+        active = self._active_indices()
+        if not active:
+            raise QuotaExhaustedError(f"Tất cả {len(self.api_keys)} Gemini API key đều đã hết quota.")
+        n = len(self.api_keys)
+        for offset in range(n):
+            idx = (self._key_cursor + offset) % n
+            if idx not in self._exhausted_indices:
+                self._key_cursor = (idx + 1) % n
+                return idx
+        raise QuotaExhaustedError(f"Tất cả {len(self.api_keys)} Gemini API key đều đã hết quota.")
+
+    def _call_once_with_key(self, key_idx: int, user_prompt: str) -> str:
+        genai_client = self._genai_clients[key_idx]
+        if genai_client is not None:
             from google.genai import types  # type: ignore
-            resp = self._genai_client.models.generate_content(
+            resp = genai_client.models.generate_content(
                 model=self.model,
                 contents=user_prompt,
                 config=types.GenerateContentConfig(
@@ -170,7 +243,8 @@ class GeminiJudgeClient:
             return str(getattr(resp, "text", "") or "")
 
         import requests
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent?key={self.api_key}"
+        key = self.api_keys[key_idx]
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent?key={key}"
         payload = {
             "systemInstruction": {"parts": [{"text": JUDGE_SYSTEM_PROMPT}]},
             "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
@@ -186,19 +260,35 @@ class GeminiJudgeClient:
         data = r.json()
         return data["candidates"][0]["content"]["parts"][0]["text"]
 
+    def _call_once(self, user_prompt: str) -> str:
+        return self._call_once_with_key(self._next_active_key_index(), user_prompt)
+
     def __call__(self, prompt: str, response_a: str, response_b: str) -> Tuple[str, str, bool]:
         user_prompt = build_judge_user_prompt(prompt, response_a, response_b)
         last_exc: Optional[Exception] = None
-        for attempt in range(self.max_retries + 1):
+        total_attempts = max(self.max_retries, len(self.api_keys) * 2) + 1
+        for attempt in range(total_attempts):
+            key_idx = self._next_active_key_index()
             try:
-                raw = self._call_once(user_prompt)
+                raw = self._call_once_with_key(key_idx, user_prompt)
                 return parse_judge_verdict(raw)
             except Exception as exc:
                 last_exc = exc
-                if attempt >= self.max_retries or not _is_retryable_error(exc):
+                if _is_daily_quota_429(exc):
+                    self._exhausted_indices.add(key_idx)
+                    rem = len(self._active_indices())
+                    print(f"[KeyRotate] Key #{key_idx + 1}/{len(self.api_keys)} hết quota ngày (429). Còn {rem} key khả dụng.")
+                    if rem == 0:
+                        raise QuotaExhaustedError(f"Tất cả {len(self.api_keys)} Gemini API key đều đã hết quota ngày (429).") from exc
+                    continue
+                if not _is_retryable_error(exc) or attempt >= total_attempts - 1:
                     break
-                delay = self.base_delay * (2 ** attempt) + random.uniform(0.0, 0.75)
-                print(f"[Backoff] Lỗi tạm thời ({type(exc).__name__}), đợi {delay:.1f}s (attempt {attempt + 1}/{self.max_retries})...")
+                if _is_quota_429(exc) and len(self._active_indices()) > 1:
+                    print(f"[KeyRotate] Key #{key_idx + 1} chạm 429 RPM, xoay sang key tiếp theo...")
+                    time.sleep(0.5)
+                    continue
+                delay = self.base_delay * (2 ** min(attempt, 4)) + random.uniform(0.0, 0.75)
+                print(f"[Backoff] Lỗi tạm thời ({type(exc).__name__}), đợi {delay:.1f}s (attempt {attempt + 1}/{total_attempts - 1})...")
                 time.sleep(delay)
         return "TIE", f"api_error:{type(last_exc).__name__}", False
 
@@ -366,42 +456,47 @@ def run_llm_judge(
         and sample_df[f"{m2}_response"].fillna("").astype(str).str.strip().ne("").any()
     ]
 
+    quota_stopped = False
     with open(out_jsonl, "a", encoding="utf-8") as f_out:
-        for pname, m1, m2 in active_pairs:
-            col1, col2 = f"{m1}_response", f"{m2}_response"
-            for _, row in sample_df.iterrows():
-                sid = str(row["id"])
-                if (pname, sid) in existing:
-                    continue
-                q = str(row["query"])
-                r1 = str(row[col1] or "")
-                r2 = str(row[col2] or "")
+        try:
+            for pname, m1, m2 in active_pairs:
+                col1, col2 = f"{m1}_response", f"{m2}_response"
+                for _, row in sample_df.iterrows():
+                    sid = str(row["id"])
+                    if (pname, sid) in existing:
+                        continue
+                    q = str(row["query"])
+                    r1 = str(row[col1] or "")
+                    r2 = str(row[col2] or "")
 
-                v_ab, reason_ab, ok_ab = judge_fn(q, r1, r2)
-                if rpm_delay > 0:
-                    time.sleep(rpm_delay)
-                v_ba, reason_ba, ok_ba = judge_fn(q, r2, r1)
-                if rpm_delay > 0:
-                    time.sleep(rpm_delay)
+                    v_ab, reason_ab, ok_ab = judge_fn(q, r1, r2)
+                    if rpm_delay > 0:
+                        time.sleep(rpm_delay)
+                    v_ba, reason_ba, ok_ba = judge_fn(q, r2, r1)
+                    if rpm_delay > 0:
+                        time.sleep(rpm_delay)
 
-                outcome, consistent = resolve_swapped_verdicts(v_ab, v_ba)
-                rec = {
-                    "pair_name": pname,
-                    "m1_key": m1,
-                    "m2_key": m2,
-                    "id": sid,
-                    "category": str(row.get("category", "")),
-                    "verdict_ab": v_ab,
-                    "verdict_ba": v_ba,
-                    "final_outcome": outcome,
-                    "position_consistent": consistent,
-                    "parse_ok": bool(ok_ab and ok_ba),
-                    "reason_ab": reason_ab,
-                    "reason_ba": reason_ba,
-                }
-                f_out.write(json.dumps(rec, ensure_ascii=False) + "\n")
-                f_out.flush()
-                existing[(pname, sid)] = rec
+                    outcome, consistent = resolve_swapped_verdicts(v_ab, v_ba)
+                    rec = {
+                        "pair_name": pname,
+                        "m1_key": m1,
+                        "m2_key": m2,
+                        "id": sid,
+                        "category": str(row.get("category", "")),
+                        "verdict_ab": v_ab,
+                        "verdict_ba": v_ba,
+                        "final_outcome": outcome,
+                        "position_consistent": consistent,
+                        "parse_ok": bool(ok_ab and ok_ba),
+                        "reason_ab": reason_ab,
+                        "reason_ba": reason_ba,
+                    }
+                    f_out.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                    f_out.flush()
+                    existing[(pname, sid)] = rec
+        except QuotaExhaustedError as exc:
+            quota_stopped = True
+            print(f"[STOP] {exc} Đã lưu {len(existing)} bản ghi sạch vào {out_jsonl} để resume lần sau.")
 
     all_records = list(existing.values())
     summary = summarize_judge_records(all_records, pairs=active_pairs or pairs)
@@ -454,8 +549,9 @@ def main(argv: Optional[Sequence[str]] = None) -> Dict[str, Any]:
             return ("A" if len(ra) <= len(rb) + 20 else "B"), "mock_concise", True
         judge_fn: Callable[[str, str, str], Tuple[str, str, bool]] = _mock_judge
     else:
-        api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-        judge_fn = GeminiJudgeClient(api_key=api_key, model=args.model)
+        api_keys = load_api_keys_from_env()
+        print(f"[GeminiJudge] Model={args.model} | Số API key khả dụng: {len(api_keys)}")
+        judge_fn = GeminiJudgeClient(api_keys=api_keys, model=args.model)
 
     summary = run_llm_judge(
         df=df,

@@ -102,6 +102,31 @@ class TestLLMJudgeProtocol(unittest.TestCase):
             ):
                 self.assertTrue(fpath.exists() and fpath.stat().st_size > 0, f"Thiếu/rỗng: {fpath}")
 
+    def test_parse_api_keys_and_rotation_on_429(self):
+        parsed = lj.parse_api_keys(" k1, 'k2' ;\nk3\n your_gemini_api_key_here , k1 ")
+        self.assertEqual(parsed, ["k1", "k2", "k3"])
+
+        client = lj.GeminiJudgeClient(api_keys=["key1", "key2"], max_retries=2, base_delay=0.0)
+        client._genai_clients = [None, None]
+        called_keys = []
+
+        def _fake_call(key_idx, user_prompt):
+            called_keys.append(key_idx)
+            if key_idx == 0:
+                raise RuntimeError("HTTP 429: Quota exceeded per day limit: 20 free_tier_requests")
+            return '{"winner": "A", "reason": "rotated"}'
+
+        client._call_once_with_key = _fake_call  # type: ignore[method-assign]
+        w, reason, ok = client("prompt", "resp_a", "resp_b")
+        self.assertEqual((w, reason, ok), ("A", "rotated", True))
+        self.assertEqual(called_keys, [0, 1])
+        self.assertEqual(client._exhausted_indices, {0})
+
+        # Lần gọi tiếp theo không chạm key 0 đã hết quota nữa, dùng thẳng key 1
+        w2, _, ok2 = client("prompt", "resp_a", "resp_b")
+        self.assertEqual((w2, ok2), ("A", True))
+        self.assertEqual(called_keys[-1], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
