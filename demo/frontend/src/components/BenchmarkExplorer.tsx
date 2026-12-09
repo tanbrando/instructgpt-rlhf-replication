@@ -4,12 +4,14 @@ import type { BenchmarkSampleSummary } from "../types/api";
 
 interface BenchmarkExplorerProps {
   onSelectSample: (sampleId: string) => void;
+  compact?: boolean;
 }
 
 const PAGE_SIZE = 20;
 
 export const BenchmarkExplorer: React.FC<BenchmarkExplorerProps> = ({
   onSelectSample,
+  compact = false,
 }) => {
   const [category, setCategory] = useState("all");
   const [search, setSearch] = useState("");
@@ -65,13 +67,12 @@ export const BenchmarkExplorer: React.FC<BenchmarkExplorerProps> = ({
 
   return (
     <section>
-      <div className="hero-greeting">
-        <h1>Kho 300 mẫu Benchmark (Dolly-15k Test Set)</h1>
-        <p>
-          Tìm kiếm và lọc theo nhóm tác vụ, sau đó chọn bất kỳ mẫu nào để xem đối chiếu toàn bộ
-          phản hồi của các mô hình RLHF và câu trả lời chuẩn (Reference).
-        </p>
-      </div>
+      {!compact && (
+        <div className="editorial-hero-stamp">
+          <span className="editorial-num">03</span>
+          <h1 className="editorial-hero-title">Kho 300 mẫu Benchmark (Dolly-15k)</h1>
+        </div>
+      )}
 
       <div className="toolbar-row">
         <input
