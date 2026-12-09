@@ -137,6 +137,26 @@ class TestRMDebiasing(unittest.TestCase):
         self.assertEqual(rep["sft"], 0.0)
         self.assertGreater(rep["ppo_ptx"], rep["sft"])
 
+    def test_detect_ppo_adapter_dir_separates_baseline_and_rm_v2(self):
+        import tempfile
+        try:
+            mod_eval = _load_module("eval_and_visualize.py", "eval_and_visualize_detect_rmv2")
+        except ImportError as exc:
+            self.skipTest(f"dependency missing in current interpreter: {exc}")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            base_ptx = root / "tanbrando" / "rlhf-instructgpt-rs-ppo-ptx" / "ppo_ptx_final"
+            rmv2_ptx = root / "tanbrando" / "rlhf-instructgpt-rs-ppo-ptx-w-rmv2" / "run_ppo_ptx_rm_v2" / "ppo_ptx_final"
+            base_ptx.mkdir(parents=True)
+            rmv2_ptx.mkdir(parents=True)
+            (base_ptx / "adapter_config.json").write_text("{}", encoding="utf-8")
+            (rmv2_ptx / "adapter_config.json").write_text("{}", encoding="utf-8")
+
+            found_base = mod_eval.detect_ppo_adapter_dir("ppo_ptx", search_roots=[root])
+            found_rmv2 = mod_eval.detect_ppo_adapter_dir("ppo_ptx_rm_v2", search_roots=[root])
+            self.assertEqual(found_base, base_ptx)
+            self.assertEqual(found_rmv2, rmv2_ptx)
+
 
 if __name__ == "__main__":
     unittest.main()

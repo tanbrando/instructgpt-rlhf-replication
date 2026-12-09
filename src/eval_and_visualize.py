@@ -224,12 +224,14 @@ PPO_PTX_G001_DIR_OVERRIDE: Optional[str] = None  # ppo_ptx_g001/
 PPO_PTX_G020_DIR_OVERRIDE: Optional[str] = None  # ppo_ptx_g020/
 PPO_PTX_G050_DIR_OVERRIDE: Optional[str] = None  # ppo_ptx_g050/
 LC_PPO_PTX_DIR_OVERRIDE: Optional[str] = None    # lc_ppo_ptx_final/
+PPO_PTX_RM_V2_DIR_OVERRIDE: Optional[str] = None # run_ppo_ptx_rm_v2/ppo_ptx_final/
 
 EXTENDED_MODEL_SPECS: List[Tuple[str, Optional[float], str]] = [
     ("ppo_ptx_g001", 0.01, "PPO-ptx (γ=0.01)"),
     ("ppo_ptx_g020", 0.20, "PPO-ptx (γ=0.20)"),
     ("ppo_ptx_g050", 0.50, "PPO-ptx (γ=0.50)"),
     ("lc_ppo_ptx", 0.05, "LC-PPO-ptx (γ=0.05)"),
+    ("ppo_ptx_rm_v2", 0.05, "PPO-ptx (RM_v2)"),
 ]
 
 MAX_TEST_SAMPLES: Optional[int] = 300  # 300 mẫu đầu từ tests/test.parquet (đặt None để chạy full 620 mẫu)
@@ -1284,7 +1286,20 @@ def detect_ppo_adapter_dir(
             if variant == "ppo_pure" and "ptx" in rel_low:
                 continue
             if variant == "ppo_ptx":
-                if "pure" in rel_low or "lc_ppo_ptx" in rel_low or "lc-ppo-ptx" in rel_low or re.search(r"ppo_ptx_g\d+", rel_low):
+                if (
+                    "pure" in rel_low
+                    or "lc_ppo_ptx" in rel_low
+                    or "lc-ppo-ptx" in rel_low
+                    or "rm_v2" in rel_low
+                    or "rmv2" in rel_low
+                    or re.search(r"ppo_ptx_g\d+", rel_low)
+                ):
+                    continue
+            if variant == "ppo_ptx_rm_v2":
+                if "rm_v2" not in rel_low and "rmv2" not in rel_low:
+                    continue
+                if parent.name in (*target_names, "ppo_ptx_final"):
+                    finals.append(parent)
                     continue
             m = ckpt_re.match(parent.name)
             if parent.name in target_names:
@@ -1675,6 +1690,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser.add_argument("--ppo-ptx-g020-dir", type=str, default=PPO_PTX_G020_DIR_OVERRIDE)
     parser.add_argument("--ppo-ptx-g050-dir", type=str, default=PPO_PTX_G050_DIR_OVERRIDE)
     parser.add_argument("--lc-ppo-ptx-dir", type=str, default=LC_PPO_PTX_DIR_OVERRIDE)
+    parser.add_argument("--ppo-ptx-rm-v2-dir", type=str, default=PPO_PTX_RM_V2_DIR_OVERRIDE)
     parser.add_argument("--pure-log", type=str, default=None)
     parser.add_argument("--ptx-log", type=str, default=None)
     parser.add_argument("--max-test-samples", type=int, default=MAX_TEST_SAMPLES if MAX_TEST_SAMPLES is not None else 0)
@@ -1719,6 +1735,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
         "ppo_ptx_g020": args.ppo_ptx_g020_dir,
         "ppo_ptx_g050": args.ppo_ptx_g050_dir,
         "lc_ppo_ptx": args.lc_ppo_ptx_dir,
+        "ppo_ptx_rm_v2": args.ppo_ptx_rm_v2_dir,
     }
     extra_dirs: Dict[str, Optional[Path]] = {
         key: detect_ppo_adapter_dir(key, extra_override_map.get(key))
