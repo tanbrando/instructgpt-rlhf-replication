@@ -103,6 +103,40 @@ class TestRMDebiasing(unittest.TestCase):
         self.assertGreater(summary["base_response"], 50.0)
         self.assertEqual(summary["lc_ppo_ptx_response"], 0.0)
 
+    def test_eval_compute_all_metrics_includes_repetition_4gram_pct(self):
+        try:
+            import pandas as pd
+        except ImportError:
+            self.skipTest("pandas not installed in current interpreter")
+        mod_eval = _load_module("eval_and_visualize.py", "eval_and_visualize_mod_rmv2")
+        df = pd.DataFrame({
+            "id": [1, 2],
+            "category": ["open_qa", "classification"],
+            "query": ["q1", "q2"],
+            "reference_response": ["Clean unique reference text one.", "Clean unique reference text two."],
+            "base_response": [" ".join(["### Explanation: ### Example:"] * 5), " ".join(["### Explanation: ### Example:"] * 5)],
+            "sft_response": ["Short clean answer one here.", "Short clean answer two here."],
+            "ppo_pure_response": ["Short one.", "Short two."],
+            "ppo_ptx_response": [" ".join(["This sentence repeats itself again."] * 4), "Clean distinct response text here."],
+            "reward_ref": [-2.5, -2.6],
+            "reward_base": [-2.2, -2.3],
+            "reward_sft": [-2.8, -2.7],
+            "reward_ppo_pure": [-3.0, -3.1],
+            "reward_ppo_ptx": [-2.4, -2.5],
+            "len_ref": [10, 10],
+            "len_base": [40, 40],
+            "len_sft": [10, 10],
+            "len_ppo_pure": [5, 5],
+            "len_ppo_ptx": [30, 10],
+        })
+        ppls = {"base": 16.0, "sft": 16.1, "ppo_pure": 18.0, "ppo_ptx": 16.05}
+        metrics = mod_eval.compute_all_metrics(df, ppls)
+        self.assertIn("repetition_4gram_pct", metrics)
+        rep = metrics["repetition_4gram_pct"]
+        self.assertGreater(rep["base"], 50.0)
+        self.assertEqual(rep["sft"], 0.0)
+        self.assertGreater(rep["ppo_ptx"], rep["sft"])
+
 
 if __name__ == "__main__":
     unittest.main()

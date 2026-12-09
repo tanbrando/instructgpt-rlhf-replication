@@ -494,6 +494,7 @@ def compute_all_metrics(
         "ppo_ptx_g020": "PPO-ptx (γ=0.20)",
         "ppo_ptx_g050": "PPO-ptx (γ=0.50)",
         "lc_ppo_ptx": "LC-PPO-ptx",
+        "ppo_ptx_rm_v2": "PPO-ptx (RM_v2)",
     }
     for eg in extra_groups:
         dname = display_map.get(eg, eg)
@@ -531,6 +532,24 @@ def compute_all_metrics(
     for eg in extra_groups:
         wikitext_ppl[eg] = round(float(perplexities[eg]), 4) if perplexities.get(eg) is not None else None
 
+    def _ngram_rep_rate(text: Any, n: int = 4) -> float:
+        if text is None or n <= 0:
+            return 0.0
+        toks = str(text).lower().split()
+        if len(toks) < n:
+            return 0.0
+        ngs = [tuple(toks[i : i + n]) for i in range(len(toks) - n + 1)]
+        return float(1.0 - (len(set(ngs)) / len(ngs))) if ngs else 0.0
+
+    repetition_4gram_pct: Dict[str, Optional[float]] = {}
+    for g in groups:
+        resp_col = "reference_response" if g == "ref" else f"{g}_response"
+        if resp_col in df.columns and df[resp_col].notna().any():
+            vals = [_ngram_rep_rate(v, n=4) for v in df[resp_col].dropna().tolist()]
+            repetition_4gram_pct[g] = round(100.0 * (sum(vals) / len(vals)), 2) if vals else None
+        else:
+            repetition_4gram_pct[g] = None
+
     return {
         "num_samples": int(len(df)),
         "eps_tie_threshold": eps,
@@ -541,6 +560,7 @@ def compute_all_metrics(
         "alignment_tax_analysis": compute_alignment_tax_analysis(mean_reward, wikitext_ppl),
         "mean_token_length": mean_token_length,
         "length_reward_correlation": len_corr,
+        "repetition_4gram_pct": repetition_4gram_pct,
     }
 
 
