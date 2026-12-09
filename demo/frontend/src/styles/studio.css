@@ -1,4 +1,7 @@
 :root {
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-ui: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --ink-primary: #16222c;
   --ink-secondary: #435766;
   --ink-muted: #647b8c;
@@ -34,7 +37,7 @@ body {
   padding: 0;
   min-height: 100%;
   color: var(--ink-primary);
-  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-ui);
   -webkit-font-smoothing: antialiased;
   background-color: #cde1ec;
   background-image:
@@ -120,9 +123,11 @@ body {
 }
 
 .editorial-hero-title {
-  font-size: 1.45rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: 1.72rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
   color: var(--ink-primary);
   margin: 0;
 }
@@ -503,8 +508,10 @@ body {
 }
 
 .spotlight-title {
-  font-size: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.38rem;
   font-weight: 700;
+  line-height: 1.25;
   color: var(--ink-primary);
 }
 
@@ -616,7 +623,8 @@ body {
 }
 
 .arc-item-stat {
-  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -785,7 +793,8 @@ body {
 }
 
 .metric-pill {
-  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
   font-weight: 600;
   padding: 3px 9px;
   border-radius: 999px;
@@ -1032,9 +1041,10 @@ body {
 }
 
 .group-heading {
-  font-size: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   color: var(--ink-primary);
   margin: 22px 0 10px 2px;
 }
@@ -1094,8 +1104,13 @@ body {
 }
 
 .num-col {
+  font-family: var(--font-mono);
   text-align: right !important;
   font-variant-numeric: tabular-nums;
+}
+
+code {
+  font-family: var(--font-mono);
 }
 
 .figure-grid {
