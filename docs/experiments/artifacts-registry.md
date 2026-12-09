@@ -59,15 +59,3 @@ Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets*
 | `results/human_eval_summary.json` | Kết quả Blind Human Evaluation 50 mẫu/cặp & Fleiss' $\kappa$ | Planned (WP2.2) |
 | [results/benchmark_full_300.csv](../../results/benchmark_full_300.csv) | Bảng phản hồi chi tiết 300 mẫu của tất cả mô hình (dùng cho phân tích & Demo Offline Fallback) | **Sẵn sàng** |
 | [results/figures/*.png](../../results/figures) | Tập biểu đồ chuẩn công bố 300 DPI (`fig1`–`fig6`) phục vụ báo cáo IMRaD và Slide | **Sẵn sàng** |
-
----
-
-## 5. Bàn giao Tích hợp `PPO-ptx (RM_v2)`
-
-- **Đánh giá (Quốc — `04b_eval_unified`, `04c_truthfulqa_eval`, LLM Judge, Human Eval):**
-  1. Kéo code mới nhất có `ppo_ptx_rm_v2` từ nhánh `feat/debiased-rm-v2` (hoặc `develop` sau khi merge).
-  2. Gắn thêm duy nhất 1 Kaggle Dataset: **`tanbrando/rlhf-instructgpt-rs-ppo-ptx-w-rmv2`** (giữ nguyên `tanbrando/rlhf-instructgpt-rs-rm` làm RM chuẩn khi chạy `04b` để so sánh công bằng với baseline; `src/eval_and_visualize.py` tự tách riêng `ppo_ptx` và `ppo_ptx_rm_v2`).
-  3. Chạy lại `04b_eval_unified` $\to$ xuất `benchmark_full_300.csv` & `metrics_summary.json` mới (có cột `ppo_ptx_rm_v2_response` và chỉ số `repetition_4gram_pct`), rồi đưa `ppo_ptx_rm_v2` vào `04c_truthfulqa_eval`, `gemini-3.5-flash-lite` Judge (cặp `PPO-ptx (RM_v2) vs PPO-ptx` và `PPO-ptx (RM_v2) vs LC-PPO-ptx`) và Blind Human Eval.
-- **Demo Backend (Nhật — `demo/modal_server.py`):**
-  1. Nạp thêm adapter `ppo_ptx_rm_v2` từ dataset **`tanbrando/rlhf-instructgpt-rs-ppo-ptx-w-rmv2`** (`run_ppo_ptx_rm_v2/ppo_ptx_final`).
-  2. Giữ nguyên contract `POST /generate`; chỉ bổ sung key `"ppo_ptx_rm_v2"` vào danh sách model trả về.
