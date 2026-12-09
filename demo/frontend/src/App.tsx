@@ -136,7 +136,13 @@ export const App: React.FC = () => {
     setIncludeGammaSweep(true);
     if (lastAction?.type === "sample") {
       void handleSelectBenchmarkSample(lastAction.sampleId);
-    } else if (instruction.trim()) {
+      return;
+    }
+    if (lastAction?.type === "compare") {
+      void runCompare(lastAction.instruction, lastAction.context, true);
+      return;
+    }
+    if (instruction.trim()) {
       void runCompare(instruction, context, true);
     }
   };

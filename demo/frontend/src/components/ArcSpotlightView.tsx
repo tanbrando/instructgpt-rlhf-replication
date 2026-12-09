@@ -51,14 +51,38 @@ export const ArcSpotlightView: React.FC<ArcSpotlightViewProps> = ({
 
   const [selectedIdx, setSelectedIdx] = useState(initialIdx);
   const [copied, setCopied] = useState(false);
+  const railRef = useRef<HTMLDivElement | null>(null);
   const lastWheelTsRef = useRef(0);
   const copyTimerRef = useRef<number | null>(null);
+  const modelCountRef = useRef(displayModels.length);
+  modelCountRef.current = displayModels.length;
 
   useEffect(() => {
     setSelectedIdx((prev) =>
       prev >= 0 && prev < displayModels.length ? prev : initialIdx
     );
   }, [displayModels.length, initialIdx]);
+
+  useEffect(() => {
+    const el = railRef.current;
+    if (!el) return;
+    const onNativeWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) < 8) return;
+      e.preventDefault();
+      const now = Date.now();
+      if (now - lastWheelTsRef.current < WHEEL_COOLDOWN_MS) return;
+      lastWheelTsRef.current = now;
+      const delta = e.deltaY > 0 ? 1 : -1;
+      setSelectedIdx((prev) => {
+        const next = prev + delta;
+        if (next < 0) return 0;
+        if (next >= modelCountRef.current) return modelCountRef.current - 1;
+        return next;
+      });
+    };
+    el.addEventListener("wheel", onNativeWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onNativeWheel);
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -88,14 +112,6 @@ export const ArcSpotlightView: React.FC<ArcSpotlightViewProps> = ({
       if (next >= displayModels.length) return displayModels.length - 1;
       return next;
     });
-  };
-
-  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    if (Math.abs(e.deltaY) < 8) return;
-    const now = Date.now();
-    if (now - lastWheelTsRef.current < WHEEL_COOLDOWN_MS) return;
-    lastWheelTsRef.current = now;
-    stepSelection(e.deltaY > 0 ? 1 : -1);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -200,12 +216,12 @@ export const ArcSpotlightView: React.FC<ArcSpotlightViewProps> = ({
 
       {/* Right: Curved Vertical Arc Wheel Selector (inspired by Image 2) */}
       <div
+        ref={railRef}
         className="arc-rail-wrap"
         data-testid="arc-rail"
         tabIndex={0}
         role="listbox"
         aria-label="Chọn mô hình theo cung tròn"
-        onWheel={handleWheel}
         onKeyDown={handleKeyDown}
       >
         <svg

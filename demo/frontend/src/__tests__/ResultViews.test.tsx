@@ -75,17 +75,34 @@ describe("ArcSpotlightView & ThreeColumnView", () => {
     // Keyboard ArrowUp returns to SFT
     fireEvent.keyDown(rail, { key: "ArrowUp" });
     expect(screen.getByText("SFT concise answer")).toBeInTheDocument();
+
+    // Boundary clamp: ArrowDown repeatedly stops cleanly at last model
+    for (let i = 0; i < 6; i++) {
+      fireEvent.keyDown(rail, { key: "ArrowDown" });
+    }
+    expect(screen.getByText("Short.")).toBeInTheDocument();
+
+    // Wheel event prevents default page scrolling
+    const wheelEvent = new WheelEvent("wheel", { deltaY: -60, bubbles: true, cancelable: true });
+    rail.dispatchEvent(wheelEvent);
+    expect(wheelEvent.defaultPrevented).toBe(true);
   });
 
-  it("ThreeColumnView renders 3 distinct panels and enables gamma sweep on demand", async () => {
+  it("ThreeColumnView renders 3 distinct panels, unavailable fallback card, and enables gamma sweep on demand", async () => {
     const onEnableGamma = vi.fn();
     const user = userEvent.setup();
+    const coreOnlyResult: CompareResponse = {
+      ...RESULT,
+      outputs: Object.fromEntries(
+        Object.entries(RESULT.outputs).filter(([k]) => !k.startsWith("ppo_ptx_g"))
+      ),
+    };
     const { rerender } = render(
       <ThreeColumnView
         models={MODELS}
-        result={RESULT}
+        result={coreOnlyResult}
         repetitionWarnPct={10.0}
-        showGammaSweep={false}
+        showGammaSweep={true}
         onEnableGammaSweep={onEnableGamma}
       />
     );
@@ -94,7 +111,9 @@ describe("ArcSpotlightView & ThreeColumnView", () => {
     expect(screen.getByText(/Cải tiến Chính/i)).toBeInTheDocument();
     expect(screen.getByText(/Mở rộng & Tham chiếu/i)).toBeInTheDocument();
     expect(screen.getByText("Human reference answer.")).toBeInTheDocument();
+    expect(screen.getByText("Chưa có dữ liệu Offline/Live")).toBeInTheDocument();
 
+    // Even if showGammaSweep is true in draft, when gamma outputs aren't loaded yet, show the load button
     await user.click(screen.getByRole("button", { name: /Hiện thêm 3 mốc γ-Sweep/i }));
     expect(onEnableGamma).toHaveBeenCalledTimes(1);
 

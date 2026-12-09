@@ -20,6 +20,7 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
   const baselineModels = models.filter((m) => m.group === "baseline");
   const featuredModels = models.filter((m) => m.group === "featured");
   const gammaModels = models.filter((m) => m.group === "gamma_sweep");
+  const hasGammaInResult = gammaModels.some((m) => m.key in result.outputs);
 
   return (
     <section className="three-col-grid" aria-label="So sánh chung 3 ngăn">
@@ -74,7 +75,7 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
           </div>
         )}
 
-        {showGammaSweep ? (
+        {showGammaSweep && hasGammaInResult ? (
           gammaModels.map((m) => (
             <ModelCard
               key={m.key}

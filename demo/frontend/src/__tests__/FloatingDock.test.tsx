@@ -36,6 +36,9 @@ describe("FloatingDock", () => {
     fireEvent.focus(metricsBtn);
     expect(nav).toHaveAttribute("data-visible", "true");
 
+    fireEvent.blur(metricsBtn, { relatedTarget: null });
+    expect(nav).toHaveAttribute("data-visible", "false");
+
     await user.click(metricsBtn);
     expect(onSelect).toHaveBeenCalledWith("metrics");
     expect(compareBtn).toBeInTheDocument();

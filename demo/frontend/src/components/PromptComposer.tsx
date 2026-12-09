@@ -57,7 +57,7 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
   const [advancedOpen, setAdvancedOpen] = useState(false);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       if (instruction.trim() && !isLoading) {
         e.preventDefault();
         onSubmit();
@@ -66,7 +66,7 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
   };
 
   const handleStageWheel = (e: React.WheelEvent<HTMLElement>) => {
-    if (!hasExistingResult || e.deltaY <= 24) return;
+    if (!hasExistingResult || advancedOpen || e.deltaY <= 24) return;
     const target = e.target as HTMLElement | null;
     if (
       target &&

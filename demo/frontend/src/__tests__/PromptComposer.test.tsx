@@ -83,6 +83,11 @@ describe("PromptComposer", () => {
     const stage = screen.getByTestId("prompt-fullscreen-stage");
     fireEvent.wheel(stage, { deltaY: 80 });
     expect(onReturnToResults).toHaveBeenCalledTimes(2);
+
+    // When Advanced Options are open, wheel must NOT jump back to results
+    await user.click(screen.getByRole("button", { name: "Tùy chọn" }));
+    fireEvent.wheel(stage, { deltaY: 80 });
+    expect(onReturnToResults).toHaveBeenCalledTimes(2);
   });
 
   it("renders compact 1-row bar in collapsed mode and expands when clicked", async () => {

@@ -427,6 +427,36 @@ body {
   flex-wrap: wrap;
 }
 
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--hairline);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.matched-note {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.matched-note span {
+  color: var(--ink-primary);
+  font-style: italic;
+}
+
+.composer-toggles {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 /* Arc Spotlight View (inspired by Image 2 curved right-side wheel) */
 .arc-stage {
   display: grid;
@@ -512,6 +542,12 @@ body {
   min-height: 430px;
   outline: none;
   user-select: none;
+  border-radius: var(--radius-md);
+}
+
+.arc-rail-wrap:focus-visible {
+  outline: 2px solid var(--accent-sky);
+  outline-offset: 4px;
 }
 
 .arc-curve-svg {
@@ -805,24 +841,34 @@ body {
   bottom: 0;
   transform: translateX(-50%);
   z-index: 60;
-  padding: 18px 24px 18px;
+  padding: 14px 20px 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  pointer-events: auto;
+  pointer-events: none;
 }
 
 .dock-edge-hint {
   position: fixed;
-  bottom: 8px;
+  bottom: 6px;
   left: 50%;
   transform: translateX(-50%);
+  width: 78px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.25s ease;
+}
+
+.dock-edge-hint::after {
+  content: "";
   width: 64px;
   height: 5px;
   border-radius: 999px;
-  background: rgba(22, 34, 44, 0.28);
-  cursor: pointer;
-  transition: opacity 0.25s ease;
+  background: rgba(22, 34, 44, 0.3);
 }
 
 .dock-edge-hint.is-hidden {
