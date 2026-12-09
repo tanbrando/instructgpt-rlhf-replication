@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import type { ModelMetadata, ModelOutput } from "../types/api";
 
 interface ModelCardProps {
@@ -13,6 +13,15 @@ export const ModelCard: React.FC<ModelCardProps> = ({
   repetitionWarnPct,
 }) => {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
 
   const isAvailable = Boolean(output?.available);
   const rmStr =
@@ -43,7 +52,8 @@ export const ModelCard: React.FC<ModelCardProps> = ({
     try {
       await navigator.clipboard.writeText(output.response);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      timerRef.current = window.setTimeout(() => setCopied(false), 1500);
     } catch {
       // Ignore clipboard permission errors
     }
