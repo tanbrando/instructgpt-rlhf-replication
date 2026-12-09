@@ -1,8 +1,12 @@
 import { describe, it, expect } from "vitest";
+// @ts-expect-error node:fs is available in Vitest runtime without @types/node
 import fs from "node:fs";
+// @ts-expect-error node:path is available in Vitest runtime without @types/node
 import path from "node:path";
+// @ts-expect-error node:process is available in Vitest runtime without @types/node
+import nodeProcess from "node:process";
 
-const FRONTEND_DIR = path.resolve(__dirname, "../..");
+const FRONTEND_DIR = nodeProcess.cwd();
 
 describe("Sky-Editorial Typography Configuration", () => {
   it("index.html loads Playfair Display, Be Vietnam Pro, and JetBrains Mono with display=swap", () => {
