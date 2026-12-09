@@ -1,0 +1,2534 @@
+{
+  "seed": 42,
+  "samples_per_pair": 50,
+  "total_items": 250,
+  "pairs": [
+    {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base"
+    },
+    {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft"
+    },
+    {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure"
+    },
+    {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx"
+    },
+    {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base"
+    }
+  ],
+  "items": {
+    "HE_0001": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "12356",
+      "category": "general_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0002": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "5471",
+      "category": "open_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0003": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "5752",
+      "category": "brainstorming",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0004": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "6390",
+      "category": "brainstorming",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0005": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "8041",
+      "category": "classification",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0006": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "13957",
+      "category": "information_extraction",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0007": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "2913",
+      "category": "open_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0008": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "9490",
+      "category": "summarization",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0009": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "7632",
+      "category": "brainstorming",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0010": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "2440",
+      "category": "closed_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0011": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "2975",
+      "category": "creative_writing",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0012": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "10593",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0013": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "5348",
+      "category": "closed_qa",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0014": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "12155",
+      "category": "summarization",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0015": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "6567",
+      "category": "summarization",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0016": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "7972",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0017": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "11472",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0018": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "13015",
+      "category": "classification",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0019": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "1007",
+      "category": "summarization",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0020": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "14263",
+      "category": "summarization",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0021": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "6702",
+      "category": "closed_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0022": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "401",
+      "category": "open_qa",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0023": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "3822",
+      "category": "general_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0024": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "8539",
+      "category": "closed_qa",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0025": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "7168",
+      "category": "brainstorming",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0026": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "12307",
+      "category": "closed_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0027": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "1770",
+      "category": "open_qa",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0028": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "7972",
+      "category": "open_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0029": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "11069",
+      "category": "information_extraction",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0030": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "14110",
+      "category": "open_qa",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0031": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "14288",
+      "category": "brainstorming",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0032": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "14464",
+      "category": "brainstorming",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0033": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "766",
+      "category": "creative_writing",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0034": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "12176",
+      "category": "summarization",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0035": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "11773",
+      "category": "closed_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0036": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "6286",
+      "category": "information_extraction",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0037": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "11591",
+      "category": "general_qa",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0038": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "10967",
+      "category": "closed_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0039": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "9686",
+      "category": "open_qa",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0040": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "7060",
+      "category": "summarization",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0041": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "5778",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0042": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "7074",
+      "category": "summarization",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0043": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "13964",
+      "category": "general_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0044": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "2273",
+      "category": "brainstorming",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0045": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "13089",
+      "category": "summarization",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0046": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "6952",
+      "category": "closed_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0047": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "13965",
+      "category": "open_qa",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0048": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "3886",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0049": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "8937",
+      "category": "summarization",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0050": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "9686",
+      "category": "open_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0051": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "595",
+      "category": "open_qa",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0052": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "6687",
+      "category": "information_extraction",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0053": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "11472",
+      "category": "open_qa",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0054": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "259",
+      "category": "general_qa",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0055": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "8104",
+      "category": "brainstorming",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0056": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "12641",
+      "category": "summarization",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0057": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "3964",
+      "category": "information_extraction",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0058": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "10423",
+      "category": "general_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0059": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "9293",
+      "category": "information_extraction",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0060": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "5799",
+      "category": "classification",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0061": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "2794",
+      "category": "information_extraction",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0062": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "2629",
+      "category": "creative_writing",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0063": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "2313",
+      "category": "open_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0064": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "4018",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0065": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "3099",
+      "category": "classification",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0066": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "678",
+      "category": "closed_qa",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0067": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "169",
+      "category": "closed_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0068": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "83",
+      "category": "brainstorming",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0069": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "6827",
+      "category": "classification",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0070": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "3104",
+      "category": "classification",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0071": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "6472",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0072": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "6222",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0073": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "10918",
+      "category": "closed_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0074": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "1000",
+      "category": "closed_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0075": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "4111",
+      "category": "summarization",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0076": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "8640",
+      "category": "brainstorming",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0077": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "7763",
+      "category": "classification",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0078": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "12438",
+      "category": "information_extraction",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0079": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "12998",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0080": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "136",
+      "category": "closed_qa",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0081": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "6773",
+      "category": "classification",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0082": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "5083",
+      "category": "information_extraction",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0083": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "6123",
+      "category": "open_qa",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0084": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "13544",
+      "category": "brainstorming",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0085": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "10772",
+      "category": "general_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0086": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "7143",
+      "category": "open_qa",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0087": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "13792",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0088": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "4590",
+      "category": "classification",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0089": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "3492",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0090": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "4823",
+      "category": "general_qa",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0091": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "12953",
+      "category": "brainstorming",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0092": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "5261",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0093": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "7570",
+      "category": "summarization",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0094": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "623",
+      "category": "classification",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0095": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "4111",
+      "category": "summarization",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0096": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "5054",
+      "category": "brainstorming",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0097": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "7396",
+      "category": "information_extraction",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0098": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "9253",
+      "category": "classification",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0099": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "5709",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0100": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "10766",
+      "category": "classification",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0101": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "5054",
+      "category": "brainstorming",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0102": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "5083",
+      "category": "information_extraction",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0103": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "14711",
+      "category": "classification",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0104": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "6732",
+      "category": "open_qa",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0105": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "6652",
+      "category": "classification",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0106": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "13497",
+      "category": "closed_qa",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0107": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "6487",
+      "category": "closed_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0108": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "5535",
+      "category": "open_qa",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0109": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "678",
+      "category": "closed_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0110": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "5348",
+      "category": "closed_qa",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0111": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "5799",
+      "category": "classification",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0112": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "2113",
+      "category": "general_qa",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0113": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "139",
+      "category": "open_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0114": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "11657",
+      "category": "closed_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0115": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "2512",
+      "category": "closed_qa",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0116": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "9318",
+      "category": "information_extraction",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0117": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "13015",
+      "category": "classification",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0118": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "1296",
+      "category": "closed_qa",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0119": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "11937",
+      "category": "general_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0120": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "5752",
+      "category": "brainstorming",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0121": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "13182",
+      "category": "general_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0122": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "13136",
+      "category": "general_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0123": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "2313",
+      "category": "open_qa",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0124": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "13575",
+      "category": "classification",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0125": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "13935",
+      "category": "classification",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0126": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "13504",
+      "category": "open_qa",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0127": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "6827",
+      "category": "classification",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0128": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "8113",
+      "category": "information_extraction",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0129": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "3886",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0130": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "11197",
+      "category": "general_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0131": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "1507",
+      "category": "closed_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0132": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "8672",
+      "category": "information_extraction",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0133": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "5461",
+      "category": "open_qa",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0134": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "5847",
+      "category": "brainstorming",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0135": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "13015",
+      "category": "classification",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0136": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "3250",
+      "category": "summarization",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0137": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "11479",
+      "category": "classification",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0138": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "6123",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0139": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "3492",
+      "category": "open_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0140": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "4412",
+      "category": "creative_writing",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0141": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "2113",
+      "category": "general_qa",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0142": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "5471",
+      "category": "open_qa",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0143": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "10080",
+      "category": "closed_qa",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0144": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "7060",
+      "category": "summarization",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0145": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "13842",
+      "category": "classification",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0146": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "9385",
+      "category": "open_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0147": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "7396",
+      "category": "information_extraction",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0148": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "12560",
+      "category": "creative_writing",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0149": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "12356",
+      "category": "general_qa",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0150": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "12552",
+      "category": "summarization",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0151": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "12151",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0152": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "5471",
+      "category": "open_qa",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0153": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "1238",
+      "category": "information_extraction",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0154": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "4696",
+      "category": "closed_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0155": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "83",
+      "category": "brainstorming",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0156": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "12349",
+      "category": "open_qa",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0157": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "4018",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0158": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "4590",
+      "category": "classification",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0159": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "2134",
+      "category": "information_extraction",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0160": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "14263",
+      "category": "summarization",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0161": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "14110",
+      "category": "open_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0162": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "2629",
+      "category": "creative_writing",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0163": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "11197",
+      "category": "general_qa",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0164": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "1391",
+      "category": "general_qa",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0165": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "1391",
+      "category": "general_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0166": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "1633",
+      "category": "general_qa",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0167": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "1296",
+      "category": "closed_qa",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0168": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "13504",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0169": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "6567",
+      "category": "summarization",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0170": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "12751",
+      "category": "classification",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0171": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "12751",
+      "category": "classification",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0172": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "8937",
+      "category": "summarization",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0173": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "8640",
+      "category": "brainstorming",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0174": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "12155",
+      "category": "summarization",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0175": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "6570",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0176": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "7719",
+      "category": "closed_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0177": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "1633",
+      "category": "general_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0178": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "13139",
+      "category": "open_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0179": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "8298",
+      "category": "open_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0180": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "7972",
+      "category": "open_qa",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0181": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "5880",
+      "category": "general_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0182": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "1507",
+      "category": "closed_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0183": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "13949",
+      "category": "brainstorming",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0184": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "5048",
+      "category": "information_extraction",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0185": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "2913",
+      "category": "open_qa",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0186": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "7144",
+      "category": "open_qa",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0187": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "1864",
+      "category": "classification",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0188": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "11895",
+      "category": "open_qa",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0189": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "2520",
+      "category": "information_extraction",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0190": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "13284",
+      "category": "brainstorming",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0191": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "1896",
+      "category": "information_extraction",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0192": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "401",
+      "category": "open_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0193": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "7689",
+      "category": "classification",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0194": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "9385",
+      "category": "open_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0195": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "12438",
+      "category": "information_extraction",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0196": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "4412",
+      "category": "creative_writing",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0197": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "3964",
+      "category": "information_extraction",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0198": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "11168",
+      "category": "general_qa",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0199": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "3250",
+      "category": "summarization",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0200": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "12103",
+      "category": "general_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0201": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "4191",
+      "category": "open_qa",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0202": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "10773",
+      "category": "creative_writing",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0203": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "4841",
+      "category": "brainstorming",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0204": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "8867",
+      "category": "summarization",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0205": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "139",
+      "category": "open_qa",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0206": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "6147",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0207": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "4853",
+      "category": "classification",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0208": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "1770",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0209": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "10781",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0210": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "8365",
+      "category": "general_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0211": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "13514",
+      "category": "classification",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0212": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "13965",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0213": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "7297",
+      "category": "creative_writing",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0214": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "10593",
+      "category": "open_qa",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0215": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "11925",
+      "category": "creative_writing",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0216": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "10498",
+      "category": "information_extraction",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0217": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "7961",
+      "category": "summarization",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0218": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "9419",
+      "category": "open_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0219": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "4602",
+      "category": "closed_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0220": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "10678",
+      "category": "general_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0221": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "14110",
+      "category": "open_qa",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0222": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "3169",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0223": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "13842",
+      "category": "classification",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0224": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "12474",
+      "category": "classification",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0225": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "10578",
+      "category": "general_qa",
+      "a_model": "lc_ppo_ptx",
+      "b_model": "ppo_ptx",
+      "swapped": false
+    },
+    "HE_0226": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "12644",
+      "category": "general_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0227": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "10164",
+      "category": "open_qa",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0228": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "4602",
+      "category": "closed_qa",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0229": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "4823",
+      "category": "general_qa",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0230": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "1247",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0231": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "6827",
+      "category": "classification",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0232": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "849",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0233": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "10109",
+      "category": "brainstorming",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0234": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "6687",
+      "category": "information_extraction",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0235": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "10703",
+      "category": "classification",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0236": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "1079",
+      "category": "classification",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0237": {
+      "pair_name": "LC-PPO-ptx vs PPO-ptx",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "ppo_ptx",
+      "sample_id": "14464",
+      "category": "brainstorming",
+      "a_model": "ppo_ptx",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0238": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "623",
+      "category": "classification",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0239": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "14464",
+      "category": "brainstorming",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0240": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "11254",
+      "category": "closed_qa",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0241": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "8606",
+      "category": "information_extraction",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0242": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "6044",
+      "category": "general_qa",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0243": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "9517",
+      "category": "brainstorming",
+      "a_model": "ppo_pure",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0244": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "3822",
+      "category": "general_qa",
+      "a_model": "base",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0245": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "9686",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "sft",
+      "swapped": false
+    },
+    "HE_0246": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "1007",
+      "category": "summarization",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    },
+    "HE_0247": {
+      "pair_name": "PPO-ptx vs PPO Pure",
+      "m1_key": "ppo_ptx",
+      "m2_key": "ppo_pure",
+      "sample_id": "6452",
+      "category": "closed_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "ppo_pure",
+      "swapped": false
+    },
+    "HE_0248": {
+      "pair_name": "PPO-ptx vs SFT",
+      "m1_key": "ppo_ptx",
+      "m2_key": "sft",
+      "sample_id": "13139",
+      "category": "open_qa",
+      "a_model": "sft",
+      "b_model": "ppo_ptx",
+      "swapped": true
+    },
+    "HE_0249": {
+      "pair_name": "LC-PPO-ptx vs Base",
+      "m1_key": "lc_ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "2087",
+      "category": "open_qa",
+      "a_model": "base",
+      "b_model": "lc_ppo_ptx",
+      "swapped": true
+    },
+    "HE_0250": {
+      "pair_name": "PPO-ptx vs Base",
+      "m1_key": "ppo_ptx",
+      "m2_key": "base",
+      "sample_id": "9686",
+      "category": "open_qa",
+      "a_model": "ppo_ptx",
+      "b_model": "base",
+      "swapped": false
+    }
+  }
+}
