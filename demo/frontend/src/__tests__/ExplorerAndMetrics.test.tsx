@@ -1,0 +1,163 @@
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { BenchmarkExplorer } from "../components/BenchmarkExplorer";
+import { MetricsDashboard } from "../components/MetricsDashboard";
+import * as apiClient from "../api/client";
+import type { BenchmarkListResponse, MetricsOverview } from "../types/api";
+
+const MOCK_SAMPLES: BenchmarkListResponse = {
+  total: 2,
+  categories: ["closed_qa", "open_qa"],
+  items: [
+    {
+      id: "13746",
+      category: "closed_qa",
+      instruction: "What is the capital of France?",
+      context_preview: "France is a country in Europe...",
+      query_preview: "What is the capital of France?",
+    },
+    {
+      id: "14002",
+      category: "open_qa",
+      instruction: "Explain reinforcement learning.",
+      context_preview: "",
+      query_preview: "Explain reinforcement learning.",
+    },
+  ],
+};
+
+const MOCK_METRICS: MetricsOverview = {
+  num_samples: 300,
+  mean_reward: {
+    base: -2.2915,
+    sft: -2.7825,
+    ppo_pure: -2.9964,
+    ppo_ptx: -2.4071,
+    lc_ppo_ptx: -2.7036,
+  },
+  std_reward: {},
+  wikitext_perplexity: {
+    base: 15.9668,
+    sft: 16.0121,
+    ppo_pure: 18.1006,
+    ppo_ptx: 16.0006,
+    lc_ppo_ptx: 16.2357,
+  },
+  mean_token_length: {
+    base: 96.43,
+    sft: 54.99,
+    ppo_pure: 28.8,
+    ppo_ptx: 81.7,
+    lc_ppo_ptx: 57.5,
+  },
+  repetition_4gram_pct: {
+    base: 12.4,
+    sft: 1.2,
+    ppo_pure: 0.4,
+    ppo_ptx: 5.8,
+    lc_ppo_ptx: 1.9,
+  },
+  alignment_tax_analysis: {
+    tax_recovery_pct: 98.42,
+    tax_ppo_pure_delta_ppl: 2.1338,
+    tax_ppo_ptx_delta_ppl: 0.0338,
+  },
+  win_tie_lose: {},
+  gamma_sweep_points: [
+    {
+      gamma: 0.0,
+      model_key: "ppo_pure",
+      label: "PPO Pure (γ=0.0)",
+      mean_reward: -2.9964,
+      std_reward: 0.8762,
+      wikitext_ppl: 18.1006,
+      delta_ppl_vs_base: 2.1338,
+      tax_recovery_pct_vs_ppo_pure: 0.0,
+      win_rate_vs_sft_pct: null,
+      win_rate_vs_base_pct: null,
+      mean_token_length: 28.8,
+    },
+    {
+      gamma: 0.5,
+      model_key: "ppo_ptx_g050",
+      label: "PPO-ptx (γ=0.50)",
+      mean_reward: -2.4121,
+      std_reward: 0.5996,
+      wikitext_ppl: 14.8674,
+      delta_ppl_vs_base: -1.0994,
+      tax_recovery_pct_vs_ppo_pure: 151.52,
+      win_rate_vs_sft_pct: 64.0,
+      win_rate_vs_base_pct: 38.33,
+      mean_token_length: 78.55,
+    },
+  ],
+  lc_ppo_ptx_point: null,
+  figures: [
+    {
+      filename: "fig3_alignment_tax_tradeoff.png",
+      title: "Hình 3 — Đánh đổi Alignment Tax",
+      caption: "Phục hồi 98.42% Alignment Tax",
+      url: "/api/v1/figures/fig3_alignment_tax_tradeoff.png",
+    },
+  ],
+  truthfulqa: {
+    available: false,
+    source_file: "results/truthfulqa_summary.json",
+    note: "Chưa có file",
+    data: null,
+  },
+  llm_judge: {
+    available: false,
+    source_file: "results/llm_judge_results.jsonl",
+    note: "Chưa có file",
+    data: null,
+  },
+  human_eval: {
+    available: false,
+    source_file: "results/human_eval_summary.json",
+    note: "Chưa có file",
+    data: null,
+  },
+};
+
+describe("BenchmarkExplorer & MetricsDashboard", () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("filters samples and invokes onSelectSample when a sample button is clicked", async () => {
+    const fetchSpy = vi.spyOn(apiClient, "fetchSamples").mockResolvedValue(MOCK_SAMPLES);
+    const onSelect = vi.fn();
+    const user = userEvent.setup();
+
+    render(<BenchmarkExplorer onSelectSample={onSelect} />);
+
+    expect(await screen.findByText("What is the capital of France?")).toBeInTheDocument();
+
+    const categorySelect = screen.getByLabelText("Lọc danh mục");
+    await user.selectOptions(categorySelect, "closed_qa");
+    await waitFor(() =>
+      expect(fetchSpy).toHaveBeenCalledWith(expect.objectContaining({ category: "closed_qa" }))
+    );
+
+    const viewButtons = screen.getAllByRole("button", { name: "So sánh mẫu này" });
+    await user.click(viewButtons[0]);
+    expect(onSelect).toHaveBeenCalledWith("13746");
+  });
+
+  it("renders KPIs, 4-gram repetition column, gamma sweep table, auto-detect cards, and figures", async () => {
+    vi.spyOn(apiClient, "fetchMetrics").mockResolvedValueOnce(MOCK_METRICS);
+
+    render(<MetricsDashboard />);
+
+    expect(await screen.findByText("98.42%")).toBeInTheDocument();
+    expect(screen.getByText("4-gram Rep (%)")).toBeInTheDocument();
+    expect(screen.getByText("12.40%")).toBeInTheDocument();
+    expect(screen.getByText("PPO-ptx (γ=0.50)")).toBeInTheDocument();
+    expect(screen.getByText("results/truthfulqa_summary.json")).toBeInTheDocument();
+
+    const img = screen.getByRole("img", { name: "Hình 3 — Đánh đổi Alignment Tax" });
+    expect(img).toHaveAttribute("src", "/api/v1/figures/fig3_alignment_tax_tradeoff.png");
+  });
+});

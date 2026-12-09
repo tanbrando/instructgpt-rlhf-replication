@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { fetchConfig, postCompare } from "./api/client";
+import { fetchConfig, fetchSampleById, postCompare } from "./api/client";
+import { BenchmarkExplorer } from "./components/BenchmarkExplorer";
 import { ComparisonStage } from "./components/ComparisonStage";
+import { MetricsDashboard } from "./components/MetricsDashboard";
 import { PromptComposer } from "./components/PromptComposer";
 import { StatusBanner } from "./components/StatusBanner";
 import { TopBar, type StudioTab } from "./components/TopBar";
@@ -75,6 +77,26 @@ export const App: React.FC = () => {
     void runCompare(lastSubmittedPrompt || instruction, lastSubmittedContext || context);
   };
 
+  const handleSelectBenchmarkSample = async (sampleId: string) => {
+    setActiveTab("compare");
+    setIsLoading(true);
+    setErrorMessage(null);
+    setIncludeGammaSweep(true);
+    setShowReference(true);
+    try {
+      const res = await fetchSampleById(sampleId, true);
+      setResult(res);
+      setInstruction(res.matched_prompt);
+      setContext(res.matched_context);
+      setLastSubmittedPrompt(res.matched_prompt);
+      setLastSubmittedContext(res.matched_context);
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : "Không thể tải mẫu benchmark.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const models = config?.models ?? [];
   const presets = config?.presets ?? [];
   const repetitionWarnPct = config?.repetition_warn_pct ?? 10.0;
@@ -136,11 +158,15 @@ export const App: React.FC = () => {
       )}
 
       {activeTab === "samples" && (
-        <main className="empty-stage">Đang tải Kho 300 mẫu Benchmark...</main>
+        <main>
+          <BenchmarkExplorer onSelectSample={(id) => void handleSelectBenchmarkSample(id)} />
+        </main>
       )}
 
       {activeTab === "metrics" && (
-        <main className="empty-stage">Đang tải Tổng hợp chỉ số &amp; Biểu đồ...</main>
+        <main>
+          <MetricsDashboard />
+        </main>
       )}
     </div>
   );

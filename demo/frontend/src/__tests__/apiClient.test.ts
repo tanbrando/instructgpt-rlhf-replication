@@ -76,9 +76,8 @@ describe("API Client", () => {
       })
     );
 
-    await expect(postCompare({ instruction: "   " })).rejects.toMatchObject({
-      name: "ApiError",
-      status: 422,
-    });
+    await expect(postCompare({ instruction: "   " })).rejects.toSatisfy(
+      (err: unknown) => err instanceof ApiError && err.status === 422
+    );
   });
 });
