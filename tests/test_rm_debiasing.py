@@ -81,6 +81,17 @@ class TestRMDebiasing(unittest.TestCase):
         self.assertEqual(out_k, orig_k)
         self.assertIsNot(out_r, orig_r)
 
+    def test_augment_rm_group_default_rng_is_not_stuck_at_zero(self):
+        orig_r = ["Paris is the capital of France.", "Berlin is a city."]
+        orig_k = [0, 1]
+        injected = sum(
+            1
+            for _ in range(80)
+            if len(self.mod.augment_rm_group_with_negatives(orig_r, orig_k, max_k=6, neg_prob=0.25)[0]) == 3
+        )
+        self.assertGreater(injected, 0)
+        self.assertLess(injected, 80)
+
     def test_compute_repetition_rate_bounds_and_short_text(self):
         self.assertEqual(self.mod.compute_repetition_rate("", n=4), 0.0)
         self.assertEqual(self.mod.compute_repetition_rate("a b c", n=4), 0.0)

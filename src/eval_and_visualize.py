@@ -508,6 +508,10 @@ def compute_all_metrics(
         ])
         if eg == "lc_ppo_ptx":
             pair_defs.append(("LC-PPO-ptx vs PPO-ptx", "reward_lc_ppo_ptx", "reward_ppo_ptx"))
+        if eg == "ppo_ptx_rm_v2":
+            pair_defs.append(("PPO-ptx (RM_v2) vs PPO-ptx", "reward_ppo_ptx_rm_v2", "reward_ppo_ptx"))
+            if "lc_ppo_ptx" in extra_groups:
+                pair_defs.append(("PPO-ptx (RM_v2) vs LC-PPO-ptx", "reward_ppo_ptx_rm_v2", "reward_lc_ppo_ptx"))
 
     win_tie_lose: Dict[str, Dict[str, Any]] = {}
     for label, col_a, col_b in pair_defs:
@@ -534,20 +538,16 @@ def compute_all_metrics(
     for eg in extra_groups:
         wikitext_ppl[eg] = round(float(perplexities[eg]), 4) if perplexities.get(eg) is not None else None
 
-    def _ngram_rep_rate(text: Any, n: int = 4) -> float:
-        if text is None or n <= 0:
-            return 0.0
-        toks = str(text).lower().split()
-        if len(toks) < n:
-            return 0.0
-        ngs = [tuple(toks[i : i + n]) for i in range(len(toks) - n + 1)]
-        return float(1.0 - (len(set(ngs)) / len(ngs))) if ngs else 0.0
+    _src_dir = str(Path(__file__).resolve().parent)
+    if _src_dir not in sys.path:
+        sys.path.insert(0, _src_dir)
+    from rm_debiasing import compute_repetition_rate
 
     repetition_4gram_pct: Dict[str, Optional[float]] = {}
     for g in groups:
         resp_col = "reference_response" if g == "ref" else f"{g}_response"
         if resp_col in df.columns and df[resp_col].notna().any():
-            vals = [_ngram_rep_rate(v, n=4) for v in df[resp_col].dropna().tolist()]
+            vals = [compute_repetition_rate(v, n=4) for v in df[resp_col].dropna().tolist()]
             repetition_4gram_pct[g] = round(100.0 * (sum(vals) / len(vals)), 2) if vals else None
         else:
             repetition_4gram_pct[g] = None
@@ -620,6 +620,7 @@ def compute_gamma_sweep_summary(metrics: Dict[str, Any]) -> Dict[str, Any]:
             sweep_points.append(item)
 
     lc_item = _entry(0.05, "lc_ppo_ptx", "LC-PPO-ptx (γ=0.05)", "LC-PPO-ptx")
+    rmv2_item = _entry(0.05, "ppo_ptx_rm_v2", "PPO-ptx (RM_v2)", "PPO-ptx (RM_v2)")
     return {
         "base_wikitext_ppl": ppl_base,
         "sft_wikitext_ppl": ppl_map.get("sft"),
@@ -627,6 +628,7 @@ def compute_gamma_sweep_summary(metrics: Dict[str, Any]) -> Dict[str, Any]:
         "sft_mean_reward": mean_r.get("sft"),
         "gamma_sweep_points": sweep_points,
         "lc_ppo_ptx_point": lc_item,
+        "ppo_ptx_rm_v2_point": rmv2_item,
     }
 
 
@@ -761,6 +763,7 @@ def plot_reward_distribution(df: pd.DataFrame, output_path: Path) -> Path:
         ("PPO-ptx\n(γ=0.20)", "reward_ppo_ptx_g020", "#bcbd22"),
         ("PPO-ptx\n(γ=0.50)", "reward_ppo_ptx_g050", "#8c564b"),
         ("LC-PPO\n(γ=0.05)", "reward_lc_ppo_ptx", "#e377c2"),
+        ("PPO-ptx\n(RM_v2)", "reward_ppo_ptx_rm_v2", "#d62728"),
     ]
     active = [(lbl, col, color) for lbl, col, color in candidates if col in df.columns and df[col].notna().any()]
 
@@ -868,6 +871,7 @@ def plot_alignment_tax_tradeoff(metrics: Dict[str, Any], output_path: Path) -> P
         ("PPO-ptx\n(γ = 0.20)", "ppo_ptx_g020", "#bcbd22"),
         ("PPO-ptx\n(γ = 0.50)", "ppo_ptx_g050", "#8c564b"),
         ("LC-PPO-ptx\n(γ = 0.05)", "lc_ppo_ptx", "#e377c2"),
+        ("PPO-ptx\n(RM_v2)", "ppo_ptx_rm_v2", "#d62728"),
     ]
     mean_rewards = metrics.get("mean_reward", {})
     ppls = metrics.get("wikitext_perplexity", {})
@@ -968,6 +972,7 @@ def plot_length_vs_reward(df: pd.DataFrame, output_path: Path) -> Path:
         ("PPO-ptx (γ=0.20)", "len_ppo_ptx_g020", "reward_ppo_ptx_g020", "#bcbd22", "-."),
         ("PPO-ptx (γ=0.50)", "len_ppo_ptx_g050", "reward_ppo_ptx_g050", "#8c564b", ":"),
         ("LC-PPO-ptx (γ=0.05)", "len_lc_ppo_ptx", "reward_lc_ppo_ptx", "#e377c2", "-"),
+        ("PPO-ptx (RM_v2)", "len_ppo_ptx_rm_v2", "reward_ppo_ptx_rm_v2", "#d62728", "-"),
     ]
     active = [
         c for c in candidates
@@ -1109,6 +1114,15 @@ def plot_gamma_pareto_curve(gamma_summary: Dict[str, Any], output_path: Path) ->
             ax2.scatter([g05_idx], [float(lc_pt["wikitext_ppl"])], color="#ff7f0e", marker="s", s=95,
                         zorder=9, label=f"LC-PPO-ptx PPL ({float(lc_pt['wikitext_ppl']):.2f})")
 
+    rmv2_pt = gamma_summary.get("ppo_ptx_rm_v2_point")
+    if rmv2_pt and rmv2_pt.get("mean_reward") is not None and rmv2_pt.get("wikitext_ppl") is not None:
+        g05_idx = next((i for i, p in enumerate(points) if abs(float(p["gamma"]) - 0.05) < 1e-6), None)
+        if g05_idx is not None:
+            ax1.scatter([g05_idx], [float(rmv2_pt["mean_reward"])], color="#9467bd", marker="^", s=160,
+                        zorder=9, label=f"PPO-ptx (RM_v2) Reward ({float(rmv2_pt['mean_reward']):+.3f})")
+            ax2.scatter([g05_idx], [float(rmv2_pt["wikitext_ppl"])], color="#17becf", marker="v", s=110,
+                        zorder=9, label=f"PPO-ptx (RM_v2) PPL ({float(rmv2_pt['wikitext_ppl']):.2f})")
+
     ppl_all = ppl_vals + ([float(base_ppl)] if base_ppl is not None else [])
     ppl_min, ppl_max = min(ppl_all), max(ppl_all)
     ppl_span = max(ppl_max - ppl_min, 1.0)
@@ -1245,6 +1259,9 @@ def detect_rm_dir(override: Optional[str] = None, search_roots: Optional[List[Pa
     roots = search_roots if search_roots is not None else _default_search_roots(include_working=False)
     for root in roots:
         for hf in sorted(root.rglob("reward_head.safetensors")):
+            rel_low = str(hf.parent.relative_to(root)).lower()
+            if "rm_v2" in rel_low or "rm-v2" in rel_low or "rmv2" in rel_low:
+                continue
             if (hf.parent / "best_rm_adapter" / "adapter_config.json").exists():
                 print(f"[Auto-Detect] Tìm thấy RM dir (02_train_rm): {hf.parent}")
                 return hf.parent
@@ -1334,9 +1351,15 @@ def auto_find_training_log(
         if not root.exists():
             continue
         for found in sorted(root.rglob(filename)):
-            if found.is_file():
-                print(f"[Auto-Detect] Tìm thấy training log {filename} tại: {found}")
-                return found
+            if not found.is_file():
+                continue
+            rel_low = str(found.relative_to(root)).lower()
+            if filename == "ppo_ptx_training_log.jsonl" and (
+                "rm_v2" in rel_low or "rm-v2" in rel_low or "rmv2" in rel_low or "lc_ppo_ptx" in rel_low or "lc-ppo-ptx" in rel_low
+            ):
+                continue
+            print(f"[Auto-Detect] Tìm thấy training log {filename} tại: {found}")
+            return found
     return None
 
 

@@ -62,7 +62,7 @@ def augment_rm_group_with_negatives(
     if not out_r or len(out_r) != len(out_k) or max_k < 2 or neg_prob <= 0.0:
         return out_r, out_k
 
-    gen = rng if rng is not None else random.Random(42)
+    gen = rng if rng is not None else random.Random()
     if gen.random() >= neg_prob:
         return out_r, out_k
 
