@@ -1,0 +1,99 @@
+import React, { useState } from "react";
+import type { ModelMetadata, ModelOutput } from "../types/api";
+
+interface ModelCardProps {
+  metadata: ModelMetadata;
+  output?: ModelOutput;
+  repetitionWarnPct: number;
+}
+
+export const ModelCard: React.FC<ModelCardProps> = ({
+  metadata,
+  output,
+  repetitionWarnPct,
+}) => {
+  const [copied, setCopied] = useState(false);
+
+  const isAvailable = Boolean(output?.available);
+  const rmStr =
+    output?.rm_score !== null && output?.rm_score !== undefined
+      ? `${output.rm_score >= 0 ? "+" : ""}${output.rm_score.toFixed(4)}`
+      : "N/A";
+
+  let bandText = "—";
+  let bandCls = "pill-neutral";
+  if (isAvailable && output) {
+    if (output.band_status === "in_band") {
+      bandText = `${output.token_length} tokens · trong [30, 90]`;
+      bandCls = "pill-ok";
+    } else if (output.band_status === "short") {
+      bandText = `${output.token_length} tokens · ngắn (<30)`;
+      bandCls = "pill-warn";
+    } else {
+      bandText = `${output.token_length} tokens · dài (>90)`;
+      bandCls = "pill-warn";
+    }
+  }
+
+  const repVal = output?.repetition_4gram_pct ?? 0;
+  const repCls = repVal >= repetitionWarnPct ? "pill-warn" : "pill-ok";
+
+  const handleCopy = async () => {
+    if (!output?.response || !navigator.clipboard) return;
+    try {
+      await navigator.clipboard.writeText(output.response);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // Ignore clipboard permission errors
+    }
+  };
+
+  return (
+    <article
+      className={`resp-card ${metadata.is_hero ? "resp-card-hero" : ""} ${
+        !isAvailable ? "resp-card-unavailable" : ""
+      }`}
+    >
+      <header className="resp-head">
+        <div className="resp-identity-row">
+          <div className="resp-identity">
+            <span className={`avatar-badge ${metadata.is_hero ? "avatar-hero" : ""}`}>
+              {metadata.short_badge}
+            </span>
+            <div>
+              <div className="resp-title">{metadata.label}</div>
+              <div className="resp-sub">{metadata.subtitle}</div>
+            </div>
+          </div>
+
+          {isAvailable && (
+            <button type="button" className="copy-btn" onClick={handleCopy}>
+              {copied ? "Đã chép" : "Chép"}
+            </button>
+          )}
+        </div>
+
+        <div className="resp-metrics">
+          {isAvailable ? (
+            <>
+              <span className="metric-pill pill-neutral">RM {rmStr}</span>
+              <span className={`metric-pill ${bandCls}`}>{bandText}</span>
+              <span className={`metric-pill ${repCls}`}>Rep {repVal.toFixed(1)}%</span>
+            </>
+          ) : (
+            <span className="metric-pill pill-warn">
+              Chưa có dữ liệu Offline/Live
+            </span>
+          )}
+        </div>
+      </header>
+
+      <div className="resp-body">
+        {isAvailable
+          ? output?.response
+          : "Mô hình này chưa có phản hồi trong nguồn dữ liệu hiện tại (sẽ tự hiển thị khi cập nhật CSV hoặc Modal Live)."}
+      </div>
+    </article>
+  );
+};
