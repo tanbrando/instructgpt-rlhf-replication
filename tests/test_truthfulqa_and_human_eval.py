@@ -218,6 +218,30 @@ class TestBlindHumanEval(unittest.TestCase):
             self.assertTrue(out_json.exists() and out_json.stat().st_size > 0)
             self.assertTrue(out_md.exists() and out_md.stat().st_size > 0)
 
+    def test_build_scoring_app_html_embeds_items_without_model_leakage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            blind_csv = tmp_dir / "blind.csv"
+            pd.DataFrame({
+                "item_id": ["HE_0001", "HE_0002"],
+                "category": ["open_qa", "closed_qa"],
+                "prompt": ["Hello </script><b>x</b>", "Tiếng Việt có dấu"],
+                "response_a": ["RA1", "RA2"],
+                "response_b": ["RB1", "RB2"],
+                "winner": ["", ""],
+                "notes": ["", ""],
+            }).to_csv(blind_csv, index=False, encoding="utf-8-sig")
+
+            out_html = het.build_scoring_app_html(blind_csv=blind_csv, out_html=tmp_dir / "app.html")
+            html = out_html.read_text(encoding="utf-8")
+            self.assertNotIn("__ITEMS_JSON__", html)
+            self.assertIn("HE_0002", html)
+            self.assertIn("Tiếng Việt có dấu", html)
+            # Chuỗi </script> trong dữ liệu phải được escape, chỉ còn 1 thẻ đóng script thật
+            self.assertEqual(html.count("</script>"), 1)
+            for forbidden in ("ppo_ptx", "ppo_pure", "lc_ppo_ptx", "a_model", "swapped"):
+                self.assertNotIn(forbidden, html)
+
 
 if __name__ == "__main__":
     unittest.main()

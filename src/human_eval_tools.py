@@ -398,6 +398,37 @@ def aggregate_human_eval(
     return summary
 
 
+DEFAULT_APP_HTML = Path("results/human_eval_app.html")
+APP_TEMPLATE_PATH = Path(__file__).resolve().parent / "templates" / "human_eval_app.html"
+BLIND_COLUMNS: Tuple[str, ...] = ("item_id", "category", "prompt", "response_a", "response_b")
+
+
+def build_scoring_app_html(
+    blind_csv: Path = DEFAULT_BLIND_CSV,
+    out_html: Path = DEFAULT_APP_HTML,
+    template_path: Path = APP_TEMPLATE_PATH,
+) -> Path:
+    """
+    Đóng gói CSV chấm mù vào 1 file HTML độc lập (mở trực tiếp bằng trình duyệt, không cần server).
+    Chỉ nhúng các cột mù (`item_id`, `category`, `prompt`, `response_a`, `response_b`) -> 0 rò rỉ tên mô hình.
+    """
+    bdf = pd.read_csv(blind_csv, dtype=str, keep_default_na=False)
+    missing = [c for c in BLIND_COLUMNS if c not in bdf.columns]
+    if missing:
+        raise ValueError(f"CSV chấm mù thiếu cột: {missing}")
+    items = bdf[list(BLIND_COLUMNS)].to_dict(orient="records")
+    # Tránh chuỗi `</script>` trong nội dung làm gãy thẻ script
+    items_json = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
+    template = Path(template_path).read_text(encoding="utf-8")
+    if "__ITEMS_JSON__" not in template:
+        raise ValueError("Template HTML thiếu placeholder `__ITEMS_JSON__`.")
+    out_html = Path(out_html)
+    out_html.parent.mkdir(parents=True, exist_ok=True)
+    out_html.write_text(template.replace("__ITEMS_JSON__", items_json), encoding="utf-8")
+    print(f"[Export Q5] Đã tạo app chấm điểm HTML ({len(items)} câu) tại: {out_html}")
+    return out_html
+
+
 def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="InstructGPT Q5: Blind Human Evaluation Tools")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -408,6 +439,10 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     p_exp.add_argument("--out-key", type=str, default=str(DEFAULT_KEY_JSON))
     p_exp.add_argument("--samples-per-pair", type=int, default=DEFAULT_SAMPLES_PER_PAIR)
     p_exp.add_argument("--seed", type=int, default=DEFAULT_SEED)
+
+    p_app = sub.add_parser("app", help="Tạo file HTML độc lập để chấm điểm (tự lưu tiến độ)")
+    p_app.add_argument("--blind-csv", type=str, default=str(DEFAULT_BLIND_CSV))
+    p_app.add_argument("--out-html", type=str, default=str(DEFAULT_APP_HTML))
 
     p_agg = sub.add_parser("aggregate", help="Tổng hợp kết quả chấm tay & tính Fleiss' kappa")
     p_agg.add_argument("--key", type=str, default=str(DEFAULT_KEY_JSON))
@@ -428,6 +463,9 @@ def main(argv: Optional[Sequence[str]] = None) -> Dict[str, Any]:
             samples_per_pair=args.samples_per_pair,
             seed=args.seed,
         )
+    if args.command == "app":
+        out = build_scoring_app_html(blind_csv=Path(args.blind_csv), out_html=Path(args.out_html))
+        return {"out_html": str(out)}
     if args.command == "aggregate":
         return aggregate_human_eval(
             key_json=Path(args.key),

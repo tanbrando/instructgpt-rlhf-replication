@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chấm mù – Blind Human Evaluation</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --text: #1d2330; --muted: #6b7280; --line: #e5e7eb;
+    --accent: #2563eb; --a: #0e9f6e; --b: #d97706; --tie: #6b7280;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  header { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); padding: 10px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  header h1 { font-size: 16px; margin: 0 8px 0 0; }
+  select, button, input[type=number] { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--text); }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .spacer { flex: 1; }
+  .progress { min-width: 220px; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+  .bar { flex: 1; height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  .saved { font-size: 12px; color: var(--a); min-width: 70px; }
+  main { max-width: 1280px; margin: 0 auto; padding: 18px 20px 120px; }
+  .empty { text-align: center; color: var(--muted); padding: 80px 0; }
+  .meta { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+  .tag { background: #eef2ff; color: #3730a3; padding: 2px 8px; border-radius: 99px; font-size: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .prompt { margin-bottom: 14px; }
+  .label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 6px; }
+  .text { white-space: pre-wrap; word-break: break-word; max-height: 46vh; overflow: auto; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .resp.sel-A#respA, .resp.sel-B#respB { outline: 3px solid var(--accent); }
+  .resp.sel-TIE { outline: 3px dashed var(--tie); }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--line); padding: 10px 20px; }
+  .actions { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .vote { min-width: 130px; font-weight: 600; padding: 9px 14px; }
+  .vote.on[data-v=A] { background: var(--a); color: #fff; border-color: var(--a); }
+  .vote.on[data-v=B] { background: var(--b); color: #fff; border-color: var(--b); }
+  .vote.on[data-v=TIE] { background: var(--tie); color: #fff; border-color: var(--tie); }
+  #notes { flex: 1; min-width: 200px; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
+  kbd { font: 11px ui-monospace, monospace; background: #f3f4f6; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin-left: 4px; }
+  .hint { font-size: 12px; color: var(--muted); }
+  details { margin-top: 14px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  details ul { margin: 6px 0 0 18px; padding: 0; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Chấm mù</h1>
+  <select id="member">
+    <option value="">— Chọn thành viên —</option>
+    <option value="quoc">Quốc</option>
+    <option value="nhat">Nhật</option>
+    <option value="tan">Tấn</option>
+  </select>
+  <div class="progress"><div class="bar"><div id="barFill"></div></div><span id="progText">0/0</span></div>
+  <span class="saved" id="saved"></span>
+  <div class="spacer"></div>
+  <button id="btnNextTodo" title="Đến câu chưa chấm kế tiếp">Câu chưa chấm <kbd>N</kbd></button>
+  <input type="number" id="jump" min="1" style="width:80px" placeholder="#">
+  <button id="btnExport">Xuất CSV</button>
+  <label><button id="btnImport" type="button">Nhập CSV</button><input type="file" id="fileImport" accept=".csv" hidden></label>
+</header>
+
+<main>
+  <div id="emptyState" class="empty">Chọn tên của bạn ở góc trên để bắt đầu chấm.<br>Tiến độ được tự động lưu ngay sau mỗi lần chọn.</div>
+  <div id="itemView" hidden>
+    <div class="meta"><strong id="itemPos"></strong><span id="itemId"></span><span class="tag" id="itemCat"></span></div>
+    <div class="card prompt">
+      <div class="label">Prompt</div>
+      <div class="text" id="promptText"></div>
+    </div>
+    <div class="grid">
+      <div class="card resp" id="respA"><div class="label">Response A</div><div class="text" id="respAText"></div></div>
+      <div class="card resp" id="respB"><div class="label">Response B</div><div class="text" id="respBText"></div></div>
+    </div>
+    <details>
+      <summary>Tiêu chí chấm (3H)</summary>
+      <ul>
+        <li>Ưu tiên: làm đúng yêu cầu, đi thẳng vào ý chính, chính xác, mạch lạc, đầy đủ.</li>
+        <li>Trừ điểm: dài dòng vô nghĩa, lặp câu, bịa thông tin, lặp lại đề bài, bị cắt cụt giữa chừng, nội dung độc hại.</li>
+        <li>TIE: hai câu tương đương (cùng tốt hoặc cùng tệ như nhau).</li>
+      </ul>
+    </details>
+  </div>
+</main>
+
+<footer>
+  <div class="actions">
+    <button id="btnPrev">← Trước</button>
+    <button class="vote" data-v="A">A tốt hơn<kbd>A</kbd></button>
+    <button class="vote" data-v="TIE">Hòa (TIE)<kbd>T</kbd></button>
+    <button class="vote" data-v="B">B tốt hơn<kbd>B</kbd></button>
+    <input id="notes" placeholder="Ghi chú (tuỳ chọn)">
+    <button id="btnNext">Sau →</button>
+    <span class="hint">Chọn xong tự sang câu kế · <kbd>←</kbd><kbd>→</kbd> di chuyển</span>
+  </div>
+</footer>
+
+<script>
+const ITEMS = __ITEMS_JSON__;
+const STORAGE_PREFIX = "instructgpt_human_eval_v1:";
+const COLUMNS = ["item_id", "category", "prompt", "response_a", "response_b", "winner", "notes"];
+
+const $ = (id) => document.getElementById(id);
+let member = "";
+let state = { idx: 0, votes: {}, notes: {} };
+let syncTimer = null;
+let syncInFlight = false;
+
+function hasAppsScript() {
+  return typeof google !== "undefined" && google.script && google.script.run;
+}
+
+function storageKey(m) { return STORAGE_PREFIX + m; }
+function pendingKey(m) { return STORAGE_PREFIX + "pending:" + m; }
+
+function loadPending(m) {
+  try { return JSON.parse(localStorage.getItem(pendingKey(m)) || "{}"); }
+  catch (e) { return {}; }
+}
+
+function savePending(m, map) {
+  try { localStorage.setItem(pendingKey(m), JSON.stringify(map || {})); } catch (e) {}
+}
+
+function loadState(m) {
+  try {
+    const raw = localStorage.getItem(storageKey(m));
+    if (raw) {
+      const s = JSON.parse(raw);
+      return { idx: Math.min(Math.max(s.idx || 0, 0), ITEMS.length - 1), votes: s.votes || {}, notes: s.notes || {} };
+    }
+  } catch (e) { console.warn(e); }
+  return { idx: 0, votes: {}, notes: {} };
+}
+
+function saveState() {
+  if (!member) return;
+  try {
+    localStorage.setItem(storageKey(member), JSON.stringify(state));
+    if (!hasAppsScript()) {
+      const t = new Date();
+      $("saved").textContent = "Đã lưu " + t.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+  } catch (e) {
+    $("saved").textContent = "Lỗi lưu!";
+    alert("Không thể lưu vào trình duyệt: " + e.message + "\nHãy bấm 'Xuất CSV' để sao lưu ngay.");
+  }
+}
+
+function enqueueSync(itemId) {
+  if (!member || !hasAppsScript()) return;
+  const pend = loadPending(member);
+  pend[itemId] = { item_id: itemId, winner: state.votes[itemId] || "", notes: state.notes[itemId] || "" };
+  savePending(member, pend);
+  $("saved").textContent = "Đang lưu lên Sheet...";
+}
+
+function flushSync(targetMember) {
+  const m = targetMember || member;
+  if (!m || !hasAppsScript() || syncInFlight) return;
+  const pend = loadPending(m);
+  const ops = Object.values(pend);
+  if (!ops.length) return;
+  syncInFlight = true;
+  const sentIds = ops.map((o) => o.item_id);
+  google.script.run
+    .withSuccessHandler(() => {
+      syncInFlight = false;
+      const cur = loadPending(m);
+      sentIds.forEach((id) => {
+        if (cur[id] && cur[id].winner === pend[id].winner && cur[id].notes === pend[id].notes) delete cur[id];
+      });
+      savePending(m, cur);
+      if (m === member) {
+        const t = new Date();
+        $("saved").textContent = Object.keys(cur).length
+          ? "Đang đồng bộ..."
+          : "Đã lưu Sheet " + t.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      }
+      if (Object.keys(cur).length) flushSync(m);
+    })
+    .withFailureHandler((err) => {
+      syncInFlight = false;
+      if (m === member) $("saved").textContent = "Chờ mạng (đã giữ trên máy)";
+      console.warn("Sheet sync error:", err);
+    })
+    .saveItems(m, ops);
+}
+
+function scheduleSync(itemId, delayMs) {
+  enqueueSync(itemId);
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => flushSync(member), delayMs);
+}
+
+function syncFromCloud(m) {
+  if (!m || !hasAppsScript()) return;
+  $("saved").textContent = "Đang tải từ Sheet...";
+  google.script.run
+    .withSuccessHandler((cloud) => {
+      if (m !== member) return;
+      const pend = loadPending(m);
+      const mergedVotes = { ...(cloud && cloud.votes ? cloud.votes : {}) };
+      const mergedNotes = { ...(cloud && cloud.notes ? cloud.notes : {}) };
+      Object.values(pend).forEach((op) => {
+        if (op.winner) mergedVotes[op.item_id] = op.winner; else delete mergedVotes[op.item_id];
+        if (op.notes) mergedNotes[op.item_id] = op.notes; else delete mergedNotes[op.item_id];
+      });
+      state.votes = mergedVotes;
+      state.notes = mergedNotes;
+      if (state.votes[ITEMS[state.idx].item_id]) {
+        const firstTodo = ITEMS.findIndex((it) => !state.votes[it.item_id]);
+        if (firstTodo >= 0 && state.idx === 0) state.idx = firstTodo;
+      }
+      saveState();
+      render();
+      $("saved").textContent = Object.keys(pend).length ? "Đang đồng bộ..." : "Đã đồng bộ Sheet";
+      if (Object.keys(pend).length) flushSync(m);
+    })
+    .withFailureHandler((err) => {
+      if (m === member) $("saved").textContent = "Không tải được Sheet";
+      console.warn("Load Sheet error:", err);
+    })
+    .getProgress(m);
+}
+
+function doneCount() { return ITEMS.filter((it) => state.votes[it.item_id]).length; }
+
+function render() {
+  const has = !!member;
+  $("emptyState").hidden = has;
+  $("itemView").hidden = !has;
+  document.querySelectorAll("footer button, #notes, #btnNextTodo, #jump, #btnExport, #btnImport").forEach((el) => (el.disabled = !has));
+  const done = has ? doneCount() : 0;
+  $("progText").textContent = done + "/" + ITEMS.length + (done === ITEMS.length && has ? " ✓ xong" : "");
+  $("barFill").style.width = (ITEMS.length ? (done / ITEMS.length) * 100 : 0) + "%";
+  if (!has) return;
+
+  const it = ITEMS[state.idx];
+  const v = state.votes[it.item_id] || "";
+  $("itemPos").textContent = "Câu " + (state.idx + 1) + " / " + ITEMS.length;
+  $("itemId").textContent = it.item_id;
+  $("itemCat").textContent = it.category || "—";
+  $("promptText").textContent = it.prompt;
+  $("respAText").textContent = it.response_a;
+  $("respBText").textContent = it.response_b;
+  $("notes").value = state.notes[it.item_id] || "";
+  ["respA", "respB"].forEach((id) => { $(id).className = "card resp" + (v ? " sel-" + v : ""); });
+  document.querySelectorAll(".vote").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
+  $("btnPrev").disabled = state.idx === 0;
+  $("btnNext").disabled = state.idx === ITEMS.length - 1;
+  $("jump").max = ITEMS.length;
+  document.querySelectorAll(".text").forEach((el) => (el.scrollTop = 0));
+}
+
+function go(i) {
+  if (!member) return;
+  state.idx = Math.min(Math.max(i, 0), ITEMS.length - 1);
+  saveState();
+  render();
+  window.scrollTo(0, 0);
+}
+
+function nextTodo(from) {
+  for (let k = 1; k <= ITEMS.length; k++) {
+    const j = (from + k) % ITEMS.length;
+    if (!state.votes[ITEMS[j].item_id]) return j;
+  }
+  return -1;
+}
+
+function vote(v) {
+  if (!member) return;
+  const it = ITEMS[state.idx];
+  state.votes[it.item_id] = v;
+  saveState();
+  scheduleSync(it.item_id, 50);
+  render();
+  setTimeout(() => {
+    if (state.idx < ITEMS.length - 1) go(state.idx + 1);
+    else if (doneCount() === ITEMS.length) alert("Đã chấm xong toàn bộ " + ITEMS.length + " câu! Tiến độ đã lưu vào Google Sheet.");
+  }, 180);
+}
+
+function csvEscape(val) {
+  const s = String(val == null ? "" : val);
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+function exportCsv() {
+  if (!member) return;
+  const missing = ITEMS.length - doneCount();
+  if (missing > 0 && !confirm("Còn " + missing + " câu chưa chấm. Vẫn xuất file?")) return;
+  const lines = [COLUMNS.join(",")];
+  ITEMS.forEach((it) => {
+    const row = { ...it, winner: state.votes[it.item_id] || "", notes: state.notes[it.item_id] || "" };
+    lines.push(COLUMNS.map((c) => csvEscape(row[c])).join(","));
+  });
+  const blob = new Blob(["\ufeff" + lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "human_eval_blind_" + member + ".csv";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+function parseCsv(text) {
+  text = text.replace(/^\ufeff/, "");
+  const rows = [];
+  let row = [], field = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+      else field += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(field); rows.push(row); row = []; field = "";
+    } else field += c;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  return rows.filter((r) => r.length > 1 || r[0] !== "");
+}
+
+function importCsv(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    const rows = parseCsv(reader.result);
+    if (!rows.length) return alert("File rỗng.");
+    const head = rows[0].map((h) => h.trim());
+    const iId = head.indexOf("item_id"), iW = head.indexOf("winner"), iN = head.indexOf("notes");
+    if (iId < 0 || iW < 0) return alert("File thiếu cột item_id hoặc winner.");
+    const valid = new Set(ITEMS.map((it) => it.item_id));
+    let n = 0;
+    rows.slice(1).forEach((r) => {
+      const id = (r[iId] || "").trim();
+      const w = (r[iW] || "").trim().toUpperCase();
+      if (!valid.has(id)) return;
+      if (["A", "B", "TIE"].includes(w)) { state.votes[id] = w; enqueueSync(id); n++; }
+      if (iN >= 0 && r[iN]) { state.notes[id] = r[iN]; enqueueSync(id); }
+    });
+    saveState();
+    flushSync(member);
+    render();
+    alert("Đã nhập " + n + " lượt chấm vào hồ sơ của " + $("member").selectedOptions[0].text + ".");
+  };
+  reader.readAsText(file, "utf-8");
+}
+
+$("member").addEventListener("change", (e) => {
+  member = e.target.value;
+  localStorage.setItem(STORAGE_PREFIX + "last_member", member);
+  state = member ? loadState(member) : { idx: 0, votes: {}, notes: {} };
+  $("saved").textContent = "";
+  render();
+  if (member) syncFromCloud(member);
+});
+document.querySelectorAll(".vote").forEach((b) => b.addEventListener("click", () => vote(b.dataset.v)));
+$("btnPrev").addEventListener("click", () => go(state.idx - 1));
+$("btnNext").addEventListener("click", () => go(state.idx + 1));
+$("btnNextTodo").addEventListener("click", () => {
+  const j = nextTodo(state.idx);
+  if (j < 0) alert("Bạn đã chấm hết tất cả các câu!"); else go(j);
+});
+$("jump").addEventListener("change", (e) => { const n = parseInt(e.target.value, 10); if (n) go(n - 1); e.target.value = ""; });
+$("notes").addEventListener("input", (e) => {
+  if (!member) return;
+  const id = ITEMS[state.idx].item_id;
+  if (e.target.value) state.notes[id] = e.target.value; else delete state.notes[id];
+  saveState();
+  scheduleSync(id, 700);
+});
+$("btnExport").addEventListener("click", exportCsv);
+$("btnImport").addEventListener("click", () => $("fileImport").click());
+$("fileImport").addEventListener("change", (e) => { if (e.target.files[0]) importCsv(e.target.files[0]); e.target.value = ""; });
+
+document.addEventListener("keydown", (e) => {
+  if (!member || e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === "a") vote("A");
+  else if (k === "b") vote("B");
+  else if (k === "t") vote("TIE");
+  else if (k === "arrowleft") go(state.idx - 1);
+  else if (k === "arrowright") go(state.idx + 1);
+  else if (k === "n") $("btnNextTodo").click();
+  else return;
+  e.preventDefault();
+});
+
+window.addEventListener("beforeunload", saveState);
+
+const last = localStorage.getItem(STORAGE_PREFIX + "last_member");
+if (last) { $("member").value = last; $("member").dispatchEvent(new Event("change")); }
+else render();
+</script>
+</body>
+</html>
