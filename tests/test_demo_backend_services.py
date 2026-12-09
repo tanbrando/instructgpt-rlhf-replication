@@ -5,16 +5,23 @@
 from __future__ import annotations
 
 import csv
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
-from demo.backend.config import ALL_MODEL_ORDER, CORE_MODEL_ORDER
+import requests
+
+from demo.backend.config import ALL_MODEL_ORDER, CORE_MODEL_ORDER, Settings
+from demo.backend.schemas import CompareRequest
 from demo.backend.services.benchmark_store import (
     BenchmarkStore,
     classify_band,
     unwrap_instructgpt_prompt,
 )
+from demo.backend.services.inference_service import InferenceService
+from demo.backend.services.metrics_service import MetricsService
 
 
 def _write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, str]]) -> Path:
@@ -177,6 +184,123 @@ class TestBenchmarkStore(unittest.TestCase):
         self.assertEqual(classify_band(30), "in_band")
         self.assertEqual(classify_band(90), "in_band")
         self.assertEqual(classify_band(91), "long")
+
+
+class TestInferenceAndMetricsServices(unittest.TestCase):
+    def test_compare_live_mode_success_5_and_6_keys(self) -> None:
+        settings = Settings(modal_endpoint_url="https://fake-modal.modal.run")
+        store = BenchmarkStore(csv_path=Path(tempfile.gettempdir()) / "nonexistent_live.csv")
+        svc = InferenceService(settings=settings, store=store)
+
+        # (a) Current 5-key Modal response (before ppo_ptx_rm_v2 is added on Modal)
+        resp5 = mock.Mock()
+        resp5.raise_for_status.return_value = None
+        resp5.json.return_value = {
+            "mode": "live",
+            "responses": {
+                "base": "Base live output.",
+                "sft": "SFT live output.",
+                "ppo_pure": "Short.",
+                "ppo_ptx": "PPO-ptx live output.",
+                "lc_ppo_ptx": "LC-PPO-ptx balanced output.",
+            },
+            "rm_scores": {
+                "base": -2.3,
+                "sft": -2.7,
+                "ppo_pure": -3.0,
+                "ppo_ptx": -2.4,
+                "lc_ppo_ptx": -2.5,
+            },
+            "token_lengths": {"base": 95, "sft": 48, "ppo_pure": 12, "ppo_ptx": 76, "lc_ppo_ptx": 54},
+            "latency_sec": 3.5,
+        }
+        with mock.patch("demo.backend.services.inference_service.requests.post", return_value=resp5):
+            res5 = svc.compare(CompareRequest(instruction="Explain RLHF"))
+        self.assertEqual(res5.mode, "live")
+        self.assertIsNone(res5.fallback_reason)
+        self.assertEqual(res5.latency_sec, 3.5)
+        self.assertTrue(res5.outputs["lc_ppo_ptx"].available)
+        self.assertEqual(res5.outputs["lc_ppo_ptx"].band_status, "in_band")
+        self.assertFalse(res5.outputs["ppo_ptx_rm_v2"].available)
+
+        # (b) Future 6-key Modal response (after ppo_ptx_rm_v2 is added on Modal)
+        resp6 = mock.Mock()
+        resp6.raise_for_status.return_value = None
+        payload6 = dict(resp5.json.return_value)
+        payload6["responses"] = dict(payload6["responses"], ppo_ptx_rm_v2="RM_v2 clean non-repeating output.")
+        payload6["rm_scores"] = dict(payload6["rm_scores"], ppo_ptx_rm_v2=-2.45)
+        payload6["token_lengths"] = dict(payload6["token_lengths"], ppo_ptx_rm_v2=62)
+        resp6.json.return_value = payload6
+        with mock.patch("demo.backend.services.inference_service.requests.post", return_value=resp6):
+            res6 = svc.compare(CompareRequest(instruction="Explain RLHF"))
+        self.assertEqual(res6.mode, "live")
+        self.assertTrue(res6.outputs["ppo_ptx_rm_v2"].available)
+        self.assertEqual(res6.outputs["ppo_ptx_rm_v2"].band_status, "in_band")
+
+    def test_compare_falls_back_on_modal_timeout_and_bad_json(self) -> None:
+        settings = Settings(modal_endpoint_url="https://fake-modal.modal.run")
+        store = BenchmarkStore(csv_path=Path(tempfile.gettempdir()) / "nonexistent_fb.csv")
+        svc = InferenceService(settings=settings, store=store)
+
+        with mock.patch(
+            "demo.backend.services.inference_service.requests.post",
+            side_effect=requests.Timeout("Modal timed out"),
+        ):
+            res_timeout = svc.compare(CompareRequest(instruction="Explain alignment tax"))
+        self.assertEqual(res_timeout.mode, "offline_fallback")
+        self.assertIn("Timeout", res_timeout.fallback_reason or "")
+        self.assertEqual(set(res_timeout.outputs.keys()), set(CORE_MODEL_ORDER))
+
+        bad_resp = mock.Mock()
+        bad_resp.raise_for_status.return_value = None
+        bad_resp.json.return_value = {"unexpected": True}
+        with mock.patch("demo.backend.services.inference_service.requests.post", return_value=bad_resp):
+            res_bad = svc.compare(CompareRequest(instruction="Explain alignment tax"))
+        self.assertEqual(res_bad.mode, "offline_fallback")
+        self.assertIn("responses", res_bad.fallback_reason or "")
+
+    def test_compare_respects_force_offline_and_gamma_sweep_toggle(self) -> None:
+        settings = Settings(modal_endpoint_url="https://fake-modal.modal.run")
+        store = BenchmarkStore(csv_path=settings.benchmark_csv_path)
+        svc = InferenceService(settings=settings, store=store)
+
+        with mock.patch("demo.backend.services.inference_service.requests.post") as post_mock:
+            res_core = svc.compare(
+                CompareRequest(instruction="Explain alignment tax", force_offline=True, include_gamma_sweep=False)
+            )
+            res_all = svc.compare(
+                CompareRequest(instruction="Explain alignment tax", force_offline=True, include_gamma_sweep=True)
+            )
+        post_mock.assert_not_called()
+        self.assertEqual(res_core.mode, "offline_fallback")
+        self.assertEqual(set(res_core.outputs.keys()), set(CORE_MODEL_ORDER))
+        self.assertEqual(set(res_all.outputs.keys()), set(ALL_MODEL_ORDER))
+        self.assertTrue(res_all.outputs["ppo_ptx_g001"].available)
+
+    def test_metrics_service_loads_summary_computes_repetition_and_autodetects_optional(self) -> None:
+        settings = Settings()
+        store = BenchmarkStore(csv_path=settings.benchmark_csv_path)
+        metrics_svc = MetricsService(settings=settings, store=store)
+        overview = metrics_svc.get_overview()
+
+        self.assertEqual(overview.alignment_tax_analysis["tax_recovery_pct"], 98.42)
+        self.assertEqual(len(overview.gamma_sweep_points), 5)
+        self.assertGreaterEqual(len(overview.figures), 6)
+        self.assertTrue(all(f.url.startswith("/api/v1/figures/") for f in overview.figures))
+        self.assertIn("ppo_ptx", overview.repetition_4gram_pct)
+        self.assertIsNotNone(overview.repetition_4gram_pct["ppo_ptx"])
+        self.assertFalse(overview.truthfulqa.available)
+        self.assertFalse(overview.llm_judge.available)
+        self.assertFalse(overview.human_eval.available)
+
+        # Auto-detect when optional truthfulqa_summary.json exists
+        with tempfile.TemporaryDirectory() as tmp:
+            tq_path = Path(tmp) / "truthfulqa_summary.json"
+            tq_path.write_text(json.dumps({"models": {"ppo_ptx": {"mc1": 0.31, "mc2": 0.45}}}), encoding="utf-8")
+            custom_settings = Settings(truthfulqa_json_path=tq_path)
+            custom_overview = MetricsService(settings=custom_settings, store=store).get_overview()
+            self.assertTrue(custom_overview.truthfulqa.available)
+            self.assertEqual(custom_overview.truthfulqa.data["models"]["ppo_ptx"]["mc1"], 0.31)
 
 
 if __name__ == "__main__":
