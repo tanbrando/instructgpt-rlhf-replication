@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { fetchMetrics } from "../api/client";
-import type { MetricsOverview, OptionalEvalStatus } from "../types/api";
+import type { FigureItem, MetricsOverview, OptionalEvalStatus } from "../types/api";
 
 const DISPLAY_MODEL_ORDER: Array<{ key: string; label: string }> = [
   { key: "base", label: "Base (Pythia-1.4B)" },
@@ -42,6 +42,7 @@ export const MetricsDashboard: React.FC = () => {
   const [metrics, setMetrics] = useState<MetricsOverview | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [lightboxFigure, setLightboxFigure] = useState<FigureItem | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -59,6 +60,15 @@ export const MetricsDashboard: React.FC = () => {
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (!lightboxFigure) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxFigure(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightboxFigure]);
 
   if (loading) {
     return <div className="empty-stage">Đang tải bảng tổng hợp chỉ số &amp; biểu đồ...</div>;
@@ -84,8 +94,14 @@ export const MetricsDashboard: React.FC = () => {
 
   return (
     <section>
+      <div className="editorial-hero-stamp">
+        <span className="editorial-num">02</span>
+        <h1 className="editorial-hero-title">Tổng hợp Chỉ số Thực nghiệm &amp; Biểu đồ</h1>
+      </div>
+
       <div className="kpi-grid">
         <div className="kpi-card">
+          <div className="kpi-index">01 // ALIGNMENT TAX</div>
           <div className="kpi-label">Phục hồi Alignment Tax (PPO-ptx vs PPO Pure)</div>
           <div className="kpi-value">{taxPct.toFixed(2)}%</div>
           <div className="kpi-sub">
@@ -94,11 +110,13 @@ export const MetricsDashboard: React.FC = () => {
           </div>
         </div>
         <div className="kpi-card">
+          <div className="kpi-index">02 // SOFT BAND [30, 90]</div>
           <div className="kpi-label">Độ dài trung bình LC-PPO-ptx (Test 300 mẫu)</div>
           <div className="kpi-value">{lcMeanLen.toFixed(2)} tokens</div>
           <div className="kpi-sub">Nằm gọn trong Soft Band [30, 90] (50 step cuối: 53.63)</div>
         </div>
         <div className="kpi-card">
+          <div className="kpi-index">03 // REWARD MODEL</div>
           <div className="kpi-label">Độ chính xác Reward Model (OASST1 Test)</div>
           <div className="kpi-value">67.41%</div>
           <div className="kpi-sub">Đánh giá trên {metrics.num_samples || 300} mẫu kiểm thử</div>
@@ -189,13 +207,19 @@ export const MetricsDashboard: React.FC = () => {
 
       {metrics.figures.length > 0 && (
         <>
-          <div className="group-heading">Thư viện Biểu đồ Thực nghiệm (300 DPI)</div>
+          <div className="group-heading">
+            Thư viện Biểu đồ Thực nghiệm (300 DPI — bấm vào hình để phóng to)
+          </div>
           <div className="figure-grid">
             {metrics.figures.map((fig) => (
               <figure key={fig.filename} className="figure-card" style={{ margin: 0 }}>
-                <a href={fig.url} target="_blank" rel="noreferrer">
+                <button
+                  type="button"
+                  className="figure-zoom-btn"
+                  onClick={() => setLightboxFigure(fig)}
+                >
                   <img src={fig.url} alt={fig.title} loading="lazy" />
-                </a>
+                </button>
                 <figcaption>
                   <div className="figure-title">{fig.title}</div>
                   <p className="figure-caption">{fig.caption}</p>
@@ -204,6 +228,35 @@ export const MetricsDashboard: React.FC = () => {
             ))}
           </div>
         </>
+      )}
+
+      {lightboxFigure && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Phóng to biểu đồ: ${lightboxFigure.title}`}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setLightboxFigure(null);
+          }}
+        >
+          <div className="lightbox-content">
+            <div className="drawer-header" style={{ marginBottom: 4 }}>
+              <div className="figure-title" style={{ margin: 0 }}>
+                {lightboxFigure.title}
+              </div>
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={() => setLightboxFigure(null)}
+              >
+                Đóng
+              </button>
+            </div>
+            <img src={lightboxFigure.url} alt={lightboxFigure.title} />
+            <p className="figure-caption">{lightboxFigure.caption}</p>
+          </div>
+        </div>
       )}
     </section>
   );

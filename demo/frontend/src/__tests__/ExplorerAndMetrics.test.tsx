@@ -146,8 +146,9 @@ describe("BenchmarkExplorer & MetricsDashboard", () => {
     expect(onSelect).toHaveBeenCalledWith("13746");
   });
 
-  it("renders KPIs, 4-gram repetition column, gamma sweep table, auto-detect cards, and figures", async () => {
+  it("renders KPIs, 4-gram repetition column, gamma sweep table, auto-detect cards, and opens figure Lightbox", async () => {
     vi.spyOn(apiClient, "fetchMetrics").mockResolvedValueOnce(MOCK_METRICS);
+    const user = userEvent.setup();
 
     render(<MetricsDashboard />);
 
@@ -159,5 +160,10 @@ describe("BenchmarkExplorer & MetricsDashboard", () => {
 
     const img = screen.getByRole("img", { name: "Hình 3 — Đánh đổi Alignment Tax" });
     expect(img).toHaveAttribute("src", "/api/v1/figures/fig3_alignment_tax_tradeoff.png");
+
+    await user.click(img);
+    expect(screen.getByRole("dialog", { name: /Phóng to biểu đồ/i })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Đóng" }));
+    expect(screen.queryByRole("dialog", { name: /Phóng to biểu đồ/i })).not.toBeInTheDocument();
   });
 });

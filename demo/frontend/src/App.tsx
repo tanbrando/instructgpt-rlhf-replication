@@ -1,15 +1,22 @@
 import React, { useEffect, useState } from "react";
 import { fetchConfig, fetchSampleById, postCompare } from "./api/client";
+import { ArcSpotlightView } from "./components/ArcSpotlightView";
 import { BenchmarkExplorer } from "./components/BenchmarkExplorer";
-import { ComparisonStage } from "./components/ComparisonStage";
+import { FloatingDock, type StudioTab } from "./components/FloatingDock";
 import { MetricsDashboard } from "./components/MetricsDashboard";
-import { PromptComposer } from "./components/PromptComposer";
+import { PromptComposer, type ResultLayoutMode } from "./components/PromptComposer";
 import { StatusBanner } from "./components/StatusBanner";
-import { TopBar, type StudioTab } from "./components/TopBar";
+import { ThreeColumnView } from "./components/ThreeColumnView";
 import type { AppConfig, CompareResponse, PresetPrompt } from "./types/api";
+
+type ViewStage = "prompt" | "results";
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<StudioTab>("compare");
+  const [viewStage, setViewStage] = useState<ViewStage>("prompt");
+  const [resultLayout, setResultLayout] = useState<ResultLayoutMode>("arc");
+  const [sampleDrawerOpen, setSampleDrawerOpen] = useState(false);
+
   const [config, setConfig] = useState<AppConfig | null>(null);
   const [instruction, setInstruction] = useState("");
   const [context, setContext] = useState("");
@@ -17,11 +24,8 @@ export const App: React.FC = () => {
   const [temperature, setTemperature] = useState(0.6);
   const [forceOffline, setForceOffline] = useState(false);
   const [includeGammaSweep, setIncludeGammaSweep] = useState(false);
-  const [showReference, setShowReference] = useState(false);
 
   const [result, setResult] = useState<CompareResponse | null>(null);
-  const [lastSubmittedPrompt, setLastSubmittedPrompt] = useState("");
-  const [lastSubmittedContext, setLastSubmittedContext] = useState("");
   const [lastAction, setLastAction] = useState<
     | { type: "compare"; instruction: string; context: string; overrideGamma?: boolean }
     | { type: "sample"; sampleId: string }
@@ -54,6 +58,15 @@ export const App: React.FC = () => {
     };
   }, []);
 
+  useEffect(() => {
+    if (!sampleDrawerOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSampleDrawerOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [sampleDrawerOpen]);
+
   const runCompare = async (
     targetInstruction: string,
     targetContext: string,
@@ -63,8 +76,7 @@ export const App: React.FC = () => {
     if (!cleanInst) return;
     setIsLoading(true);
     setErrorMessage(null);
-    setLastSubmittedPrompt(cleanInst);
-    setLastSubmittedContext(targetContext);
+    setViewStage("results");
     setLastAction({
       type: "compare",
       instruction: cleanInst,
@@ -98,11 +110,12 @@ export const App: React.FC = () => {
   };
 
   const handleSelectBenchmarkSample = async (sampleId: string) => {
+    setSampleDrawerOpen(false);
     setActiveTab("compare");
+    setViewStage("results");
     setIsLoading(true);
     setErrorMessage(null);
     setIncludeGammaSweep(true);
-    setShowReference(true);
     setLastAction({ type: "sample", sampleId });
     try {
       const [, res] = await Promise.all([
@@ -112,12 +125,19 @@ export const App: React.FC = () => {
       setResult(res);
       setInstruction(res.matched_prompt);
       setContext(res.matched_context);
-      setLastSubmittedPrompt(res.matched_prompt);
-      setLastSubmittedContext(res.matched_context);
     } catch (err) {
       setErrorMessage(err instanceof Error ? err.message : "Không thể tải mẫu benchmark.");
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleEnableGammaSweep = () => {
+    setIncludeGammaSweep(true);
+    if (lastAction?.type === "sample") {
+      void handleSelectBenchmarkSample(lastAction.sampleId);
+    } else if (instruction.trim()) {
+      void runCompare(instruction, context, true);
     }
   };
 
@@ -130,24 +150,32 @@ export const App: React.FC = () => {
       void runCompare(lastAction.instruction, lastAction.context, lastAction.overrideGamma);
       return;
     }
-    void runCompare(lastSubmittedPrompt || instruction, lastSubmittedContext || context);
+    void runCompare(instruction, context);
   };
 
   const models = config?.models ?? [];
   const presets = config?.presets ?? [];
   const repetitionWarnPct = config?.repetition_warn_pct ?? 10.0;
+  const composerMode = viewStage === "results" ? "collapsed" : "fullscreen";
 
   return (
     <div className="studio-shell">
-      <TopBar
-        activeTab={activeTab}
-        onSelectTab={setActiveTab}
-        modalConfigured={Boolean(config?.modal_configured)}
-      />
+      <header className="editorial-header-bar">
+        <div className="editorial-brand">
+          <span className="editorial-rule" aria-hidden="true" />
+          <span>INSTRUCTGPT // RLHF STUDIO</span>
+        </div>
+        <div className="editorial-meta">
+          <span>PYTHIA-1.4B · LORA</span>
+          <span>/</span>
+          <span>{activeTab === "compare" ? "01" : "02"}</span>
+        </div>
+      </header>
 
       {activeTab === "compare" && (
         <main>
           <PromptComposer
+            mode={composerMode}
             presets={presets}
             instruction={instruction}
             context={context}
@@ -155,47 +183,70 @@ export const App: React.FC = () => {
             temperature={temperature}
             forceOffline={forceOffline}
             includeGammaSweep={includeGammaSweep}
-            showReference={showReference}
             isLoading={isLoading}
+            hasExistingResult={result !== null}
+            resultLayout={resultLayout}
             onChangeInstruction={setInstruction}
             onChangeContext={setContext}
             onChangeMaxNewTokens={setMaxNewTokens}
             onChangeTemperature={setTemperature}
             onChangeForceOffline={setForceOffline}
             onChangeIncludeGammaSweep={setIncludeGammaSweep}
-            onChangeShowReference={setShowReference}
+            onChangeResultLayout={setResultLayout}
             onSelectPreset={handleSelectPreset}
             onSubmit={() => void runCompare(instruction, context)}
+            onExpand={() => setViewStage("prompt")}
+            onReturnToResults={() => setViewStage("results")}
+            onOpenSamplePicker={() => setSampleDrawerOpen(true)}
           />
 
-          {result && (
-            <StatusBanner
-              mode={result.mode}
-              statusBanner={result.status_banner}
-              matchedPrompt={result.matched_prompt}
-              matchedSampleId={result.matched_sample_id}
-              latencySec={result.latency_sec}
-            />
+          {viewStage === "results" && (
+            <>
+              {errorMessage ? (
+                <div className="error-banner" role="alert">
+                  <p>Không thể tải kết quả so sánh: {errorMessage}</p>
+                  <button type="button" className="primary-btn" onClick={handleRetry}>
+                    Thử lại
+                  </button>
+                </div>
+              ) : isLoading ? (
+                <div className="empty-stage">
+                  <div className="resp-title">Đang sinh và chấm điểm các mô hình RLHF...</div>
+                  <p className="resp-sub">
+                    Vui lòng đợi giây lát (Live GPU mất 4–10s, Offline phản hồi tức thì).
+                  </p>
+                </div>
+              ) : (
+                result && (
+                  <>
+                    <StatusBanner
+                      mode={result.mode}
+                      statusBanner={result.status_banner}
+                      matchedPrompt={result.matched_prompt}
+                      matchedSampleId={result.matched_sample_id}
+                      latencySec={result.latency_sec}
+                    />
+
+                    {resultLayout === "arc" ? (
+                      <ArcSpotlightView
+                        models={models}
+                        result={result}
+                        repetitionWarnPct={repetitionWarnPct}
+                      />
+                    ) : (
+                      <ThreeColumnView
+                        models={models}
+                        result={result}
+                        repetitionWarnPct={repetitionWarnPct}
+                        showGammaSweep={includeGammaSweep}
+                        onEnableGammaSweep={handleEnableGammaSweep}
+                      />
+                    )}
+                  </>
+                )
+              )}
+            </>
           )}
-
-          <ComparisonStage
-            models={models}
-            result={result}
-            userPrompt={lastSubmittedPrompt}
-            userContext={lastSubmittedContext}
-            showGammaSweep={includeGammaSweep}
-            showReference={showReference}
-            repetitionWarnPct={repetitionWarnPct}
-            isLoading={isLoading}
-            errorMessage={errorMessage}
-            onRetry={handleRetry}
-          />
-        </main>
-      )}
-
-      {activeTab === "samples" && (
-        <main>
-          <BenchmarkExplorer onSelectSample={(id) => void handleSelectBenchmarkSample(id)} />
         </main>
       )}
 
@@ -204,6 +255,46 @@ export const App: React.FC = () => {
           <MetricsDashboard />
         </main>
       )}
+
+      {sampleDrawerOpen && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Kho 300 mẫu Benchmark"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSampleDrawerOpen(false);
+          }}
+        >
+          <div className="drawer-modal">
+            <div className="drawer-header">
+              <div>
+                <div className="resp-title">Kho 300 mẫu Benchmark (Dolly-15k Test Set)</div>
+                <div className="resp-sub">
+                  Chọn bất kỳ mẫu nào để mở thẳng giao diện đối chiếu toàn bộ mô hình.
+                </div>
+              </div>
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={() => setSampleDrawerOpen(false)}
+              >
+                Đóng
+              </button>
+            </div>
+            <BenchmarkExplorer
+              compact
+              onSelectSample={(id) => void handleSelectBenchmarkSample(id)}
+            />
+          </div>
+        </div>
+      )}
+
+      <FloatingDock
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        modalConfigured={Boolean(config?.modal_configured)}
+      />
     </div>
   );
 };

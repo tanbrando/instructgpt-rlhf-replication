@@ -59,89 +59,43 @@ const MOCK_COMPARE_RESPONSE: CompareResponse = {
   fallback_reason: "MODAL_ENDPOINT_URL chưa được cấu hình",
 };
 
-describe("ComparisonFlow", () => {
+describe("ComparisonFlow (Sky-Editorial)", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     vi.spyOn(apiClient, "fetchConfig").mockResolvedValue(MOCK_CONFIG);
   });
 
-  it("clicking preset chip runs comparison and renders cards with Soft Band and Repetition pills", async () => {
+  it("collapses fullscreen prompt into 1 row after submit, switches Arc vs 3-column view, and expands back with return button", async () => {
     const compareSpy = vi.spyOn(apiClient, "postCompare").mockResolvedValueOnce(MOCK_COMPARE_RESPONSE);
     const user = userEvent.setup();
     render(<App />);
+
+    // Starts in fullscreen minimal prompt
+    expect(screen.getByTestId("prompt-fullscreen-stage")).toBeInTheDocument();
 
     const chip = await screen.findByRole("button", { name: "Giải thích Alignment Tax & PPO-ptx" });
     await user.click(chip);
 
     await waitFor(() => expect(compareSpy).toHaveBeenCalledTimes(1));
+    // Collapsed into 1 row + Arc Spotlight default showing LC-PPO-ptx
+    expect(screen.queryByTestId("prompt-fullscreen-stage")).not.toBeInTheDocument();
     expect(screen.getByText("LC-PPO-ptx concise answer")).toBeInTheDocument();
-    expect(screen.getByText("54 tokens · trong [30, 90]")).toBeInTheDocument();
-    expect(screen.getByText("Rep 18.5%")).toBeInTheDocument();
-    expect(screen.getByText(/Chưa có dữ liệu Offline\/Live/i)).toBeInTheDocument();
+
+    // Switch to 3-column overview
+    await user.click(screen.getByRole("button", { name: /Xem chung/i }));
+    expect(screen.getByText(/Đối chứng/i)).toBeInTheDocument();
+    expect(screen.getByText(/Cải tiến Chính/i)).toBeInTheDocument();
+    expect(screen.getByText(/Mở rộng & Tham chiếu/i)).toBeInTheDocument();
+
+    // Click collapsed prompt bar -> expands back to fullscreen with "Quay lại kết quả" button
+    await user.click(screen.getByRole("button", { name: /Explain what alignment tax means in RLHF/i }));
+    expect(screen.getByTestId("prompt-fullscreen-stage")).toBeInTheDocument();
+    const returnBtn = screen.getByRole("button", { name: /Quay lại kết quả/i });
+    await user.click(returnBtn);
+    expect(screen.queryByTestId("prompt-fullscreen-stage")).not.toBeInTheDocument();
   });
 
-  it("toggling gamma sweep and reference renders extended group and human reference", async () => {
-    const compareSpy = vi.spyOn(apiClient, "postCompare").mockResolvedValueOnce(MOCK_COMPARE_RESPONSE);
-    const user = userEvent.setup();
-    render(<App />);
-
-    const gammaCheckbox = await screen.findByLabelText(/Hiện nhóm γ-Sweep/i);
-    const refCheckbox = screen.getByLabelText(/Hiện Reference/i);
-    await user.click(gammaCheckbox);
-    await user.click(refCheckbox);
-
-    const chip = screen.getByRole("button", { name: "Giải thích Alignment Tax & PPO-ptx" });
-    await user.click(chip);
-
-    await waitFor(() =>
-      expect(compareSpy).toHaveBeenCalledWith(
-        expect.objectContaining({ include_gamma_sweep: true })
-      )
-    );
-    expect(screen.getByText("Gamma 0.01 answer")).toBeInTheDocument();
-    expect(screen.getByText("Human reference answer about alignment tax.")).toBeInTheDocument();
-  });
-
-  it("shows actionable error banner with retry button when compare request fails", async () => {
-    const compareSpy = vi
-      .spyOn(apiClient, "postCompare")
-      .mockRejectedValueOnce(new Error("Network error"))
-      .mockResolvedValueOnce(MOCK_COMPARE_RESPONSE);
-
-    const user = userEvent.setup();
-    render(<App />);
-
-    const chip = await screen.findByRole("button", { name: "Giải thích Alignment Tax & PPO-ptx" });
-    await user.click(chip);
-
-    expect(await screen.findByText(/Network error/i)).toBeInTheDocument();
-    const retryBtn = screen.getByRole("button", { name: "Thử lại" });
-    await user.click(retryBtn);
-
-    await waitFor(() => expect(compareSpy).toHaveBeenCalledTimes(2));
-    expect(await screen.findByText("LC-PPO-ptx concise answer")).toBeInTheDocument();
-  });
-
-  it("retries fetchConfig after initial mount failure so model cards still render", async () => {
-    vi.restoreAllMocks();
-    const cfgSpy = vi
-      .spyOn(apiClient, "fetchConfig")
-      .mockRejectedValueOnce(new Error("Backend booting"))
-      .mockResolvedValueOnce(MOCK_CONFIG);
-    vi.spyOn(apiClient, "postCompare").mockResolvedValueOnce(MOCK_COMPARE_RESPONSE);
-
-    const user = userEvent.setup();
-    render(<App />);
-
-    const textarea = screen.getByLabelText("Câu hỏi hoặc chỉ dẫn");
-    await user.type(textarea, "Explain what alignment tax means in RLHF.");
-    await user.click(screen.getByRole("button", { name: "So sánh mô hình" }));
-
-    await waitFor(() => expect(cfgSpy).toHaveBeenCalledTimes(2));
-    expect(await screen.findByText("LC-PPO-ptx concise answer")).toBeInTheDocument();
-  });
-
-  it("retries fetchSampleById when loading a sample from Benchmark Explorer fails", async () => {
+  it("opens 300-sample benchmark drawer from fullscreen prompt and loads selected sample", async () => {
     vi.spyOn(apiClient, "fetchSamples").mockResolvedValue({
       total: 1,
       categories: ["open_qa"],
@@ -163,7 +117,7 @@ describe("ComparisonFlow", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole("button", { name: "Kho 300 mẫu Benchmark" }));
+    await user.click(screen.getByRole("button", { name: "Kho 300 mẫu" }));
     const pickBtn = await screen.findByRole("button", { name: "So sánh mẫu này" });
     await user.click(pickBtn);
 
@@ -171,6 +125,32 @@ describe("ComparisonFlow", () => {
     await user.click(screen.getByRole("button", { name: "Thử lại" }));
 
     await waitFor(() => expect(sampleSpy).toHaveBeenCalledTimes(2));
+    expect(await screen.findByText("LC-PPO-ptx concise answer")).toBeInTheDocument();
+  });
+
+  it("shows actionable error banner with retry button and retries fetchConfig after initial mount failure", async () => {
+    vi.restoreAllMocks();
+    const cfgSpy = vi
+      .spyOn(apiClient, "fetchConfig")
+      .mockRejectedValueOnce(new Error("Backend booting"))
+      .mockResolvedValueOnce(MOCK_CONFIG);
+    const compareSpy = vi
+      .spyOn(apiClient, "postCompare")
+      .mockRejectedValueOnce(new Error("Network error"))
+      .mockResolvedValueOnce(MOCK_COMPARE_RESPONSE);
+
+    const user = userEvent.setup();
+    render(<App />);
+
+    const textarea = screen.getByLabelText("Câu hỏi hoặc chỉ dẫn");
+    await user.type(textarea, "Explain what alignment tax means in RLHF.");
+    await user.click(screen.getByRole("button", { name: "So sánh mô hình" }));
+
+    expect(await screen.findByText(/Network error/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Thử lại" }));
+
+    await waitFor(() => expect(compareSpy).toHaveBeenCalledTimes(2));
+    expect(cfgSpy).toHaveBeenCalledTimes(2);
     expect(await screen.findByText("LC-PPO-ptx concise answer")).toBeInTheDocument();
   });
 });
