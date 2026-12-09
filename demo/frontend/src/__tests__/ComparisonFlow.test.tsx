@@ -121,4 +121,56 @@ describe("ComparisonFlow", () => {
     await waitFor(() => expect(compareSpy).toHaveBeenCalledTimes(2));
     expect(await screen.findByText("LC-PPO-ptx concise answer")).toBeInTheDocument();
   });
+
+  it("retries fetchConfig after initial mount failure so model cards still render", async () => {
+    vi.restoreAllMocks();
+    const cfgSpy = vi
+      .spyOn(apiClient, "fetchConfig")
+      .mockRejectedValueOnce(new Error("Backend booting"))
+      .mockResolvedValueOnce(MOCK_CONFIG);
+    vi.spyOn(apiClient, "postCompare").mockResolvedValueOnce(MOCK_COMPARE_RESPONSE);
+
+    const user = userEvent.setup();
+    render(<App />);
+
+    const textarea = screen.getByLabelText("Câu hỏi hoặc chỉ dẫn");
+    await user.type(textarea, "Explain what alignment tax means in RLHF.");
+    await user.click(screen.getByRole("button", { name: "So sánh mô hình" }));
+
+    await waitFor(() => expect(cfgSpy).toHaveBeenCalledTimes(2));
+    expect(await screen.findByText("LC-PPO-ptx concise answer")).toBeInTheDocument();
+  });
+
+  it("retries fetchSampleById when loading a sample from Benchmark Explorer fails", async () => {
+    vi.spyOn(apiClient, "fetchSamples").mockResolvedValue({
+      total: 1,
+      categories: ["open_qa"],
+      items: [
+        {
+          id: "13746",
+          category: "open_qa",
+          instruction: "Sample question",
+          context_preview: "",
+          query_preview: "Sample question",
+        },
+      ],
+    });
+    const sampleSpy = vi
+      .spyOn(apiClient, "fetchSampleById")
+      .mockRejectedValueOnce(new Error("Sample fetch failed"))
+      .mockResolvedValueOnce(MOCK_COMPARE_RESPONSE);
+
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole("button", { name: "Kho 300 mẫu Benchmark" }));
+    const pickBtn = await screen.findByRole("button", { name: "So sánh mẫu này" });
+    await user.click(pickBtn);
+
+    expect(await screen.findByText(/Sample fetch failed/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Thử lại" }));
+
+    await waitFor(() => expect(sampleSpy).toHaveBeenCalledTimes(2));
+    expect(await screen.findByText("LC-PPO-ptx concise answer")).toBeInTheDocument();
+  });
 });

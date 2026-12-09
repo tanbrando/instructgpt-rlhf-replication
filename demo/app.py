@@ -82,13 +82,11 @@ def select_offline_record(
     records: List[Dict[str, Any]],
 ) -> Tuple[Dict[str, Any], str]:
     """Chọn mẫu khớp nhất trong tập Offline Fallback."""
-    store = BenchmarkStore(csv_path=None)
     if records:
-        store._cached_records = records
-        store._cached_mtime = -1.0
+        store = BenchmarkStore(records=records)
         rec, _ = store.select_best(instruction)
         return rec, "results/benchmark_full_300.csv"
-    return store.select_best(instruction)
+    return BenchmarkStore(csv_path=None).select_best(instruction)
 
 
 def query_live_modal_endpoint(

@@ -22,8 +22,23 @@ export const App: React.FC = () => {
   const [result, setResult] = useState<CompareResponse | null>(null);
   const [lastSubmittedPrompt, setLastSubmittedPrompt] = useState("");
   const [lastSubmittedContext, setLastSubmittedContext] = useState("");
+  const [lastAction, setLastAction] = useState<
+    | { type: "compare"; instruction: string; context: string; overrideGamma?: boolean }
+    | { type: "sample"; sampleId: string }
+    | null
+  >(null);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const ensureConfigLoaded = async (): Promise<void> => {
+    if (config !== null) return;
+    try {
+      const cfg = await fetchConfig();
+      setConfig(cfg);
+    } catch {
+      // Handled gracefully if backend is still unavailable
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -50,15 +65,24 @@ export const App: React.FC = () => {
     setErrorMessage(null);
     setLastSubmittedPrompt(cleanInst);
     setLastSubmittedContext(targetContext);
+    setLastAction({
+      type: "compare",
+      instruction: cleanInst,
+      context: targetContext,
+      overrideGamma,
+    });
     try {
-      const res = await postCompare({
-        instruction: cleanInst,
-        context: targetContext,
-        max_new_tokens: maxNewTokens,
-        temperature,
-        force_offline: forceOffline,
-        include_gamma_sweep: overrideGamma ?? includeGammaSweep,
-      });
+      const [, res] = await Promise.all([
+        ensureConfigLoaded(),
+        postCompare({
+          instruction: cleanInst,
+          context: targetContext,
+          max_new_tokens: maxNewTokens,
+          temperature,
+          force_offline: forceOffline,
+          include_gamma_sweep: overrideGamma ?? includeGammaSweep,
+        }),
+      ]);
       setResult(res);
     } catch (err) {
       setErrorMessage(err instanceof Error ? err.message : "Lỗi không xác định khi gọi API.");
@@ -73,18 +97,18 @@ export const App: React.FC = () => {
     void runCompare(preset.instruction, preset.context);
   };
 
-  const handleRetry = () => {
-    void runCompare(lastSubmittedPrompt || instruction, lastSubmittedContext || context);
-  };
-
   const handleSelectBenchmarkSample = async (sampleId: string) => {
     setActiveTab("compare");
     setIsLoading(true);
     setErrorMessage(null);
     setIncludeGammaSweep(true);
     setShowReference(true);
+    setLastAction({ type: "sample", sampleId });
     try {
-      const res = await fetchSampleById(sampleId, true);
+      const [, res] = await Promise.all([
+        ensureConfigLoaded(),
+        fetchSampleById(sampleId, true),
+      ]);
       setResult(res);
       setInstruction(res.matched_prompt);
       setContext(res.matched_context);
@@ -95,6 +119,18 @@ export const App: React.FC = () => {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleRetry = () => {
+    if (lastAction?.type === "sample") {
+      void handleSelectBenchmarkSample(lastAction.sampleId);
+      return;
+    }
+    if (lastAction?.type === "compare") {
+      void runCompare(lastAction.instruction, lastAction.context, lastAction.overrideGamma);
+      return;
+    }
+    void runCompare(lastSubmittedPrompt || instruction, lastSubmittedContext || context);
   };
 
   const models = config?.models ?? [];

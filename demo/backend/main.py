@@ -49,23 +49,21 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
     )
 
     dist_dir = Path(cfg.frontend_dist_dir)
-    index_html = dist_dir / "index.html"
+    dist_root = dist_dir.resolve()
+    index_html = dist_root / "index.html"
     if index_html.is_file():
-        assets_dir = dist_dir / "assets"
+        assets_dir = dist_root / "assets"
         if assets_dir.is_dir():
             app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="frontend-assets")
 
         @app.get("/{full_path:path}", include_in_schema=False)
         def serve_spa(full_path: str) -> FileResponse:
-            if full_path.startswith("api/"):
+            if full_path == "api" or full_path.startswith("api/") or "\x00" in full_path:
                 raise HTTPException(status_code=404, detail="API endpoint not found.")
-            static_candidate = (dist_dir / full_path).resolve()
-            if (
-                full_path
-                and str(static_candidate).startswith(str(dist_dir.resolve()))
-                and static_candidate.is_file()
-            ):
-                return FileResponse(str(static_candidate))
+            if full_path:
+                static_candidate = (dist_root / full_path).resolve()
+                if static_candidate.is_relative_to(dist_root) and static_candidate.is_file():
+                    return FileResponse(str(static_candidate))
             return FileResponse(str(index_html))
 
     return app

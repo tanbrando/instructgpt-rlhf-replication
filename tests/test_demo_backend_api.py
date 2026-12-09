@@ -4,7 +4,9 @@
 
 from __future__ import annotations
 
+import tempfile
 import unittest
+from pathlib import Path
 
 from fastapi.testclient import TestClient
 
@@ -100,6 +102,22 @@ class TestDemoBackendAPI(unittest.TestCase):
         )
         self.assertEqual(preflight.status_code, 200)
         self.assertEqual(preflight.headers.get("access-control-allow-origin"), "http://localhost:5173")
+
+    def test_spa_blocks_sibling_directory_path_traversal(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dist_dir = root / "dist"
+            dist_dir.mkdir()
+            (dist_dir / "index.html").write_text("<html>SPA_INDEX</html>", encoding="utf-8")
+
+            sibling_secret_dir = root / "dist_secrets"
+            sibling_secret_dir.mkdir()
+            (sibling_secret_dir / "secret.txt").write_text("TOP_SECRET_LEAK", encoding="utf-8")
+
+            app = create_app(settings=Settings(modal_endpoint_url="", frontend_dist_dir=dist_dir))
+            client = TestClient(app)
+            resp = client.get("/..%2Fdist_secrets%2Fsecret.txt")
+            self.assertNotIn("TOP_SECRET_LEAK", resp.text)
 
 
 if __name__ == "__main__":

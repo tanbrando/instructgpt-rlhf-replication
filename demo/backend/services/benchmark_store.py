@@ -130,8 +130,15 @@ def _normalize_builtin_sample(sample: Dict[str, Any]) -> Dict[str, Any]:
 class BenchmarkStore:
     """Loads, caches, searches, and selects offline benchmark records."""
 
-    def __init__(self, csv_path: Optional[Path] = None) -> None:
+    def __init__(
+        self,
+        csv_path: Optional[Path] = None,
+        records: Optional[List[Dict[str, Any]]] = None,
+    ) -> None:
         self.csv_path = Path(csv_path) if csv_path is not None else None
+        self._in_memory_records: Optional[List[Dict[str, Any]]] = (
+            list(records) if records is not None else None
+        )
         self._cached_mtime: Optional[float] = None
         self._cached_records: Optional[List[Dict[str, Any]]] = None
         self._builtin_records: List[Dict[str, Any]] = [
@@ -139,6 +146,8 @@ class BenchmarkStore:
         ]
 
     def load(self) -> List[Dict[str, Any]]:
+        if self._in_memory_records is not None:
+            return self._in_memory_records
         if self.csv_path is None or not self.csv_path.exists():
             return []
         try:
