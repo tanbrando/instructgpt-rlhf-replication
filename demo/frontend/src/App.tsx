@@ -162,97 +162,104 @@ export const App: React.FC = () => {
   const models = config?.models ?? [];
   const presets = config?.presets ?? [];
   const repetitionWarnPct = config?.repetition_warn_pct ?? 10.0;
-  const composerMode = viewStage === "results" ? "collapsed" : "fullscreen";
+  const isPromptActive = viewStage === "prompt";
+
+  const sharedComposerProps = {
+    presets,
+    instruction,
+    context,
+    maxNewTokens,
+    temperature,
+    forceOffline,
+    includeGammaSweep,
+    isLoading,
+    hasExistingResult: result !== null,
+    resultLayout,
+    onChangeInstruction: setInstruction,
+    onChangeContext: setContext,
+    onChangeMaxNewTokens: setMaxNewTokens,
+    onChangeTemperature: setTemperature,
+    onChangeForceOffline: setForceOffline,
+    onChangeIncludeGammaSweep: setIncludeGammaSweep,
+    onChangeResultLayout: setResultLayout,
+    onSelectPreset: handleSelectPreset,
+    onSubmit: () => void runCompare(instruction, context),
+    onExpand: () => setViewStage("prompt"),
+    onReturnToResults: () => setViewStage("results"),
+    onOpenSamplePicker: () => setSampleDrawerOpen(true),
+  };
 
   return (
     <div className="studio-shell">
-      <header className="editorial-header-bar">
-        <div className="editorial-brand">
-          <span className="editorial-rule" aria-hidden="true" />
-          <span>INSTRUCTGPT // RLHF STUDIO</span>
-        </div>
-        <div className="editorial-meta">
-          <span>PYTHIA-1.4B · LORA</span>
-          <span>/</span>
-          <span>{activeTab === "compare" ? "01" : "02"}</span>
-        </div>
-      </header>
-
       {activeTab === "compare" && (
-        <main>
-          <PromptComposer
-            mode={composerMode}
-            presets={presets}
-            instruction={instruction}
-            context={context}
-            maxNewTokens={maxNewTokens}
-            temperature={temperature}
-            forceOffline={forceOffline}
-            includeGammaSweep={includeGammaSweep}
-            isLoading={isLoading}
-            hasExistingResult={result !== null}
-            resultLayout={resultLayout}
-            onChangeInstruction={setInstruction}
-            onChangeContext={setContext}
-            onChangeMaxNewTokens={setMaxNewTokens}
-            onChangeTemperature={setTemperature}
-            onChangeForceOffline={setForceOffline}
-            onChangeIncludeGammaSweep={setIncludeGammaSweep}
-            onChangeResultLayout={setResultLayout}
-            onSelectPreset={handleSelectPreset}
-            onSubmit={() => void runCompare(instruction, context)}
-            onExpand={() => setViewStage("prompt")}
-            onReturnToResults={() => setViewStage("results")}
-            onOpenSamplePicker={() => setSampleDrawerOpen(true)}
-          />
+        <main className="continuous-viewport">
+          {/* Layer 1: Fullscreen Minimal Prompt (morphs up & shrinks on submit) */}
+          <div
+            data-testid="prompt-layer"
+            data-stage-active={String(isPromptActive)}
+            aria-hidden={!isPromptActive}
+            className={`stage-layer prompt-layer ${
+              isPromptActive ? "is-prompt-active" : "is-prompt-minimized"
+            }`}
+          >
+            <PromptComposer mode="fullscreen" {...sharedComposerProps} />
+          </div>
 
-          {viewStage === "results" && (
-            <>
-              {errorMessage ? (
-                <div className="error-banner" role="alert">
-                  <p>Không thể tải kết quả so sánh: {errorMessage}</p>
-                  <button type="button" className="primary-btn" onClick={handleRetry}>
-                    Thử lại
-                  </button>
-                </div>
-              ) : isLoading ? (
-                <div className="empty-stage">
-                  <div className="resp-title">Đang sinh và chấm điểm các mô hình RLHF...</div>
-                  <p className="resp-sub">
-                    Vui lòng đợi giây lát (Live GPU mất 4–10s, Offline phản hồi tức thì).
-                  </p>
-                </div>
-              ) : (
-                result && (
-                  <>
-                    <StatusBanner
-                      mode={result.mode}
-                      statusBanner={result.status_banner}
-                      matchedPrompt={result.matched_prompt}
-                      matchedSampleId={result.matched_sample_id}
-                      latencySec={result.latency_sec}
+          {/* Layer 2: Results Stage (morphs up & scales in from below) */}
+          <div
+            data-testid="results-layer"
+            data-stage-active={String(!isPromptActive)}
+            aria-hidden={isPromptActive}
+            className={`stage-layer results-layer ${
+              !isPromptActive ? "is-results-active" : "is-results-hidden"
+            }`}
+          >
+            <PromptComposer mode="collapsed" {...sharedComposerProps} />
+
+            {errorMessage ? (
+              <div className="error-banner" role="alert">
+                <p>Không thể tải kết quả so sánh: {errorMessage}</p>
+                <button type="button" className="primary-btn" onClick={handleRetry}>
+                  Thử lại
+                </button>
+              </div>
+            ) : isLoading ? (
+              <div className="empty-stage">
+                <div className="resp-title">Đang sinh và chấm điểm các mô hình RLHF...</div>
+                <p className="resp-sub">
+                  Vui lòng đợi giây lát (Live GPU mất 4–10s, Offline phản hồi tức thì).
+                </p>
+              </div>
+            ) : (
+              result && (
+                <>
+                  <StatusBanner
+                    mode={result.mode}
+                    statusBanner={result.status_banner}
+                    matchedPrompt={result.matched_prompt}
+                    matchedSampleId={result.matched_sample_id}
+                    latencySec={result.latency_sec}
+                  />
+
+                  {resultLayout === "arc" ? (
+                    <ArcSpotlightView
+                      models={models}
+                      result={result}
+                      repetitionWarnPct={repetitionWarnPct}
                     />
-
-                    {resultLayout === "arc" ? (
-                      <ArcSpotlightView
-                        models={models}
-                        result={result}
-                        repetitionWarnPct={repetitionWarnPct}
-                      />
-                    ) : (
-                      <ThreeColumnView
-                        models={models}
-                        result={result}
-                        repetitionWarnPct={repetitionWarnPct}
-                        showGammaSweep={includeGammaSweep}
-                        onEnableGammaSweep={handleEnableGammaSweep}
-                      />
-                    )}
-                  </>
-                )
-              )}
-            </>
-          )}
+                  ) : (
+                    <ThreeColumnView
+                      models={models}
+                      result={result}
+                      repetitionWarnPct={repetitionWarnPct}
+                      showGammaSweep={includeGammaSweep}
+                      onEnableGammaSweep={handleEnableGammaSweep}
+                    />
+                  )}
+                </>
+              )
+            )}
+          </div>
         </main>
       )}
 

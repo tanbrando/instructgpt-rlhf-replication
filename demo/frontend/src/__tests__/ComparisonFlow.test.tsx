@@ -59,40 +59,45 @@ const MOCK_COMPARE_RESPONSE: CompareResponse = {
   fallback_reason: "MODAL_ENDPOINT_URL chưa được cấu hình",
 };
 
-describe("ComparisonFlow (Sky-Editorial)", () => {
+describe("ComparisonFlow (MOSS / KIT Borderless)", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     vi.spyOn(apiClient, "fetchConfig").mockResolvedValue(MOCK_CONFIG);
   });
 
-  it("collapses fullscreen prompt into 1 row after submit, switches Arc vs 3-column view, and expands back with return button", async () => {
+  it("omits top header, morphs smoothly between prompt and results, and switches views via icon buttons", async () => {
     const compareSpy = vi.spyOn(apiClient, "postCompare").mockResolvedValueOnce(MOCK_COMPARE_RESPONSE);
     const user = userEvent.setup();
     render(<App />);
 
-    // Starts in fullscreen minimal prompt
-    expect(screen.getByTestId("prompt-fullscreen-stage")).toBeInTheDocument();
+    // No top header with project or model title
+    expect(screen.queryByText(/INSTRUCTGPT \/\/ RLHF STUDIO/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/PYTHIA-1\.4B · LORA/i)).not.toBeInTheDocument();
+
+    const promptLayer = screen.getByTestId("prompt-layer");
+    const resultsLayer = screen.getByTestId("results-layer");
+    expect(promptLayer).toHaveAttribute("data-stage-active", "true");
+    expect(resultsLayer).toHaveAttribute("aria-hidden", "true");
 
     const chip = await screen.findByRole("button", { name: "Giải thích Alignment Tax & PPO-ptx" });
     await user.click(chip);
 
     await waitFor(() => expect(compareSpy).toHaveBeenCalledTimes(1));
-    // Collapsed into 1 row + Arc Spotlight default showing LC-PPO-ptx
-    expect(screen.queryByTestId("prompt-fullscreen-stage")).not.toBeInTheDocument();
+    expect(promptLayer).toHaveAttribute("aria-hidden", "true");
+    expect(resultsLayer).toHaveAttribute("data-stage-active", "true");
     expect(screen.getByText("LC-PPO-ptx concise answer")).toBeInTheDocument();
 
-    // Switch to 3-column overview
-    await user.click(screen.getByRole("button", { name: /Xem chung/i }));
-    expect(screen.getByText(/Đối chứng/i)).toBeInTheDocument();
-    expect(screen.getByText(/Cải tiến Chính/i)).toBeInTheDocument();
-    expect(screen.getByText(/Mở rộng & Tham chiếu/i)).toBeInTheDocument();
+    // Switch to 3 horizontal sections via icon button
+    await user.click(screen.getByRole("button", { name: "Xem chung 3 ngăn" }));
+    expect(screen.getByTestId("h-section-0")).toHaveAttribute("data-section-state", "active");
 
-    // Click collapsed prompt bar -> expands back to fullscreen with "Quay lại kết quả" button
-    await user.click(screen.getByRole("button", { name: /Explain what alignment tax means in RLHF/i }));
-    expect(screen.getByTestId("prompt-fullscreen-stage")).toBeInTheDocument();
-    const returnBtn = screen.getByRole("button", { name: /Quay lại kết quả/i });
-    await user.click(returnBtn);
-    expect(screen.queryByTestId("prompt-fullscreen-stage")).not.toBeInTheDocument();
+    // Click prompt-again icon button -> returns smoothly to fullscreen prompt with return button
+    await user.click(screen.getByRole("button", { name: "Nhập lại prompt" }));
+    expect(promptLayer).toHaveAttribute("data-stage-active", "true");
+    expect(resultsLayer).toHaveAttribute("aria-hidden", "true");
+
+    await user.click(screen.getByRole("button", { name: /Quay lại kết quả/i }));
+    expect(resultsLayer).toHaveAttribute("data-stage-active", "true");
   });
 
   it("opens 300-sample benchmark drawer from fullscreen prompt and loads selected sample", async () => {
