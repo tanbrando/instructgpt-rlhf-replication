@@ -235,7 +235,7 @@ export const ArcSpotlightView: React.FC<ArcSpotlightViewProps> = ({
           <path
             d="M 10 10 Q 90 210 10 410"
             fill="none"
-            stroke="#5b6b4f"
+            stroke="#0f5132"
             strokeWidth="1.4"
             strokeDasharray="3 5"
           />

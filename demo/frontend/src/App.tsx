@@ -264,7 +264,7 @@ export const App: React.FC = () => {
       )}
 
       {activeTab === "metrics" && (
-        <main>
+        <main className="metrics-scroll-pane">
           <MetricsDashboard />
         </main>
       )}
