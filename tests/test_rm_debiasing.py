@@ -117,9 +117,9 @@ class TestRMDebiasing(unittest.TestCase):
     def test_eval_compute_all_metrics_includes_repetition_4gram_pct(self):
         try:
             import pandas as pd
-        except ImportError:
-            self.skipTest("pandas not installed in current interpreter")
-        mod_eval = _load_module("eval_and_visualize.py", "eval_and_visualize_mod_rmv2")
+            mod_eval = _load_module("eval_and_visualize.py", "eval_and_visualize_mod_rmv2")
+        except (ImportError, ModuleNotFoundError) as exc:
+            self.skipTest(f"Optional eval dependency not installed: {exc}")
         df = pd.DataFrame({
             "id": [1, 2],
             "category": ["open_qa", "classification"],

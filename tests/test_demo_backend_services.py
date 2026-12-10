@@ -302,6 +302,58 @@ class TestInferenceAndMetricsServices(unittest.TestCase):
             self.assertTrue(custom_overview.truthfulqa.available)
             self.assertEqual(custom_overview.truthfulqa.data["models"]["ppo_ptx"]["mc1"], 0.31)
 
+        # Verify empirical 300-sample KDE reward distributions and Fig 5 Vietnamese catalog title
+        self.assertIn("ppo_ptx", overview.reward_distributions)
+        dist = overview.reward_distributions["ppo_ptx"]
+        self.assertGreaterEqual(dist.count, 3)
+        self.assertLessEqual(dist.min, dist.q1)
+        self.assertLessEqual(dist.q1, dist.median)
+        self.assertLessEqual(dist.median, dist.q3)
+        self.assertLessEqual(dist.q3, dist.max)
+        self.assertEqual(len(dist.kde_y), 28)
+        self.assertTrue(all(0.0 <= d <= 1.0 for d in dist.kde_density))
+        self.assertAlmostEqual(max(dist.kde_density), 1.0, places=3)
+
+        fig5 = next((f for f in overview.figures if f.filename == "fig5_training_dynamics_ablation.png"), None)
+        if fig5 is not None:
+            self.assertIn("Hình 5", fig5.title)
+
+    def test_reward_distributions_handles_small_and_constant_samples(self) -> None:
+        settings = Settings()
+
+        class _StubStore:
+            def __init__(self, recs):
+                self._recs = recs
+
+            def load(self):
+                return self._recs
+
+        # Fewer than 3 samples -> omitted; constant values (std == 0) -> safe normalized KDE
+        stub_records = [
+            {
+                "reference": {"rm_score": -2.0},
+                "available": {"base": True, "sft": True},
+                "rm_scores": {"base": -2.5, "sft": -3.0},
+            },
+            {
+                "reference": {"rm_score": -2.0},
+                "available": {"base": True, "sft": True},
+                "rm_scores": {"base": -2.5, "sft": -3.0},
+            },
+            {
+                "reference": None,
+                "available": {"base": True, "sft": False},
+                "rm_scores": {"base": -2.5, "sft": None},
+            },
+        ]
+        svc = MetricsService(settings=settings, store=_StubStore(stub_records))  # type: ignore[arg-type]
+        dists = svc._compute_reward_distributions()
+        self.assertNotIn("ref", dists)
+        self.assertNotIn("sft", dists)
+        self.assertIn("base", dists)
+        self.assertEqual(dists["base"].std, 0.0)
+        self.assertAlmostEqual(max(dists["base"].kde_density), 1.0, places=3)
+
 
 if __name__ == "__main__":
     unittest.main()

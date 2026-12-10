@@ -40,6 +40,12 @@
   --err-bg: rgba(244, 226, 222, 0.94);
   --err-text: #8c2d23;
 
+  /* Chart SVG Semantic Colors */
+  --chart-rm-line: #1f4e78;
+  --chart-ppl-line: #c62828;
+  --chart-box-stroke: #3b4540;
+  --arc-stroke: #0f5132;
+
   /* Motion & Radii */
   --shadow-soft: 0 10px 30px rgba(15, 42, 28, 0.08);
   --shadow-float: 0 16px 40px rgba(15, 42, 28, 0.14);
@@ -2396,6 +2402,12 @@ code {
 
   --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.42);
   --shadow-float: 0 18px 46px rgba(0, 0, 0, 0.56);
+
+  /* High-Contrast Chart SVG Colors on Dark Glass */
+  --chart-rm-line: #64b5f6;
+  --chart-ppl-line: #ff8a80;
+  --chart-box-stroke: #cbd5e1;
+  --arc-stroke: #67c5a5;
 }
 
 :root[data-theme="dark"] body,

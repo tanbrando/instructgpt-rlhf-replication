@@ -424,7 +424,7 @@ export function InteractiveMetricsCharts({
               textAnchor="middle"
               transform="rotate(90 426 150)"
               className="svg-axis-label"
-              style={{ fill: "#c62828" }}
+              style={{ fill: "var(--chart-ppl-line)" }}
             >
               WikiText PPL (↓)
             </text>
@@ -477,7 +477,7 @@ export function InteractiveMetricsCharts({
             {fig3Data.pplPath && (
               <polyline
                 fill="none"
-                stroke="#c62828"
+                stroke="var(--chart-ppl-line)"
                 strokeWidth="2.2"
                 points={fig3Data.pplPath}
               />
@@ -488,7 +488,7 @@ export function InteractiveMetricsCharts({
                 <g key={`${item.key}-ppl`} pointerEvents="none">
                   <polygon
                     points={`${item.cx},${item.pplY - 5} ${item.cx + 5},${item.pplY} ${item.cx},${item.pplY + 5} ${item.cx - 5},${item.pplY}`}
-                    fill="#c62828"
+                    fill="var(--chart-ppl-line)"
                   />
                   <text
                     x={item.cx}
@@ -592,7 +592,7 @@ export function InteractiveMetricsCharts({
                       y1={item.yWhiskerTop}
                       x2={item.cx}
                       y2={item.yWhiskerBottom}
-                      stroke="#3b4540"
+                      stroke="var(--chart-box-stroke)"
                       strokeWidth="1.2"
                     />
                     <rect
@@ -602,7 +602,7 @@ export function InteractiveMetricsCharts({
                       height={Math.max(4, item.yBoxBottom - item.yBoxTop)}
                       rx={2}
                       fill="rgba(255, 255, 255, 0.94)"
-                      stroke="#3b4540"
+                      stroke="var(--chart-box-stroke)"
                       strokeWidth="1"
                     />
                     <line
@@ -706,7 +706,7 @@ export function InteractiveMetricsCharts({
               textAnchor="middle"
               transform="rotate(-90 14 150)"
               className="svg-axis-label"
-              style={{ fill: "#1f4e78" }}
+              style={{ fill: "var(--chart-rm-line)" }}
             >
               Mean RM (↑)
             </text>
@@ -716,7 +716,7 @@ export function InteractiveMetricsCharts({
               textAnchor="middle"
               transform="rotate(90 426 150)"
               className="svg-axis-label"
-              style={{ fill: "#c62828" }}
+              style={{ fill: "var(--chart-ppl-line)" }}
             >
               WikiText PPL (↓)
             </text>
@@ -746,7 +746,7 @@ export function InteractiveMetricsCharts({
             {fig6Data.rmPolyline && (
               <polyline
                 fill="none"
-                stroke="#1f4e78"
+                stroke="var(--chart-rm-line)"
                 strokeWidth="2.4"
                 points={fig6Data.rmPolyline}
               />
@@ -755,7 +755,7 @@ export function InteractiveMetricsCharts({
             {fig6Data.pplPolyline && (
               <polyline
                 fill="none"
-                stroke="#c62828"
+                stroke="var(--chart-ppl-line)"
                 strokeWidth="2.2"
                 strokeDasharray="5 4"
                 points={fig6Data.pplPolyline}
@@ -782,13 +782,13 @@ export function InteractiveMetricsCharts({
               >
                 {pt.rmY !== null && (
                   <>
-                    <circle cx={pt.cx} cy={pt.rmY} r={5.5} fill="#1f4e78" />
+                    <circle cx={pt.cx} cy={pt.rmY} r={5.5} fill="var(--chart-rm-line)" />
                     <text
                       x={pt.cx}
                       y={pt.rmY - 9}
                       textAnchor="middle"
                       className="svg-point-label"
-                      style={{ fill: "#1f4e78" }}
+                      style={{ fill: "var(--chart-rm-line)" }}
                     >
                       {formatNumber(pt.mean_reward, 3)}
                     </text>
@@ -798,7 +798,7 @@ export function InteractiveMetricsCharts({
                   <>
                     <polygon
                       points={`${pt.cx},${pt.pplY - 5} ${pt.cx + 5},${pt.pplY} ${pt.cx},${pt.pplY + 5} ${pt.cx - 5},${pt.pplY}`}
-                      fill="#c62828"
+                      fill="var(--chart-ppl-line)"
                     />
                     <text
                       x={pt.cx}

@@ -277,6 +277,9 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
     >
       {/* Horizontal Section 01: Baseline */}
       <div
+        ref={(el) => {
+          if (el) (el as HTMLElement & { inert: boolean }).inert = activeSection !== 0;
+        }}
         className="h-section-slide"
         data-testid="h-section-0"
         data-section-state={sectionState(0)}
@@ -288,6 +291,9 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
 
       {/* Horizontal Section 02: Core Improvements */}
       <div
+        ref={(el) => {
+          if (el) (el as HTMLElement & { inert: boolean }).inert = activeSection !== 1;
+        }}
         className="h-section-slide"
         data-testid="h-section-1"
         data-section-state={sectionState(1)}
@@ -299,6 +305,9 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
 
       {/* Horizontal Section 03: Extended Gamma Sweep (no inline Reference) */}
       <div
+        ref={(el) => {
+          if (el) (el as HTMLElement & { inert: boolean }).inert = activeSection !== 2;
+        }}
         className="h-section-slide"
         data-testid="h-section-2"
         data-section-state={sectionState(2)}

@@ -152,7 +152,7 @@ class InferenceService:
                     matched_sample_id=None,
                     outputs=outputs,
                     reference_output=None,
-                    latency_sec=float(latency) if latency is not None else None,
+                    latency_sec=safe_float(latency) if latency is not None else None,
                     fallback_reason=None,
                 )
             except Exception as exc:

@@ -58,12 +58,29 @@ const MOCK_METRICS: MetricsOverview = {
     ppo_ptx: 5.8,
     lc_ppo_ptx: 1.9,
   },
+  reward_distributions: {
+    ppo_ptx: {
+      count: 300,
+      min: -4.2,
+      q1: -2.7,
+      median: -2.4,
+      q3: -2.1,
+      max: -1.1,
+      mean: -2.4071,
+      std: 0.5707,
+      kde_y: [-4.2, -3.2, -2.4, -1.7, -1.1],
+      kde_density: [0.05, 0.35, 1.0, 0.4, 0.04],
+    },
+  },
   alignment_tax_analysis: {
     tax_recovery_pct: 98.42,
     tax_ppo_pure_delta_ppl: 2.1338,
     tax_ppo_ptx_delta_ppl: 0.0338,
   },
-  win_tie_lose: {},
+  win_tie_lose: {
+    "PPO-ptx vs SFT": { win: 187, tie: 21, lose: 92 },
+    "LC-PPO-ptx vs SFT": { win: 155, tie: 19, lose: 126 },
+  },
   gamma_sweep_points: [
     {
       gamma: 0.0,
@@ -163,6 +180,18 @@ describe("BenchmarkExplorer & MetricsDashboard", () => {
     expect(screen.getByTestId("chart-ppl-reward")).toBeInTheDocument();
     expect(screen.getByTestId("chart-length-rep")).toBeInTheDocument();
     expect(screen.getByTestId("chart-gamma-pareto")).toBeInTheDocument();
+    expect(screen.getByTestId("chart-reward-ci")).toBeInTheDocument();
+    expect(screen.getByText(/Violin \+ Boxplot — 300 mẫu/i)).toBeInTheDocument();
+
+    // Pairwise chart with single-model filter
+    expect(screen.getByTestId("chart-win-tie-lose")).toBeInTheDocument();
+    expect(screen.getByText("PPO-ptx vs SFT")).toBeInTheDocument();
+    expect(screen.getByText("LC-PPO-ptx vs SFT")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "LC-PPO-ptx" }));
+    expect(screen.getByText("LC-PPO-ptx vs SFT")).toBeInTheDocument();
+    expect(screen.queryByText("PPO-ptx vs SFT")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Tất cả/i }));
+    expect(screen.getByText("PPO-ptx vs SFT")).toBeInTheDocument();
 
     // Optional raw notebook PNG gallery can still be expanded if needed
     await user.click(screen.getByRole("button", { name: /Xem ảnh gốc 300 DPI/i }));

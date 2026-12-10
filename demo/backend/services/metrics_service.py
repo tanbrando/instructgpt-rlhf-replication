@@ -41,6 +41,10 @@ FIGURE_CATALOG: Dict[str, tuple[str, str]] = {
         "Hình 5 — Động học Huấn luyện PPO (250 Steps)",
         "Diễn biến reward, KL divergence và PTX loss trong quá trình tối ưu hóa PPO.",
     ),
+    "fig5_training_dynamics_ablation.png": (
+        "Hình 5 — Động học Huấn luyện & Ablation PPO (250 Steps)",
+        "Diễn biến reward, độ dài phản hồi, KL divergence và PTX loss giữa các biến thể PPO.",
+    ),
     "fig6_gamma_pareto_curve.png": (
         "Hình 6 — Đường cong Pareto theo hệ số PTX (γ-Sweep)",
         "Sự đánh đổi giữa chất lượng tuân chỉ dẫn và WikiText Perplexity qua các mốc γ ∈ {0.0, 0.01, 0.05, 0.20, 0.50}.",
@@ -81,6 +85,7 @@ class MetricsService:
     def __init__(self, settings: Settings, store: Optional[BenchmarkStore] = None) -> None:
         self.settings = settings
         self.store = store
+        self._reward_dist_cache: Optional[tuple[int, Dict[str, RewardDistributionSummary]]] = None
 
     def load_raw_metrics(self) -> Dict[str, Any]:
         for path in (self.settings.metrics_json_path, self.settings.fallback_metrics_json_path):
@@ -117,6 +122,8 @@ class MetricsService:
         records = self.store.load()
         if not records:
             return {}
+        if self._reward_dist_cache is not None and self._reward_dist_cache[0] == len(records):
+            return self._reward_dist_cache[1]
 
         def _quantile(sorted_vals: List[float], q: float) -> float:
             idx = (len(sorted_vals) - 1) * q
@@ -181,6 +188,7 @@ class MetricsService:
             summary = _summarize(vals)
             if summary is not None:
                 out[key] = summary
+        self._reward_dist_cache = (len(records), out)
         return out
 
     def _discover_figures(self, url_prefix: str) -> List[FigureItem]:

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { fetchConfig, fetchSampleById, postCompare } from "./api/client";
 import { ArcSpotlightView } from "./components/ArcSpotlightView";
 import { BenchmarkExplorer } from "./components/BenchmarkExplorer";
@@ -42,6 +42,7 @@ export const App: React.FC = () => {
   >(null);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const requestSeqRef = useRef(0);
 
   const ensureConfigLoaded = async (): Promise<void> => {
     if (config !== null) return;
@@ -92,6 +93,7 @@ export const App: React.FC = () => {
   ) => {
     const cleanInst = targetInstruction.trim();
     if (!cleanInst) return;
+    const reqId = ++requestSeqRef.current;
     setIsLoading(true);
     setErrorMessage(null);
     setViewStage("results");
@@ -113,11 +115,13 @@ export const App: React.FC = () => {
           include_gamma_sweep: overrideGamma ?? includeGammaSweep,
         }),
       ]);
+      if (reqId !== requestSeqRef.current) return;
       setResult(res);
     } catch (err) {
+      if (reqId !== requestSeqRef.current) return;
       setErrorMessage(err instanceof Error ? err.message : "Lỗi không xác định khi gọi API.");
     } finally {
-      setIsLoading(false);
+      if (reqId === requestSeqRef.current) setIsLoading(false);
     }
   };
 
@@ -128,6 +132,7 @@ export const App: React.FC = () => {
   };
 
   const handleSelectBenchmarkSample = async (sampleId: string) => {
+    const reqId = ++requestSeqRef.current;
     setSampleDrawerOpen(false);
     setActiveTab("compare");
     setViewStage("results");
@@ -140,13 +145,15 @@ export const App: React.FC = () => {
         ensureConfigLoaded(),
         fetchSampleById(sampleId, true),
       ]);
+      if (reqId !== requestSeqRef.current) return;
       setResult(res);
       setInstruction(res.matched_prompt);
       setContext(res.matched_context);
     } catch (err) {
+      if (reqId !== requestSeqRef.current) return;
       setErrorMessage(err instanceof Error ? err.message : "Không thể tải mẫu benchmark.");
     } finally {
-      setIsLoading(false);
+      if (reqId === requestSeqRef.current) setIsLoading(false);
     }
   };
 
@@ -214,6 +221,9 @@ export const App: React.FC = () => {
         <main className="continuous-viewport">
           {/* Layer 1: Fullscreen Minimal Prompt (morphs up & shrinks on submit) */}
           <div
+            ref={(el) => {
+              if (el) (el as HTMLElement & { inert: boolean }).inert = !isPromptActive;
+            }}
             data-testid="prompt-layer"
             data-stage-active={String(isPromptActive)}
             aria-hidden={!isPromptActive}
@@ -226,6 +236,9 @@ export const App: React.FC = () => {
 
           {/* Layer 2: Results Stage (morphs up & scales in from below) */}
           <div
+            ref={(el) => {
+              if (el) (el as HTMLElement & { inert: boolean }).inert = isPromptActive;
+            }}
             data-testid="results-layer"
             data-stage-active={String(!isPromptActive)}
             aria-hidden={isPromptActive}
