@@ -168,6 +168,25 @@ class TestDemoFallbackAndClient(unittest.TestCase):
         demo = mod_app.create_demo_app(endpoint_url="")
         self.assertIsNotNone(demo)
 
+    def test_select_offline_record_uses_caller_supplied_records(self):
+        custom_records = [
+            {
+                "id": "custom-42",
+                "category": "open_qa",
+                "query": "Unique custom prompt XYZ",
+                "instruction": "Unique custom prompt XYZ",
+                "context": "",
+                "responses": {k: f"custom_{k}" for k in mod_app.MODEL_ORDER},
+                "rm_scores": {k: -2.1 for k in mod_app.MODEL_ORDER},
+                "token_lengths": {k: 42 for k in mod_app.MODEL_ORDER},
+                "repetition_4gram_pct": {k: 0.0 for k in mod_app.MODEL_ORDER},
+                "available": {k: True for k in mod_app.MODEL_ORDER},
+            }
+        ]
+        matched, source = mod_app.select_offline_record("Unique custom prompt XYZ", custom_records)
+        self.assertEqual(matched["id"], "custom-42")
+        self.assertEqual(source, "results/benchmark_full_300.csv")
+
 
 class TestModalServerHelpers(unittest.TestCase):
     def test_format_prompt_and_clean_generated_text(self):

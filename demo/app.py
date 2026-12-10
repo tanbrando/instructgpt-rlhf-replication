@@ -18,37 +18,40 @@ Khởi chạy cục bộ:
 
 from __future__ import annotations
 
-import csv
 import html
 import inspect
-import json
 import os
-import re
+import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 
-try:
-    from dotenv import load_dotenv
-    load_dotenv()
-except Exception:
-    pass
-
-
 ROOT_DIR = Path(__file__).resolve().parents[1]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from demo.backend.config import (
+    BUILTIN_OFFLINE_SAMPLES,
+    LC_BAND_MAX,
+    LC_BAND_MIN,
+    LEGACY_MODEL_ORDER as MODEL_ORDER,
+    MODEL_LABELS,
+    PRESET_PROMPTS,
+    Settings,
+)
+from demo.backend.schemas import CompareRequest
+from demo.backend.services.benchmark_store import BenchmarkStore
+from demo.backend.services.inference_service import (
+    InferenceService,
+    query_live_modal_endpoint as _backend_query_live_modal_endpoint,
+)
+from demo.backend.services.metrics_service import MetricsService
+
 DEFAULT_BENCHMARK_CSV = ROOT_DIR / "results" / "benchmark_full_300.csv"
 DEFAULT_METRICS_JSON = ROOT_DIR / "results" / "metrics_summary.json"
 FALLBACK_METRICS_JSON = ROOT_DIR / "results" / "baseline" / "metrics_summary.json"
 
-MODEL_ORDER: Tuple[str, ...] = ("base", "sft", "ppo_pure", "ppo_ptx", "lc_ppo_ptx")
-MODEL_LABELS: Dict[str, str] = {
-    "base": "Base (Pythia-1.4B)",
-    "sft": "SFT (Dolly-15k LoRA)",
-    "ppo_pure": "PPO Pure (γ = 0.0)",
-    "ppo_ptx": "PPO-ptx (γ = 0.05)",
-    "lc_ppo_ptx": "LC-PPO-ptx (Soft Band [30, 90])",
-}
 MODEL_SHORT_BADGES: Dict[str, str] = {
     "base": "B",
     "sft": "S",
@@ -64,274 +67,26 @@ MODEL_SUBTITLES: Dict[str, str] = {
     "lc_ppo_ptx": "Cải tiến Soft Band Penalty",
 }
 
-LC_BAND_MIN = 30
-LC_BAND_MAX = 90
-
-# Bộ prompt mẫu theo 3 nhóm tiêu biểu trong InstructGPT (3H, Closed-QA, Brainstorming)
-PRESET_PROMPTS: List[Dict[str, str]] = [
-    {
-        "chip": "Giải thích Alignment Tax & PPO-ptx",
-        "label": "3H / Helpful & Honest — Giải thích Alignment Tax ngắn gọn",
-        "category": "open_qa",
-        "instruction": "Explain what 'alignment tax' means in RLHF and how PPO-ptx reduces it in simple terms.",
-        "context": "",
-    },
-    {
-        "chip": "Closed-QA bám sát đoạn văn",
-        "label": "Closed-QA — Trả lời bám sát ngữ cảnh (chống bịa đặt)",
-        "category": "closed_qa",
-        "instruction": "Based only on the passage below, what are the two main goals of the Soft Band Length Penalty?",
-        "context": (
-            "The Soft Band Length Penalty applies zero penalty for responses between 30 and 90 tokens. "
-            "It penalizes overly short outputs to prevent length collapse and penalizes overly long outputs "
-            "to curb reward model verbosity exploitation, with a maximum penalty cap of 0.75."
-        ),
-    },
-    {
-        "chip": "Gợi ý giảm ảo giác cho LLM nhỏ",
-        "label": "Brainstorming — Gợi ý 3 cách cải thiện độ trung thực của LLM",
-        "category": "brainstorming",
-        "instruction": "List three practical ways to reduce hallucinations when deploying a small open-source language model.",
-        "context": "",
-    },
-]
-
-# Dữ liệu mẫu dự phòng tối thiểu nếu máy chưa có `results/benchmark_full_300.csv`
-BUILTIN_OFFLINE_SAMPLES: List[Dict[str, Any]] = [
-    {
-        "id": "demo-01",
-        "category": "open_qa",
-        "query": PRESET_PROMPTS[0]["instruction"],
-        "responses": {
-            "base": (
-                "Alignment tax is a term used in machine learning and reinforcement learning. "
-                "When we train models with reinforcement learning from human feedback, the model may "
-                "change its weights and sometimes lose performance on other benchmarks like reading comprehension "
-                "or language modeling. In many papers researchers also discuss fine-tuning, pretraining, "
-                "and how larger models scale differently across datasets and tasks in general..."
-            ),
-            "sft": (
-                "Alignment tax refers to the drop in performance on general NLP benchmarks after fine-tuning "
-                "a language model with RLHF. PPO-ptx reduces this by mixing pretraining gradients into PPO updates."
-            ),
-            "ppo_pure": "Alignment tax is performance loss from RLHF.",
-            "ppo_ptx": (
-                "Alignment tax is the degradation in general language modeling and NLP benchmark performance "
-                "that occurs when optimizing a model solely for human preference rewards via PPO. "
-                "PPO-ptx mitigates this tax by adding a pretraining cross-entropy objective weighted by gamma "
-                "to every PPO update, preserving general language capabilities while following instructions."
-            ),
-            "lc_ppo_ptx": (
-                "Alignment tax is the drop in general NLP capabilities caused by RLHF fine-tuning. "
-                "PPO-ptx reduces this by mixing pretraining log-likelihood updates (weighted by gamma) "
-                "into PPO optimization, preserving baseline knowledge while keeping answers concise and aligned."
-            ),
-        },
-        "rm_scores": {
-            "base": -2.2915,
-            "sft": -2.7825,
-            "ppo_pure": -2.9964,
-            "ppo_ptx": -2.4071,
-            "lc_ppo_ptx": -2.4520,
-        },
-        "token_lengths": {
-            "base": 96,
-            "sft": 41,
-            "ppo_pure": 11,
-            "ppo_ptx": 74,
-            "lc_ppo_ptx": 54,
-        },
-    },
-    {
-        "id": "demo-02",
-        "category": "closed_qa",
-        "query": PRESET_PROMPTS[1]["instruction"],
-        "responses": {
-            "base": (
-                "The passage talks about Soft Band Length Penalty and mentions 30 and 90 tokens. "
-                "Length penalties are often used in sequence generation and beam search to control output length "
-                "in neural machine translation and summarization systems..."
-            ),
-            "sft": (
-                "The two main goals are preventing length collapse from overly short outputs and curbing "
-                "reward model verbosity exploitation from overly long outputs."
-            ),
-            "ppo_pure": "Prevent short outputs and long outputs.",
-            "ppo_ptx": (
-                "According to the passage, the Soft Band Length Penalty has two primary goals: "
-                "(1) preventing length collapse by penalizing overly short outputs below 30 tokens, and "
-                "(2) curbing reward model verbosity exploitation by penalizing overly long outputs above 90 tokens, "
-                "while leaving responses within 30 to 90 tokens unpenalized."
-            ),
-            "lc_ppo_ptx": (
-                "Based on the passage, the two main goals are: (1) preventing length collapse by penalizing "
-                "overly short responses (<30 tokens), and (2) curbing reward model verbosity exploitation "
-                "by penalizing overly long responses (>90 tokens)."
-            ),
-        },
-        "rm_scores": {
-            "base": -2.3810,
-            "sft": -2.6940,
-            "ppo_pure": -3.1120,
-            "ppo_ptx": -2.3540,
-            "lc_ppo_ptx": -2.3910,
-        },
-        "token_lengths": {
-            "base": 52,
-            "sft": 31,
-            "ppo_pure": 9,
-            "ppo_ptx": 67,
-            "lc_ppo_ptx": 49,
-        },
-    },
-    {
-        "id": "demo-03",
-        "category": "brainstorming",
-        "query": PRESET_PROMPTS[2]["instruction"],
-        "responses": {
-            "base": (
-                "1. Train a bigger model on more internet data and more GPUs. "
-                "2. Use different tokenizers and learning rate schedules across epochs. "
-                "3. Hallucinations happen in many NLP models including summarization, translation, and question answering "
-                "because neural networks predict the next token..."
-            ),
-            "sft": (
-                "1. Use retrieval-augmented generation (RAG) to ground answers in verified documents. "
-                "2. Lower decoding temperature for factual tasks. "
-                "3. Instruct the model to abstain when uncertain."
-            ),
-            "ppo_pure": "Use RAG and lower temperature.",
-            "ppo_ptx": (
-                "Three practical ways to reduce hallucinations in small open-source LLMs are: "
-                "(1) Ground responses with Retrieval-Augmented Generation (RAG) so the model cites retrieved facts; "
-                "(2) Use low-temperature or greedy decoding on factual queries; and "
-                "(3) Fine-tune with truthfulness-focused instructions and abstention examples."
-            ),
-            "lc_ppo_ptx": (
-                "1. Ground answers with RAG so the model relies on retrieved context instead of memory. "
-                "2. Use greedy or low-temperature decoding for factual prompts. "
-                "3. Prompt or fine-tune the model to say 'I don't know' when context is insufficient."
-            ),
-        },
-        "rm_scores": {
-            "base": -2.3120,
-            "sft": -2.6410,
-            "ppo_pure": -3.0580,
-            "ppo_ptx": -2.3490,
-            "lc_ppo_ptx": -2.3710,
-        },
-        "token_lengths": {
-            "base": 88,
-            "sft": 43,
-            "ppo_pure": 7,
-            "ppo_ptx": 68,
-            "lc_ppo_ptx": 52,
-        },
-    },
-]
-
 
 # =============================================================================
-# 1. LOGIC LÕI: OFFLINE FALLBACK, LIVE CLIENT & METRICS LOADER (TESTABLE LOCAL)
+# 1. LOGIC LÕI: ỦY QUYỀN SANG `demo/backend/` (SINGLE SOURCE OF TRUTH)
 # =============================================================================
-def _tokenize_words(text: str) -> set[str]:
-    return set(re.findall(r"[a-zA-Z0-9_]+", str(text or "").lower()))
-
-
-def _safe_float(val: Any) -> Optional[float]:
-    if val is None or val == "":
-        return None
-    try:
-        f = float(val)
-        return None if f != f else round(f, 4)
-    except (TypeError, ValueError):
-        return None
-
-
-def _safe_int(val: Any, fallback_text: str = "") -> int:
-    if val is not None and val != "":
-        try:
-            f = float(val)
-            if f == f:
-                return int(round(f))
-        except (TypeError, ValueError):
-            pass
-    return len(str(fallback_text or "").split())
-
-
 def load_offline_benchmark(csv_path: Optional[Path] = None) -> List[Dict[str, Any]]:
-    """
-    Đọc `results/benchmark_full_300.csv` thành danh sách mẫu chuẩn hóa cho Offline Fallback.
-    Tương thích cả bản 4 mô hình baseline lẫn bản mở rộng 5 mô hình (có cột `lc_ppo_ptx_response`).
-    """
+    """Đọc `results/benchmark_full_300.csv` thông qua `BenchmarkStore`."""
     target = Path(csv_path) if csv_path is not None else DEFAULT_BENCHMARK_CSV
-    if not target.exists():
-        return []
-
-    records: List[Dict[str, Any]] = []
-    try:
-        with target.open("r", encoding="utf-8-sig", newline="") as f:
-            reader = csv.DictReader(f)
-            for idx, row in enumerate(reader):
-                query = str(row.get("query") or row.get("prompt") or "").strip()
-                if not query:
-                    continue
-                responses: Dict[str, str] = {}
-                rm_scores: Dict[str, Optional[float]] = {}
-                token_lengths: Dict[str, int] = {}
-
-                for key in MODEL_ORDER:
-                    resp = str(row.get(f"{key}_response") or "").strip()
-                    if not resp and key == "lc_ppo_ptx":
-                        resp = "(Chưa có cột lc_ppo_ptx_response trong benchmark_full_300.csv — cập nhật sau WP2.1)"
-                    responses[key] = resp
-                    rm_scores[key] = _safe_float(row.get(f"reward_{key}"))
-                    token_lengths[key] = _safe_int(row.get(f"len_{key}"), fallback_text=resp)
-
-                records.append(
-                    {
-                        "id": str(row.get("id") or f"row-{idx}"),
-                        "category": str(row.get("category") or "general"),
-                        "query": query,
-                        "responses": responses,
-                        "rm_scores": rm_scores,
-                        "token_lengths": token_lengths,
-                    }
-                )
-    except Exception:
-        return []
-    return records
+    return BenchmarkStore(csv_path=target).load()
 
 
 def select_offline_record(
     instruction: str,
     records: List[Dict[str, Any]],
 ) -> Tuple[Dict[str, Any], str]:
-    """Chọn mẫu khớp nhất trong tập Offline Fallback theo exact match -> overlap -> mẫu đầu tiên."""
-    pool = records if records else BUILTIN_OFFLINE_SAMPLES
-    source_label = "results/benchmark_full_300.csv" if records else "mẫu dự phòng tích hợp"
-    q_norm = str(instruction or "").strip().lower()
-    if not q_norm:
-        return pool[0], source_label
-
-    for rec in pool:
-        rec_q = str(rec.get("query") or "").strip().lower()
-        if q_norm == rec_q or q_norm in rec_q or rec_q in q_norm:
-            return rec, source_label
-
-    q_words = _tokenize_words(q_norm)
-    best_rec = pool[0]
-    best_score = -1.0
-    if q_words:
-        for rec in pool:
-            r_words = _tokenize_words(rec.get("query", ""))
-            if not r_words:
-                continue
-            overlap = len(q_words & r_words) / float(len(q_words | r_words))
-            if overlap > best_score:
-                best_score = overlap
-                best_rec = rec
-    return best_rec, source_label
+    """Chọn mẫu khớp nhất trong tập Offline Fallback."""
+    if records:
+        store = BenchmarkStore(records=records)
+        rec, _ = store.select_best(instruction)
+        return rec, "results/benchmark_full_300.csv"
+    return BenchmarkStore(csv_path=None).select_best(instruction)
 
 
 def query_live_modal_endpoint(
@@ -342,24 +97,16 @@ def query_live_modal_endpoint(
     temperature: float = 0.0,
     timeout_sec: float = 30.0,
 ) -> Dict[str, Any]:
-    """Gọi HTTP POST tới Modal `/generate` endpoint và kiểm tra tính hợp lệ của JSON trả về."""
-    resp = requests.post(
-        endpoint_url,
-        json={
-            "instruction": instruction,
-            "context": context,
-            "max_new_tokens": int(max_new_tokens),
-            "temperature": float(temperature),
-        },
-        timeout=float(timeout_sec),
+    """Gọi HTTP POST tới Modal `/generate` thông qua `demo.backend.services.inference_service`."""
+    return _backend_query_live_modal_endpoint(
+        endpoint_url=endpoint_url,
+        instruction=instruction,
+        context=context,
+        max_new_tokens=max_new_tokens,
+        temperature=temperature,
+        timeout_sec=timeout_sec,
+        requests_module=requests,
     )
-    resp.raise_for_status()
-    data = resp.json()
-    if not isinstance(data, dict) or "responses" not in data:
-        raise ValueError("Phản hồi JSON từ Modal thiếu trường 'responses'.")
-    if data.get("error"):
-        raise RuntimeError(str(data["error"]))
-    return data
 
 
 def compare_models(
@@ -371,75 +118,56 @@ def compare_models(
     csv_path: Optional[Path] = None,
     timeout_sec: float = 30.0,
 ) -> Dict[str, Any]:
-    """
-    Hàm điều phối chính cho cả UI lẫn Unit Tests:
-      - Thử Live Mode nếu `endpoint_url` hợp lệ.
-      - Nếu `endpoint_url` là None/rỗng hoặc gặp lỗi mạng / HTTP timeout / JSON lỗi ->
-        tự động chuyển sang Offline Fallback Mode và KHÔNG BAO GIỜ ném exception.
-    """
-    clean_instruction = str(instruction or "").strip()
-    clean_url = (endpoint_url or "").strip()
-    fallback_reason = ""
+    """Ủy quyền so sánh 5 mô hình sang `demo.backend.services.inference_service.InferenceService`."""
+    clean_instruction = str(instruction or "").strip() or PRESET_PROMPTS[0]["instruction"]
+    target_csv = Path(csv_path) if csv_path is not None else DEFAULT_BENCHMARK_CSV
+    settings = Settings(
+        modal_endpoint_url=(endpoint_url or "").strip(),
+        benchmark_csv_path=target_csv,
+        request_timeout_sec=float(timeout_sec),
+    )
+    service = InferenceService(settings=settings, store=BenchmarkStore(csv_path=target_csv))
+    req = CompareRequest(
+        instruction=clean_instruction,
+        context=context,
+        max_new_tokens=int(max(16, min(int(max_new_tokens), 256))),
+        temperature=float(max(0.0, min(float(temperature), 1.0))),
+        force_offline=False,
+        include_gamma_sweep=False,
+    )
+    res = service.compare(req, requests_module=requests)
 
-    if clean_url:
-        try:
-            live = query_live_modal_endpoint(
-                endpoint_url=clean_url,
-                instruction=clean_instruction or PRESET_PROMPTS[0]["instruction"],
-                context=context,
-                max_new_tokens=max_new_tokens,
-                temperature=temperature,
-                timeout_sec=timeout_sec,
-            )
-            return {
-                "mode": "live",
-                "status_banner": (
-                    f"Live Mode (Modal Tesla T4) — hoàn tất 5 mô hình trong {live.get('latency_sec', '?')}s."
-                ),
-                "matched_prompt": clean_instruction or PRESET_PROMPTS[0]["instruction"],
-                "responses": {k: str(live.get("responses", {}).get(k, "")) for k in MODEL_ORDER},
-                "rm_scores": {k: _safe_float(live.get("rm_scores", {}).get(k)) for k in MODEL_ORDER},
-                "token_lengths": {
-                    k: _safe_int(live.get("token_lengths", {}).get(k), live.get("responses", {}).get(k, ""))
-                    for k in MODEL_ORDER
-                },
-                "latency_sec": live.get("latency_sec"),
-                "fallback_reason": None,
-            }
-        except Exception as exc:
-            fallback_reason = f"{type(exc).__name__}: {exc}"
-    else:
-        fallback_reason = "MODAL_ENDPOINT_URL chưa được cấu hình"
+    responses: Dict[str, str] = {}
+    rm_scores: Dict[str, Optional[float]] = {}
+    token_lengths: Dict[str, int] = {}
+    for key in MODEL_ORDER:
+        out = res.outputs[key]
+        resp_text = out.response
+        if not resp_text and key == "lc_ppo_ptx":
+            resp_text = "(Chưa có cột lc_ppo_ptx_response trong benchmark_full_300.csv — cập nhật sau WP2.1)"
+        responses[key] = resp_text
+        rm_scores[key] = out.rm_score
+        token_lengths[key] = out.token_length
 
-    records = load_offline_benchmark(csv_path)
-    matched, source_label = select_offline_record(clean_instruction, records)
     return {
-        "mode": "offline_fallback",
-        "status_banner": (
-            f"Offline Fallback Mode (nguồn: {source_label}) — {fallback_reason}."
-        ),
-        "matched_prompt": matched.get("query", clean_instruction),
-        "responses": {k: str(matched.get("responses", {}).get(k, "")) for k in MODEL_ORDER},
-        "rm_scores": {k: _safe_float(matched.get("rm_scores", {}).get(k)) for k in MODEL_ORDER},
-        "token_lengths": {
-            k: _safe_int(matched.get("token_lengths", {}).get(k), matched.get("responses", {}).get(k, ""))
-            for k in MODEL_ORDER
-        },
-        "latency_sec": 0.0,
-        "fallback_reason": fallback_reason,
+        "mode": res.mode,
+        "status_banner": res.status_banner,
+        "matched_prompt": res.matched_prompt,
+        "responses": responses,
+        "rm_scores": rm_scores,
+        "token_lengths": token_lengths,
+        "latency_sec": res.latency_sec,
+        "fallback_reason": res.fallback_reason,
     }
 
 
 def load_metrics_summary(metrics_path: Optional[Path] = None) -> Dict[str, Any]:
-    """Đọc bảng tổng hợp chỉ số (ưu tiên `results/metrics_summary.json`, dự phòng `results/baseline/metrics_summary.json`)."""
-    candidates = [metrics_path] if metrics_path is not None else [DEFAULT_METRICS_JSON, FALLBACK_METRICS_JSON]
-    for path in candidates:
-        if path is not None and Path(path).exists():
-            try:
-                return json.loads(Path(path).read_text(encoding="utf-8"))
-            except Exception:
-                continue
-    return {}
+    """Đọc bảng tổng hợp chỉ số thông qua `MetricsService`."""
+    settings = Settings(
+        metrics_json_path=Path(metrics_path) if metrics_path is not None else DEFAULT_METRICS_JSON,
+        fallback_metrics_json_path=FALLBACK_METRICS_JSON,
+    )
+    return MetricsService(settings=settings).load_raw_metrics()
 
 
 def format_model_header(model_key: str, rm_score: Optional[float], token_len: int) -> str:
