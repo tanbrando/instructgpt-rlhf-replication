@@ -1,3 +1,4 @@
+import ast
 import json
 import math
 import tempfile
@@ -160,6 +161,24 @@ class TestCrossRm2Eval(unittest.TestCase):
             fig_path = plot_cross_rm1_vs_rm2(loaded, out_dir / "fig7_cross_rm1_vs_rm2.png")
             if fig_path is not None:
                 self.assertTrue(fig_path.exists())
+
+    def test_notebook_04d_cross_rm2_eval_structure_and_syntax(self):
+        repo_root = Path(__file__).resolve().parents[1]
+        nb_path = repo_root / "notebooks" / "extended" / "04d_cross_rm2_eval.ipynb"
+        self.assertTrue(nb_path.exists(), f"Missing notebook: {nb_path}")
+        nb = json.loads(nb_path.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(nb.get("nbformat", 0), 4)
+        code_cells = [c for c in nb["cells"] if c.get("cell_type") == "code"]
+        self.assertGreaterEqual(len(code_cells), 4)
+        full_code = "\n".join("".join(c.get("source", [])) for c in code_cells)
+        full_all = "\n".join("".join(c.get("source", [])) for c in nb["cells"])
+        for idx, cell in enumerate(code_cells):
+            ast.parse("".join(cell.get("source", [])), filename=f"cell_{idx}")
+        self.assertNotIn("pip install", full_code)
+        self.assertIn("tanbrando/rlhf-instructgpt-rs-rm-v2", full_all)
+        self.assertIn("tanbrando/rlhf-instructgpt-rs-sft", full_all)
+        self.assertIn("benchmark_full_300.csv", full_code)
+        self.assertIn("detect_rm_v2_dir", full_code)
 
 
 if __name__ == "__main__":
