@@ -28,7 +28,7 @@ BASE_MODEL = "EleutherAI/pythia-1.4b"
 MAX_RM_TOKENS = 512
 RM_PROMPT_LIMIT = 320
 RM_BATCH_SIZE = 16
-WIN_TIE_EPS = 0.05
+WIN_TIE_EPS = 1e-4
 
 IN_DISTRIBUTION_NOTE = (
     "Lưu ý khoa học (In-Distribution Caveat): Mô hình `PPO-ptx (RM_v2)` được tối ưu "
@@ -73,9 +73,12 @@ _RM_V2_TOKENS = ("rm_v2", "rm-v2", "rmv2")
 
 def _default_search_roots(include_working: bool = True) -> List[Path]:
     roots: List[Path] = []
-    for candidate in (Path("/kaggle/input"), Path("/kaggle/working"), Path("results"), Path(".")):
-        if candidate == Path("/kaggle/working") and not include_working:
-            continue
+    if Path("/kaggle/working").exists() or Path("/kaggle/input").exists():
+        # Match eval_and_visualize.py order: /kaggle/working before /kaggle/input
+        candidates = (Path("/kaggle/working"), Path("/kaggle/input")) if include_working else (Path("/kaggle/input"),)
+    else:
+        candidates = (Path("results"),)
+    for candidate in candidates:
         if candidate.exists() and candidate not in roots:
             roots.append(candidate)
     return roots
@@ -88,10 +91,15 @@ def _is_valid_rm_dir(path: Path) -> bool:
     )
 
 
-def _has_rm_v2_marker(path: Path, root: Optional[Path] = None) -> bool:
+def _rm_v2_match_score(path: Path, root: Optional[Path] = None) -> int:
+    """Return >0 if path indicates RM_v2, scoring direct folder name higher than ancestor."""
+    name_low = path.name.lower()
+    if any(tok in name_low for tok in _RM_V2_TOKENS):
+        return 2
     target = str(path.relative_to(root)) if root is not None else str(path)
-    low = target.lower()
-    return any(tok in low for tok in _RM_V2_TOKENS)
+    if any(tok in target.lower() for tok in _RM_V2_TOKENS):
+        return 1
+    return 0
 
 
 def detect_rm_v2_dir(
@@ -103,14 +111,19 @@ def detect_rm_v2_dir(
         p = Path(override)
         if _is_valid_rm_dir(p):
             return p
+        candidates: List[Tuple[int, Path]] = []
         for hf in sorted(p.rglob("reward_head.safetensors")):
             if _is_valid_rm_dir(hf.parent):
-                return hf.parent
+                candidates.append((_rm_v2_match_score(hf.parent, p), hf.parent))
+        if candidates:
+            candidates.sort(key=lambda item: (-item[0], str(item[1])))
+            return candidates[0][1]
         raise FileNotFoundError(
             f"RM_V2_DIR_OVERRIDE không chứa đủ `best_rm_adapter/` và `reward_head.safetensors`: {override}"
         )
 
     roots = search_roots if search_roots is not None else _default_search_roots(include_working=True)
+    scored: List[Tuple[int, Path]] = []
     for root in roots:
         if not root.exists():
             continue
@@ -118,9 +131,12 @@ def detect_rm_v2_dir(
             cand = hf.parent
             if not _is_valid_rm_dir(cand):
                 continue
-            if not _has_rm_v2_marker(cand, root):
-                continue
-            return cand
+            score = _rm_v2_match_score(cand, root)
+            if score > 0:
+                scored.append((score, cand))
+    if scored:
+        scored.sort(key=lambda item: (-item[0], str(item[1])))
+        return scored[0][1]
     raise FileNotFoundError(
         "Không tìm thấy thư mục `RM_v2` (`rm_v2`/`rm-v2`/`rmv2` chứa `best_rm_adapter/` + "
         "`reward_head.safetensors`). Hãy gắn Dataset `tanbrando/rlhf-instructgpt-rs-rm-v2`."
@@ -147,13 +163,13 @@ def detect_sft_adapter_dir_standalone(
             continue
         for cfg in sorted(root.rglob("adapter_config.json")):
             parent = cfg.parent
-            low = str(parent).lower()
-            if any(bad in low for bad in ("rm_adapter", "ppo", "rm_v2", "rm-v2")):
+            rel_low = str(parent.relative_to(root)).lower()
+            if any(bad in rel_low for bad in ("rm_adapter", "ppo", "rm_v2", "rm-v2", "rmv2")):
                 continue
             score = 0
-            if "best_lora_adapter" in low:
+            if "best_lora_adapter" in rel_low:
                 score += 100
-            if "sft" in low:
+            if "sft" in rel_low:
                 score += 50
             candidates.append((score, parent))
     if candidates:
@@ -195,6 +211,20 @@ def discover_response_columns(columns: Sequence[str]) -> List[Tuple[str, str]]:
     """Return canonical `(model_key, response_col)` pairs present in `columns`."""
     col_set = set(columns)
     return [(key, col) for key, col, _ in MODEL_SPEC if col in col_set]
+
+
+def validate_benchmark_dataframe(df: pd.DataFrame) -> List[Tuple[str, str]]:
+    """Validate required `query` column and return only non-empty response columns."""
+    if "query" not in df.columns:
+        raise ValueError("CSV đầu vào thiếu cột bắt buộc `query`.")
+    present = discover_response_columns(df.columns)
+    non_empty: List[Tuple[str, str]] = []
+    for key, col in present:
+        if any(_safe_text(v).strip() for v in df[col].tolist()):
+            non_empty.append((key, col))
+    if not non_empty:
+        raise ValueError("Không tìm thấy cột response nào có dữ liệu hợp lệ trong CSV đầu vào.")
+    return non_empty
 
 
 def _safe_text(value: Any) -> str:
@@ -406,10 +436,14 @@ def compute_cross_rm_metrics(
                 pd.to_numeric(df[col_b_rm1], errors="coerce").to_numpy(dtype=np.float64),
                 eps=eps,
             )
-            res_rm2["win_rate_rm1"] = res_rm1["win_rate"]
-            res_rm2["delta_win_rate_rm2_vs_rm1"] = round(
-                res_rm2["win_rate"] - res_rm1["win_rate"], 4
-            )
+            if res_rm1["n"] > 0:
+                res_rm2["win_rate_rm1"] = res_rm1["win_rate"]
+                res_rm2["delta_win_rate_rm2_vs_rm1"] = round(
+                    res_rm2["win_rate"] - res_rm1["win_rate"], 4
+                )
+            else:
+                res_rm2["win_rate_rm1"] = None
+                res_rm2["delta_win_rate_rm2_vs_rm1"] = None
         else:
             res_rm2["win_rate_rm1"] = None
             res_rm2["delta_win_rate_rm2_vs_rm1"] = None
@@ -766,9 +800,7 @@ def main(argv: Optional[Sequence[str]] = None) -> Dict[str, Any]:
         sft_dir = detect_sft_adapter_dir_standalone(args.sft_adapter_dir)
         rm_v2_dir = detect_rm_v2_dir(args.rm_v2_dir)
         df = pd.read_csv(csv_path)
-        resp_cols = discover_response_columns(df.columns)
-        if not resp_cols:
-            raise ValueError(f"Không tìm thấy cột response nào hợp lệ trong {csv_path}")
+        resp_cols = validate_benchmark_dataframe(df)
         df = score_dataframe_with_rm_v2(
             df=df,
             resp_cols=resp_cols,

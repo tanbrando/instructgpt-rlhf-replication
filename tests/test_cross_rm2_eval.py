@@ -8,14 +8,17 @@ from pathlib import Path
 import pandas as pd
 
 from src.cross_rm2_eval import (
+    WIN_TIE_EPS,
     compute_4gram_repetition_rate,
     compute_cross_rm_metrics,
     detect_benchmark_csv,
     detect_rm_v2_dir,
+    detect_sft_adapter_dir_standalone,
     discover_response_columns,
     export_cross_rm_report_md,
     main,
     plot_cross_rm1_vs_rm2,
+    validate_benchmark_dataframe,
 )
 
 
@@ -174,11 +177,67 @@ class TestCrossRm2Eval(unittest.TestCase):
         full_all = "\n".join("".join(c.get("source", [])) for c in nb["cells"])
         for idx, cell in enumerate(code_cells):
             ast.parse("".join(cell.get("source", [])), filename=f"cell_{idx}")
+        # Must also compile as a single concatenated script (catches mid-file __future__ imports)
+        compile(full_code, "04d_cross_rm2_eval.py", "exec")
         self.assertNotIn("pip install", full_code)
+        self.assertIn("torchao", full_code)
         self.assertIn("tanbrando/rlhf-instructgpt-rs-rm-v2", full_all)
         self.assertIn("tanbrando/rlhf-instructgpt-rs-sft", full_all)
         self.assertIn("benchmark_full_300.csv", full_code)
         self.assertIn("detect_rm_v2_dir", full_code)
+        self.assertIn("validate_benchmark_dataframe", full_code)
+
+    def test_win_tie_eps_matches_04b_baseline(self):
+        self.assertAlmostEqual(WIN_TIE_EPS, 1e-4, places=8)
+
+    def test_detect_sft_ignores_ancestor_path_and_excludes_rmv2_inside_root(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            # Ancestor folder intentionally contains 'rm-v2' and 'ppo'
+            root = Path(tmp) / "ppo_rm-v2_workspace"
+            sft_dir = root / "sft_out" / "best_lora_adapter"
+            sft_dir.mkdir(parents=True, exist_ok=True)
+            (sft_dir / "adapter_config.json").write_text("{}", encoding="utf-8")
+
+            rmv2_dir = root / "rmv2_model" / "best_rm_adapter"
+            rmv2_dir.mkdir(parents=True, exist_ok=True)
+            (rmv2_dir / "adapter_config.json").write_text("{}", encoding="utf-8")
+
+            detected = detect_sft_adapter_dir_standalone(search_roots=[root])
+            self.assertEqual(detected, sft_dir)
+
+    def test_detect_rm_v2_override_parent_prefers_rm_v2_over_rm1(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            parent = Path(tmp) / "bundle_rm_v2"
+            _create_fake_rm_dir(parent, "oasst1_pythia_rm")
+            rm2 = _create_fake_rm_dir(parent, "oasst1_pythia_rm_v2")
+            self.assertEqual(detect_rm_v2_dir(override=str(parent)), rm2)
+            self.assertEqual(detect_rm_v2_dir(search_roots=[Path(tmp)]), rm2)
+
+    def test_all_nan_rm1_column_emits_none_and_validate_rejects_missing_query(self):
+        df = pd.DataFrame(
+            {
+                "id": ["0", "1"],
+                "query": ["Q1", "Q2"],
+                "base_response": ["Answer A", "Answer B"],
+                "ppo_ptx_response": ["Answer C", "Answer D"],
+                "ppo_pure_response": [float("nan"), float("nan")],
+                "reward_base": [-2.1, -2.2],
+                "reward_ppo_ptx": [float("nan"), float("nan")],
+                "reward_rm2_base": [-3.0, -3.1],
+                "reward_rm2_ppo_ptx": [-2.0, -2.1],
+            }
+        )
+        valid_cols = validate_benchmark_dataframe(df)
+        self.assertEqual(
+            valid_cols,
+            [("base", "base_response"), ("ppo_ptx", "ppo_ptx_response")],
+        )
+        summary = compute_cross_rm_metrics(df, model_keys=["base", "ppo_ptx"])
+        self.assertIsNone(summary["win_tie_lose_rm2"]["PPO-ptx vs Base"]["win_rate_rm1"])
+        self.assertIsNone(summary["win_tie_lose_rm2"]["PPO-ptx vs Base"]["delta_win_rate_rm2_vs_rm1"])
+
+        with self.assertRaises(ValueError):
+            validate_benchmark_dataframe(pd.DataFrame({"base_response": ["hi"]}))
 
 
 if __name__ == "__main__":
