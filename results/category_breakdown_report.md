@@ -73,7 +73,7 @@
 
 ## 6. Blind Human Evaluation (`Q5` — Placeholder)
 
-> *[Placeholder — Đang chờ kết quả]* Placeholder: Chờ hoàn tất chấm mù 3 thành viên (4 cặp × 30 mẫu = 120 câu/người) và chạy `python src/human_eval_tools.py aggregate` để sinh `results/human_eval_summary.json`.
+> *[Placeholder — Đang chờ kết quả]* Chờ hoàn tất chấm mù 3 thành viên (4 cặp × 30 mẫu = 120 câu/người) và chạy `python src/human_eval_tools.py aggregate` để sinh `results/human_eval_summary.json`.
 
 | Cặp đối đầu | Items | M1 Win (%) | Tie (%) | M2 Win (%) | Fleiss' $\kappa$ |
 |---|---:|---:|---:|---:|---:|

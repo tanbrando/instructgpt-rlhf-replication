@@ -115,7 +115,10 @@
         "type": "synthetic_repetition_negatives",
         "neg_prob": 0.25,
         "modes": ["sentence_loop", "marker_loop"],
-        "split_scope": "train_only"
+        "repeat_choices": [2, 3, 4],
+        "split_scope": "train_only",
+        "test_prompt_accuracy": 0.6693,
+        "test_pair_accuracy": 0.6614
       },
       "status": "completed"
     },

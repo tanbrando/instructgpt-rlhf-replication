@@ -8,7 +8,6 @@ import pandas as pd
 
 from src.category_breakdown import (
     compute_category_breakdown,
-    export_category_breakdown_report_md,
     load_multi_eval_context,
     main,
 )

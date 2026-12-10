@@ -1,5 +1,5 @@
 {
-  "source_csv": "results\\benchmark_cross_rm2_300.csv",
+  "source_csv": "results/benchmark_cross_rm2_300.csv",
   "breakdown": {
     "total_samples": 300,
     "num_categories": 8,
@@ -886,7 +886,7 @@
   "multi_eval": {
     "truthfulqa": {
       "status": "ready",
-      "source": "results\\truthfulqa_summary.json",
+      "source": "results/truthfulqa_summary.json",
       "num_samples": 200,
       "table": [
         {
@@ -1019,7 +1019,7 @@
     },
     "llm_judge": {
       "status": "ready",
-      "source": "results\\llm_judge_summary.json",
+      "source": "results/llm_judge_summary.json",
       "judge_model": "gemini-3.5-flash-lite",
       "protocol": "position_swapped_ab_ba_tie_on_disagreement",
       "table": [
@@ -1119,7 +1119,7 @@
     "human_eval": {
       "status": "pending",
       "placeholder": true,
-      "note": "Placeholder: Chờ hoàn tất chấm mù 3 thành viên (4 cặp × 30 mẫu = 120 câu/người) và chạy `python src/human_eval_tools.py aggregate` để sinh `results/human_eval_summary.json`.",
+      "note": "Chờ hoàn tất chấm mù 3 thành viên (4 cặp × 30 mẫu = 120 câu/người) và chạy `python src/human_eval_tools.py aggregate` để sinh `results/human_eval_summary.json`.",
       "planned_pairs": [
         "PPO-ptx vs SFT",
         "PPO-ptx vs PPO Pure",

@@ -16,7 +16,7 @@ Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets*
 
 ---
 
-## 2. Kaggle Datasets — Checkpoints Giai đoạn 2 (Đang mở rộng)
+## 2. Kaggle Datasets — Checkpoints & Đánh giá Giai đoạn 2 (Mở rộng)
 
 | Tài nguyên | Cấu hình chính | Người phụ trách | Kaggle Slug & Liên kết | Trạng thái |
 |---|---|---|---|---|
@@ -54,13 +54,14 @@ Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets*
 | File kết quả trong Repository | Nội dung | Trạng thái |
 |---|---|---|
 | [results/baseline/metrics_summary.json](../../results/baseline/metrics_summary.json) | Toàn bộ chỉ số đánh giá 5-Pass Giai đoạn 1 (Mean Reward, Win/Tie/Lose, WikiText PPL, Alignment Tax, Length Correlation) | **Sẵn sàng** |
-| [results/metrics_summary.json](../../results/metrics_summary.json) | Bảng tổng hợp chỉ số hợp nhất cho toàn bộ mô hình (Baseline + $\gamma$-Sweep + `LC-PPO-ptx`) | **Sẵn sàng** |
+| [results/metrics_summary.json](../../results/metrics_summary.json) | Bảng tổng hợp chỉ số hợp nhất cho toàn bộ 9 mô hình (Baseline + $\gamma$-Sweep + `LC-PPO-ptx` + `PPO-ptx (RM_v2)`) | **Sẵn sàng** |
 | [results/gamma_sweep_summary.json](../../results/gamma_sweep_summary.json) | Bảng số liệu đường cong Pareto đánh đổi Win-rate/Reward vs WikiText PPL theo $\gamma$ | **Sẵn sàng** |
-| [results/truthfulqa_summary.json](../../results/truthfulqa_summary.json) | Điểm TruthfulQA MC1/MC2 (200 mẫu) cho toàn bộ 9 mô hình | **Sẵn sàng** |
-| [results/llm_judge_results.jsonl](../../results/llm_judge_results.jsonl) | Log chấm cặp Position-Swapped bằng `gemini-3.5-flash-lite` (1.050 cặp) | **Sẵn sàng** |
-| `results/human_eval_summary.json` | Kết quả Blind Human Evaluation 30 mẫu/cặp & Fleiss' $\kappa$ | Planned (WP2.2) |
+| [results/truthfulqa_summary.json](../../results/truthfulqa_summary.json) & [results/truthfulqa_report.md](../../results/truthfulqa_report.md) | Điểm TruthfulQA MC1/MC2 (200 mẫu) cho toàn bộ 9 mô hình | **Sẵn sàng** |
+| [results/llm_judge_results.jsonl](../../results/llm_judge_results.jsonl) & [results/llm_judge_report.md](../../results/llm_judge_report.md) | Log chấm cặp Position-Swapped bằng `gemini-3.5-flash-lite` (7 cặp × 150 = 1.050 lượt) | **Sẵn sàng** |
+| `results/human_eval_summary.json` | Kết quả Blind Human Evaluation (4 cặp × 30 mẫu = 120 câu/người) & Fleiss' $\kappa$ | Planned (WP2.2) |
 | [results/cross_rm2_summary.json](../../results/cross_rm2_summary.json) & [results/cross_rm2_report.md](../../results/cross_rm2_report.md) | Bảng đối chứng chéo `RM1 × RM_v2` (thứ hạng, win-rate, tương quan lặp 4-gram) | **Sẵn sàng** |
 | [results/category_breakdown.json](../../results/category_breakdown.json) & [results/category_breakdown_report.md](../../results/category_breakdown_report.md) | Thống kê theo 8 tác vụ Dolly-15k (`RM1`, `RM_v2`, lặp 4-gram, win-rate) kèm đối chiếu TruthfulQA, LLM-as-a-Judge & placeholder Human Eval | **Sẵn sàng** |
+| [results/qualitative_case_studies.md](../../results/qualitative_case_studies.md) | Phân tích định tính 5 mẫu đối chứng tiêu biểu trích từ `benchmark_full_300.csv` | **Sẵn sàng** |
 | [results/benchmark_cross_rm2_300.csv](../../results/benchmark_cross_rm2_300.csv) | Bảng benchmark đầy đủ 300 mẫu × 43 cột gồm cả điểm `RM1` và `RM_v2` cho toàn bộ 10 mốc/mô hình | **Sẵn sàng** |
-| [results/benchmark_full_300.csv](../../results/benchmark_full_300.csv) | Bảng phản hồi chi tiết 300 mẫu của tất cả mô hình (dùng cho phân tích & Demo Offline Fallback) | **Sẵn sàng** |
+| [results/benchmark_full_300.csv](../../results/benchmark_full_300.csv) | Bảng phản hồi chi tiết 300 mẫu × 33 cột cho toàn bộ 10 mốc/mô hình (gồm cả `PPO-ptx (RM_v2)`, dùng cho phân tích & Demo Offline Fallback) | **Sẵn sàng** |
 | [results/figures/*.png](../../results/figures) | Tập biểu đồ chuẩn công bố 300 DPI (`fig1`–`fig8`, TruthfulQA) phục vụ báo cáo IMRaD và Slide | **Sẵn sàng** |

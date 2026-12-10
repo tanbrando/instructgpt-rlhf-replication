@@ -83,7 +83,7 @@ def compute_category_breakdown(
         raise ValueError("CSV đầu vào thiếu cột `category`.")
 
     work = df.copy()
-    work["category"] = work["category"].fillna("unknown").astype(str).str.strip()
+    work["category"] = work["category"].fillna("unknown").astype(str).str.strip().replace("", "unknown")
     cat_counts = work["category"].value_counts()
     ordered_categories = list(cat_counts.index)
 
@@ -185,7 +185,7 @@ def load_multi_eval_context(results_dir: Path) -> Dict[str, Any]:
         tqa = json.loads(tqa_path.read_text(encoding="utf-8"))
         ctx["truthfulqa"] = {
             "status": "ready",
-            "source": str(tqa_path),
+            "source": tqa_path.as_posix(),
             "num_samples": tqa.get("num_samples"),
             "table": tqa.get("table", []),
         }
@@ -202,7 +202,7 @@ def load_multi_eval_context(results_dir: Path) -> Dict[str, Any]:
         llm = json.loads(llm_path.read_text(encoding="utf-8"))
         ctx["llm_judge"] = {
             "status": "ready",
-            "source": str(llm_path),
+            "source": llm_path.as_posix(),
             "judge_model": llm.get("judge_model"),
             "protocol": llm.get("protocol"),
             "table": llm.get("table", []),
@@ -221,7 +221,7 @@ def load_multi_eval_context(results_dir: Path) -> Dict[str, Any]:
         ctx["human_eval"] = {
             "status": "ready",
             "placeholder": False,
-            "source": str(human_path),
+            "source": human_path.as_posix(),
             "n_raters": he.get("n_raters"),
             "n_items_evaluated": he.get("n_items_evaluated"),
             "fleiss_kappa": he.get("fleiss_kappa"),
@@ -233,7 +233,7 @@ def load_multi_eval_context(results_dir: Path) -> Dict[str, Any]:
             "status": "pending",
             "placeholder": True,
             "note": (
-                "Placeholder: Chờ hoàn tất chấm mù 3 thành viên (4 cặp × 30 mẫu = 120 câu/người) "
+                "Chờ hoàn tất chấm mù 3 thành viên (4 cặp × 30 mẫu = 120 câu/người) "
                 "và chạy `python src/human_eval_tools.py aggregate` để sinh `results/human_eval_summary.json`."
             ),
             "planned_pairs": [
@@ -396,7 +396,7 @@ def main(argv: Optional[Sequence[str]] = None) -> Dict[str, Any]:
     multi_eval = load_multi_eval_context(Path(args.results_dir))
 
     payload = {
-        "source_csv": str(csv_path),
+        "source_csv": csv_path.as_posix(),
         "breakdown": breakdown,
         "multi_eval": multi_eval,
     }
