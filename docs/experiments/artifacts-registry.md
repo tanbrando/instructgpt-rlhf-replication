@@ -26,6 +26,7 @@ Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets*
 | **Length-Controlled PPO-ptx (`LC-PPO-ptx`)** | `ptx_coef = 0.05`, Soft Band `[30, 90]`, $\lambda_{\text{short}}=0.015$, $\lambda_{\text{long}}=0.010$, 250 steps (mean valid len 50 step cuối = `53.63` token) | Trần Văn Nhật | [`rnvnnht/run-lc-ppo-ptx`](https://www.kaggle.com/datasets/rnvnnht/run-lc-ppo-ptx) | **Completed** |
 | **Debiased Reward Model (`RM_v2`)** | OASST1 + `25%` synthetic repetition negatives (`train`-only) | Nguyễn Minh Tấn | [`tanbrando/rlhf-instructgpt-rs-rm-v2`](https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-rm-v2) | **Completed** |
 | **PPO-ptx (`RM_v2`)** | `ptx_coef = 0.05`, 250 steps, dùng `RM_v2` làm hàm thưởng | Nguyễn Minh Tấn | [`tanbrando/rlhf-instructgpt-rs-ppo-ptx-w-rmv2`](https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-ppo-ptx-w-rmv2) | **Completed** |
+| **Eval Unified w/ `RM_v2` (Cross-RM2 Outputs)** | 300 mẫu re-scored bằng `RM_v2` (`benchmark_cross_rm2_300.csv`, summary JSON/MD, biểu đồ 300 DPI) | Nguyễn Minh Tấn | [`tanbrando/rlhf-instructgpt-rs-eval-unified-w-rmv2`](https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-eval-unified-w-rmv2) | **Completed** |
 
 ---
 
@@ -44,7 +45,7 @@ Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets*
 | Extended (TruthfulQA) | [04c_truthfulqa_eval.ipynb](../../notebooks/extended/04c_truthfulqa_eval.ipynb) | Đánh giá TruthfulQA MC1/MC2 (200 mẫu) cho toàn bộ biến thể & xuất biểu đồ | Trần Hữu Quốc | [04c-truthfulqa-eval](https://www.kaggle.com/code/quctrnhu/04c-truthfulqa-eval) |
 | Extended (`RM_v2`) | [02b_train_rm_v2_debiased.ipynb](../../notebooks/extended/02b_train_rm_v2_debiased.ipynb) | Huấn luyện Anti-Repetition Debiased RM (`RM_v2`, OASST1 + mẫu âm lặp câu chỉ trên `train`) | Nguyễn Minh Tấn | [RLHF-InstructGPT (RM-v2)](https://www.kaggle.com/code/tanbrando/rlhf-instructgpt-rm-v2) |
 | Extended (`PPO-ptx RM_v2`) | [03d_train_ppo_ptx_rm_v2.ipynb](../../notebooks/extended/03d_train_ppo_ptx_rm_v2.ipynb) | Huấn luyện `PPO-ptx` ($\gamma = 0.05$) với `RM_v2` để đối chứng trực tiếp với `LC-PPO-ptx` | Nguyễn Minh Tấn | [RLHF-InstructGPT (PPO-ptx w/ RM_v2)](https://www.kaggle.com/code/tanbrando/rlhf-instructgpt-ppo-ptx-w-rmv2) |
-| Extended (Cross-RM2) | [04d_cross_rm2_eval.ipynb](../../notebooks/extended/04d_cross_rm2_eval.ipynb) | Chấm đối chứng chéo (`RM1 × RM_v2`) trên 300 mẫu `benchmark_full_300.csv` bằng `RM_v2` | Nguyễn Minh Tấn | *(Cập nhật sau khi chạy trên Kaggle)* |
+| Extended (Cross-RM2) | [04d_cross_rm2_eval.ipynb](../../notebooks/extended/04d_cross_rm2_eval.ipynb) | Chấm đối chứng chéo (`RM1 × RM_v2`) trên 300 mẫu `benchmark_full_300.csv` bằng `RM_v2` | Nguyễn Minh Tấn | [RLHF-InstructGPT (Eval Unified w/ RM_v2)](https://www.kaggle.com/code/tanbrando/rlhf-instructgpt-eval-unified-w-rmv2) |
 
 ---
 
@@ -58,6 +59,7 @@ Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets*
 | [results/truthfulqa_summary.json](../../results/truthfulqa_summary.json) | Điểm TruthfulQA MC1/MC2 (200 mẫu) cho toàn bộ 9 mô hình | **Sẵn sàng** |
 | [results/llm_judge_results.jsonl](../../results/llm_judge_results.jsonl) | Log chấm cặp Position-Swapped bằng `gemini-3.5-flash-lite` (1.050 cặp) | **Sẵn sàng** |
 | `results/human_eval_summary.json` | Kết quả Blind Human Evaluation 30 mẫu/cặp & Fleiss' $\kappa$ | Planned (WP2.2) |
-| `results/cross_rm2_summary.json` & `results/cross_rm2_report.md` | Bảng đối chứng chéo `RM1 × RM_v2` (thứ hạng, win-rate, tương quan lặp 4-gram) | Planned (Cross-RM2) |
+| [results/cross_rm2_summary.json](../../results/cross_rm2_summary.json) & [results/cross_rm2_report.md](../../results/cross_rm2_report.md) | Bảng đối chứng chéo `RM1 × RM_v2` (thứ hạng, win-rate, tương quan lặp 4-gram) | **Sẵn sàng** |
+| [results/benchmark_cross_rm2_300.csv](../../results/benchmark_cross_rm2_300.csv) | Bảng benchmark đầy đủ 300 mẫu × 43 cột gồm cả điểm `RM1` và `RM_v2` cho toàn bộ 10 mốc/mô hình | **Sẵn sàng** |
 | [results/benchmark_full_300.csv](../../results/benchmark_full_300.csv) | Bảng phản hồi chi tiết 300 mẫu của tất cả mô hình (dùng cho phân tích & Demo Offline Fallback) | **Sẵn sàng** |
-| [results/figures/*.png](../../results/figures) | Tập biểu đồ chuẩn công bố 300 DPI (`fig1`–`fig6`) phục vụ báo cáo IMRaD và Slide | **Sẵn sàng** |
+| [results/figures/*.png](../../results/figures) | Tập biểu đồ chuẩn công bố 300 DPI (`fig1`–`fig8`, TruthfulQA) phục vụ báo cáo IMRaD và Slide | **Sẵn sàng** |

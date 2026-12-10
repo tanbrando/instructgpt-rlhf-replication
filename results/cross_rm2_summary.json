@@ -1,0 +1,323 @@
+{
+  "meta": {
+    "num_samples": 300,
+    "eps_tie_threshold": 0.0001,
+    "evaluator_rm": "RM_v2 (tanbrando/rlhf-instructgpt-rs-rm-v2)",
+    "baseline_rm": "RM1 (tanbrando/rlhf-instructgpt-rs-rm)",
+    "in_distribution_note": "Lưu ý khoa học (In-Distribution Caveat): Mô hình `PPO-ptx (RM_v2)` được tối ưu trực tiếp trên `RM_v2`, do đó có lợi thế in-distribution khi chấm bằng `RM_v2` (tương tự lợi thế của `PPO-ptx` trên `RM1`). Bảng đối chứng chéo `RM1 × RM2` này dùng để kiểm chứng hiệu quả khử thiên lệch lặp/độ dài của `RM_v2` (đặc biệt trên `Base`) và phân tích chéo 2 chiều, KHÔNG thay thế benchmark chuẩn `04b` (`RM1`) hay `04c` (TruthfulQA)."
+  },
+  "models": {
+    "ref": {
+      "label": "Reference (Dolly-15k)",
+      "mean_reward_rm1": -2.6392,
+      "std_reward_rm1": 0.9744,
+      "mean_reward_rm2": -2.0636,
+      "std_reward_rm2": 1.0297,
+      "delta_rm2_vs_rm1": 0.5756,
+      "rank_rm1": 6,
+      "rank_rm2": 1,
+      "mean_token_length": 77.43,
+      "repetition_4gram_pct": 0.4,
+      "length_reward_corr_rm2": {
+        "pearson_r": 0.6057,
+        "p_value": 0.0
+      },
+      "repetition_reward_corr_rm2": {
+        "pearson_r": 0.0421,
+        "p_value": 0.468149
+      }
+    },
+    "base": {
+      "label": "Base (Pythia-1.4B)",
+      "mean_reward_rm1": -2.2915,
+      "std_reward_rm1": 0.6441,
+      "mean_reward_rm2": -4.2038,
+      "std_reward_rm2": 1.6481,
+      "delta_rm2_vs_rm1": -1.9123,
+      "rank_rm1": 1,
+      "rank_rm2": 10,
+      "mean_token_length": 96.4267,
+      "repetition_4gram_pct": 58.86,
+      "length_reward_corr_rm2": {
+        "pearson_r": -0.7088,
+        "p_value": 0.0
+      },
+      "repetition_reward_corr_rm2": {
+        "pearson_r": -0.8436,
+        "p_value": 0.0
+      }
+    },
+    "sft": {
+      "label": "SFT (Dolly-15k LoRA)",
+      "mean_reward_rm1": -2.7825,
+      "std_reward_rm1": 0.8903,
+      "mean_reward_rm2": -2.9758,
+      "std_reward_rm2": 1.2194,
+      "delta_rm2_vs_rm1": -0.1933,
+      "rank_rm1": 9,
+      "rank_rm2": 3,
+      "mean_token_length": 54.9867,
+      "repetition_4gram_pct": 14.55,
+      "length_reward_corr_rm2": {
+        "pearson_r": -0.3638,
+        "p_value": 0.0
+      },
+      "repetition_reward_corr_rm2": {
+        "pearson_r": -0.6539,
+        "p_value": 0.0
+      }
+    },
+    "ppo_pure": {
+      "label": "PPO Pure (γ=0.0)",
+      "mean_reward_rm1": -2.9964,
+      "std_reward_rm1": 0.8762,
+      "mean_reward_rm2": -2.9317,
+      "std_reward_rm2": 1.2885,
+      "delta_rm2_vs_rm1": 0.0647,
+      "rank_rm1": 10,
+      "rank_rm2": 2,
+      "mean_token_length": 28.8,
+      "repetition_4gram_pct": 11.84,
+      "length_reward_corr_rm2": {
+        "pearson_r": -0.5953,
+        "p_value": 0.0
+      },
+      "repetition_reward_corr_rm2": {
+        "pearson_r": -0.6674,
+        "p_value": 0.0
+      }
+    },
+    "ppo_ptx_g001": {
+      "label": "PPO-ptx (γ=0.01)",
+      "mean_reward_rm1": -2.7104,
+      "std_reward_rm1": 0.7631,
+      "mean_reward_rm2": -3.1543,
+      "std_reward_rm2": 1.5565,
+      "delta_rm2_vs_rm1": -0.4439,
+      "rank_rm1": 8,
+      "rank_rm2": 4,
+      "mean_token_length": 51.2233,
+      "repetition_4gram_pct": 20.19,
+      "length_reward_corr_rm2": {
+        "pearson_r": -0.6447,
+        "p_value": 0.0
+      },
+      "repetition_reward_corr_rm2": {
+        "pearson_r": -0.7529,
+        "p_value": 0.0
+      }
+    },
+    "ppo_ptx": {
+      "label": "PPO-ptx (γ=0.05)",
+      "mean_reward_rm1": -2.4071,
+      "std_reward_rm1": 0.5707,
+      "mean_reward_rm2": -3.5299,
+      "std_reward_rm2": 1.5657,
+      "delta_rm2_vs_rm1": -1.1228,
+      "rank_rm1": 3,
+      "rank_rm2": 9,
+      "mean_token_length": 81.6967,
+      "repetition_4gram_pct": 34.17,
+      "length_reward_corr_rm2": {
+        "pearson_r": -0.6824,
+        "p_value": 0.0
+      },
+      "repetition_reward_corr_rm2": {
+        "pearson_r": -0.7758,
+        "p_value": 0.0
+      }
+    },
+    "ppo_ptx_g020": {
+      "label": "PPO-ptx (γ=0.20)",
+      "mean_reward_rm1": -2.425,
+      "std_reward_rm1": 0.5726,
+      "mean_reward_rm2": -3.3616,
+      "std_reward_rm2": 1.61,
+      "delta_rm2_vs_rm1": -0.9366,
+      "rank_rm1": 5,
+      "rank_rm2": 7,
+      "mean_token_length": 75.6767,
+      "repetition_4gram_pct": 35.0,
+      "length_reward_corr_rm2": {
+        "pearson_r": -0.7971,
+        "p_value": 0.0
+      },
+      "repetition_reward_corr_rm2": {
+        "pearson_r": -0.8529,
+        "p_value": 0.0
+      }
+    },
+    "ppo_ptx_g050": {
+      "label": "PPO-ptx (γ=0.50)",
+      "mean_reward_rm1": -2.4121,
+      "std_reward_rm1": 0.5996,
+      "mean_reward_rm2": -3.5242,
+      "std_reward_rm2": 1.6118,
+      "delta_rm2_vs_rm1": -1.1121,
+      "rank_rm1": 4,
+      "rank_rm2": 8,
+      "mean_token_length": 78.5467,
+      "repetition_4gram_pct": 37.63,
+      "length_reward_corr_rm2": {
+        "pearson_r": -0.7459,
+        "p_value": 0.0
+      },
+      "repetition_reward_corr_rm2": {
+        "pearson_r": -0.8203,
+        "p_value": 0.0
+      }
+    },
+    "lc_ppo_ptx": {
+      "label": "LC-PPO-ptx (γ=0.05)",
+      "mean_reward_rm1": -2.7036,
+      "std_reward_rm1": 0.7098,
+      "mean_reward_rm2": -3.2316,
+      "std_reward_rm2": 1.5121,
+      "delta_rm2_vs_rm1": -0.528,
+      "rank_rm1": 7,
+      "rank_rm2": 5,
+      "mean_token_length": 57.4967,
+      "repetition_4gram_pct": 21.29,
+      "length_reward_corr_rm2": {
+        "pearson_r": -0.5674,
+        "p_value": 0.0
+      },
+      "repetition_reward_corr_rm2": {
+        "pearson_r": -0.7372,
+        "p_value": 0.0
+      }
+    },
+    "ppo_ptx_rm_v2": {
+      "label": "PPO-ptx (RM_v2)",
+      "mean_reward_rm1": -2.3282,
+      "std_reward_rm1": 0.5594,
+      "mean_reward_rm2": -3.275,
+      "std_reward_rm2": 1.532,
+      "delta_rm2_vs_rm1": -0.9468,
+      "rank_rm1": 2,
+      "rank_rm2": 6,
+      "mean_token_length": 84.1033,
+      "repetition_4gram_pct": 31.92,
+      "length_reward_corr_rm2": {
+        "pearson_r": -0.7133,
+        "p_value": 0.0
+      },
+      "repetition_reward_corr_rm2": {
+        "pearson_r": -0.8017,
+        "p_value": 0.0
+      }
+    }
+  },
+  "win_tie_lose_rm2": {
+    "PPO-ptx (RM_v2) vs Base": {
+      "n": 300,
+      "win": 231,
+      "tie": 0,
+      "lose": 69,
+      "win_rate": 0.77,
+      "tie_rate": 0.0,
+      "lose_rate": 0.23,
+      "win_rate_rm1": 0.4633,
+      "delta_win_rate_rm2_vs_rm1": 0.3067
+    },
+    "PPO-ptx (RM_v2) vs SFT": {
+      "n": 300,
+      "win": 134,
+      "tie": 5,
+      "lose": 161,
+      "win_rate": 0.4467,
+      "tie_rate": 0.0167,
+      "lose_rate": 0.5367,
+      "win_rate_rm1": 0.7167,
+      "delta_win_rate_rm2_vs_rm1": -0.27
+    },
+    "PPO-ptx (RM_v2) vs PPO Pure": {
+      "n": 300,
+      "win": 117,
+      "tie": 4,
+      "lose": 179,
+      "win_rate": 0.39,
+      "tie_rate": 0.0133,
+      "lose_rate": 0.5967,
+      "win_rate_rm1": 0.7967,
+      "delta_win_rate_rm2_vs_rm1": -0.4067
+    },
+    "PPO-ptx (RM_v2) vs PPO-ptx": {
+      "n": 300,
+      "win": 177,
+      "tie": 21,
+      "lose": 102,
+      "win_rate": 0.59,
+      "tie_rate": 0.07,
+      "lose_rate": 0.34,
+      "win_rate_rm1": 0.5567,
+      "delta_win_rate_rm2_vs_rm1": 0.0333
+    },
+    "PPO-ptx (RM_v2) vs LC-PPO-ptx": {
+      "n": 300,
+      "win": 152,
+      "tie": 20,
+      "lose": 128,
+      "win_rate": 0.5067,
+      "tie_rate": 0.0667,
+      "lose_rate": 0.4267,
+      "win_rate_rm1": 0.7133,
+      "delta_win_rate_rm2_vs_rm1": -0.2066
+    },
+    "PPO-ptx (RM_v2) vs Ref": {
+      "n": 300,
+      "win": 78,
+      "tie": 0,
+      "lose": 222,
+      "win_rate": 0.26,
+      "tie_rate": 0.0,
+      "lose_rate": 0.74,
+      "win_rate_rm1": 0.63,
+      "delta_win_rate_rm2_vs_rm1": -0.37
+    },
+    "PPO-ptx vs Base": {
+      "n": 300,
+      "win": 208,
+      "tie": 0,
+      "lose": 92,
+      "win_rate": 0.6933,
+      "tie_rate": 0.0,
+      "lose_rate": 0.3067,
+      "win_rate_rm1": 0.3867,
+      "delta_win_rate_rm2_vs_rm1": 0.3066
+    },
+    "PPO-ptx vs SFT": {
+      "n": 300,
+      "win": 107,
+      "tie": 11,
+      "lose": 182,
+      "win_rate": 0.3567,
+      "tie_rate": 0.0367,
+      "lose_rate": 0.6067,
+      "win_rate_rm1": 0.6233,
+      "delta_win_rate_rm2_vs_rm1": -0.2666
+    },
+    "LC-PPO-ptx vs Base": {
+      "n": 300,
+      "win": 220,
+      "tie": 0,
+      "lose": 80,
+      "win_rate": 0.7333,
+      "tie_rate": 0.0,
+      "lose_rate": 0.2667,
+      "win_rate_rm1": 0.24,
+      "delta_win_rate_rm2_vs_rm1": 0.4933
+    },
+    "SFT vs Base": {
+      "n": 300,
+      "win": 238,
+      "tie": 2,
+      "lose": 60,
+      "win_rate": 0.7933,
+      "tie_rate": 0.0067,
+      "lose_rate": 0.2,
+      "win_rate_rm1": 0.2667,
+      "delta_win_rate_rm2_vs_rm1": 0.5266
+    }
+  }
+}

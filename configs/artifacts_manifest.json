@@ -131,6 +131,21 @@
       "notebook": "notebooks/extended/03d_train_ppo_ptx_rm_v2.ipynb",
       "output_dir_name": "run_ppo_ptx_rm_v2/ppo_ptx_final",
       "status": "completed"
+    },
+    "eval_unified_w_rmv2": {
+      "slug": "tanbrando/rlhf-instructgpt-rs-eval-unified-w-rmv2",
+      "url": "https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-eval-unified-w-rmv2",
+      "kaggle_mount": "/kaggle/input/datasets/tanbrando/rlhf-instructgpt-rs-eval-unified-w-rmv2/cross_rm2_outputs",
+      "notebook_url": "https://www.kaggle.com/code/tanbrando/rlhf-instructgpt-eval-unified-w-rmv2",
+      "owner": "Nguyễn Minh Tấn",
+      "notebook": "notebooks/extended/04d_cross_rm2_eval.ipynb",
+      "artifacts": [
+        "results/benchmark_cross_rm2_300.csv",
+        "results/cross_rm2_summary.json",
+        "results/cross_rm2_report.md",
+        "results/figures/fig8_cross_rm1_vs_rm2.png"
+      ],
+      "status": "completed"
     }
   }
 }
