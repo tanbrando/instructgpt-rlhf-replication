@@ -29,6 +29,29 @@ interface PromptComposerProps {
   onOpenSamplePicker: () => void;
 }
 
+const IconPromptEdit: React.FC = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 20h9" />
+    <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+  </svg>
+);
+
+const IconArcView: React.FC = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="5" width="11" height="14" rx="2.5" />
+    <path d="M18 5c2.2 4 2.2 10 0 14" />
+    <circle cx="19.5" cy="12" r="1.5" fill="currentColor" />
+  </svg>
+);
+
+const IconThreeSections: React.FC = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="4" width="18" height="4" rx="1.5" />
+    <rect x="3" y="10" width="18" height="4" rx="1.5" />
+    <rect x="3" y="16" width="18" height="4" rx="1.5" />
+  </svg>
+);
+
 export const PromptComposer: React.FC<PromptComposerProps> = ({
   mode,
   presets,
@@ -81,32 +104,46 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
   if (mode === "collapsed") {
     return (
       <div className="collapsed-prompt-bar">
-        <button
-          type="button"
-          className="collapsed-prompt-trigger"
-          onClick={onExpand}
-          title="Bấm để sửa hoặc nhập câu hỏi mới"
-        >
-          <span className="collapsed-prompt-text">
-            {instruction.trim() || "Nhập câu hỏi mới..."}
-          </span>
-          <span className="collapsed-edit-hint">Đổi prompt</span>
-        </button>
+        <div className="collapsed-prompt-left">
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={onExpand}
+            aria-label="Nhập lại prompt"
+            title="Nhập lại prompt"
+          >
+            <IconPromptEdit />
+          </button>
+          <button
+            type="button"
+            className="collapsed-prompt-trigger"
+            onClick={onExpand}
+            title="Bấm để sửa hoặc nhập câu hỏi mới"
+          >
+            <span className="collapsed-prompt-text">
+              {instruction.trim() || "Nhập câu hỏi mới..."}
+            </span>
+          </button>
+        </div>
 
         <div className="layout-segmented" role="group" aria-label="Chế độ xem kết quả">
           <button
             type="button"
-            className={`seg-btn ${resultLayout === "arc" ? "active" : ""}`}
+            className={`icon-btn ${resultLayout === "arc" ? "active" : ""}`}
             onClick={() => onChangeResultLayout("arc")}
+            aria-label="Xem từng mô hình"
+            title="Xem từng mô hình"
           >
-            Xem từng mô hình
+            <IconArcView />
           </button>
           <button
             type="button"
-            className={`seg-btn ${resultLayout === "columns" ? "active" : ""}`}
+            className={`icon-btn ${resultLayout === "columns" ? "active" : ""}`}
             onClick={() => onChangeResultLayout("columns")}
+            aria-label="Xem chung 3 ngăn"
+            title="Xem chung 3 ngăn"
           >
-            Xem chung (3 ngăn)
+            <IconThreeSections />
           </button>
         </div>
       </div>
@@ -119,11 +156,6 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
       data-testid="prompt-fullscreen-stage"
       onWheel={handleStageWheel}
     >
-      <div className="editorial-hero-stamp">
-        <span className="editorial-num">01</span>
-        <h1 className="editorial-hero-title">InstructGPT RLHF — So sánh Trực tiếp</h1>
-      </div>
-
       <div className="composer-minimal-card">
         <textarea
           className="composer-textarea"

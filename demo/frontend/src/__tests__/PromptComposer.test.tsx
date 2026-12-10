@@ -90,7 +90,7 @@ describe("PromptComposer", () => {
     expect(onReturnToResults).toHaveBeenCalledTimes(2);
   });
 
-  it("renders compact 1-row bar in collapsed mode and expands when clicked", async () => {
+  it("renders transparent 1-row bar with icon-based prompt-again and view-mode switches", async () => {
     const onExpand = vi.fn();
     const onChangeResultLayout = vi.fn();
     const user = userEvent.setup();
@@ -105,12 +105,17 @@ describe("PromptComposer", () => {
       />
     );
 
-    const expandBtn = screen.getByRole("button", { name: /Explain alignment tax/i });
-    await user.click(expandBtn);
+    const promptAgainIconBtn = screen.getByRole("button", { name: "Nhập lại prompt" });
+    expect(promptAgainIconBtn.querySelector("svg")).not.toBeNull();
+    await user.click(promptAgainIconBtn);
     expect(onExpand).toHaveBeenCalledTimes(1);
 
-    const threeColBtn = screen.getByRole("button", { name: /Xem chung/i });
-    await user.click(threeColBtn);
+    const arcBtn = screen.getByRole("button", { name: "Xem từng mô hình" });
+    const colsBtn = screen.getByRole("button", { name: "Xem chung 3 ngăn" });
+    expect(arcBtn.querySelector("svg")).not.toBeNull();
+    expect(colsBtn.querySelector("svg")).not.toBeNull();
+
+    await user.click(colsBtn);
     expect(onChangeResultLayout).toHaveBeenCalledWith("columns");
   });
 });
