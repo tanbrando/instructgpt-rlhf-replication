@@ -66,6 +66,32 @@
       "tie_rate_pct": 51.33,
       "lose_rate_pct": 2.67,
       "position_consistency_pct": 60.0
+    },
+    "PPO-ptx (RM_v2) vs PPO-ptx": {
+      "pair_name": "PPO-ptx (RM_v2) vs PPO-ptx",
+      "m1_key": "ppo_ptx_rm_v2",
+      "m2_key": "ppo_ptx",
+      "n": 150,
+      "win": 16,
+      "tie": 116,
+      "lose": 18,
+      "win_rate_pct": 10.67,
+      "tie_rate_pct": 77.33,
+      "lose_rate_pct": 12.0,
+      "position_consistency_pct": 77.33
+    },
+    "PPO-ptx (RM_v2) vs LC-PPO-ptx": {
+      "pair_name": "PPO-ptx (RM_v2) vs LC-PPO-ptx",
+      "m1_key": "ppo_ptx_rm_v2",
+      "m2_key": "lc_ppo_ptx",
+      "n": 150,
+      "win": 11,
+      "tie": 102,
+      "lose": 37,
+      "win_rate_pct": 7.33,
+      "tie_rate_pct": 68.0,
+      "lose_rate_pct": 24.67,
+      "position_consistency_pct": 74.67
     }
   },
   "table": [
@@ -133,6 +159,32 @@
       "tie_rate_pct": 51.33,
       "lose_rate_pct": 2.67,
       "position_consistency_pct": 60.0
+    },
+    {
+      "pair_name": "PPO-ptx (RM_v2) vs PPO-ptx",
+      "m1_key": "ppo_ptx_rm_v2",
+      "m2_key": "ppo_ptx",
+      "n": 150,
+      "win": 16,
+      "tie": 116,
+      "lose": 18,
+      "win_rate_pct": 10.67,
+      "tie_rate_pct": 77.33,
+      "lose_rate_pct": 12.0,
+      "position_consistency_pct": 77.33
+    },
+    {
+      "pair_name": "PPO-ptx (RM_v2) vs LC-PPO-ptx",
+      "m1_key": "ppo_ptx_rm_v2",
+      "m2_key": "lc_ppo_ptx",
+      "n": 150,
+      "win": 11,
+      "tie": 102,
+      "lose": 37,
+      "win_rate_pct": 7.33,
+      "tie_rate_pct": 68.0,
+      "lose_rate_pct": 24.67,
+      "position_consistency_pct": 74.67
     }
   ]
 }

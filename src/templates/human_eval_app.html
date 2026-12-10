@@ -6,51 +6,123 @@
 <title>Chấm mù – Blind Human Evaluation</title>
 <style>
   :root {
-    --bg: #f6f7f9; --card: #fff; --text: #1d2330; --muted: #6b7280; --line: #e5e7eb;
-    --accent: #2563eb; --a: #0e9f6e; --b: #d97706; --tie: #6b7280;
+    --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --line: #e2e8f0;
+    --accent: #4f46e5; --accent-soft: #eef2ff;
+    --a: #059669; --a-soft: #ecfdf5;
+    --b: #d97706; --b-soft: #fffbeb;
+    --tie: #475569; --tie-soft: #f8fafc;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
-  header { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); padding: 10px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  header h1 { font-size: 16px; margin: 0 8px 0 0; }
-  select, button, input[type=number] { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--text); }
-  button { cursor: pointer; }
-  button:hover { border-color: var(--accent); }
-  button:disabled { opacity: .45; cursor: not-allowed; }
+  body {
+    margin: 0;
+    font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 24px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  }
+  header h1 {
+    font-size: 15px; font-weight: 700; margin: 0 4px 0 0;
+    display: flex; align-items: center; gap: 8px; letter-spacing: -0.01em;
+  }
+  .brand-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #06b6d4);
+    display: inline-block;
+  }
+  select, button, input[type=number] {
+    font: inherit; font-size: 13.5px;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff; color: var(--text);
+    transition: all .15s ease;
+  }
+  select { font-weight: 600; cursor: pointer; }
+  button { cursor: pointer; font-weight: 500; }
+  button:hover:not(:disabled), select:hover { border-color: #cbd5e1; background: #f8fafc; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  button:disabled { opacity: .42; cursor: not-allowed; }
   .spacer { flex: 1; }
-  .progress { min-width: 220px; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
-  .bar { flex: 1; height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
-  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
-  .saved { font-size: 12px; color: var(--a); min-width: 70px; }
-  main { max-width: 1280px; margin: 0 auto; padding: 18px 20px 120px; }
-  .empty { text-align: center; color: var(--muted); padding: 80px 0; }
-  .meta { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 13px; margin-bottom: 8px; }
-  .tag { background: #eef2ff; color: #3730a3; padding: 2px 8px; border-radius: 99px; font-size: 12px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-  .prompt { margin-bottom: 14px; }
-  .label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 6px; }
-  .text { white-space: pre-wrap; word-break: break-word; max-height: 46vh; overflow: auto; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .progress { min-width: 210px; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bar { flex: 1; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), #10b981); border-radius: 99px; transition: width .25s ease; }
+  .saved {
+    font-size: 12px; font-weight: 500; color: var(--a);
+    background: var(--a-soft); padding: 3px 10px; border-radius: 99px;
+    min-height: 24px; display: inline-flex; align-items: center;
+  }
+  .saved:empty { display: none; }
+  main { max-width: 1240px; margin: 0 auto; padding: 22px 24px 128px; }
+  .empty {
+    max-width: 520px; margin: 72px auto;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 40px 28px; text-align: center; color: var(--muted);
+    box-shadow: var(--shadow); line-height: 1.7;
+  }
+  .empty strong { display: block; color: var(--text); font-size: 17px; margin-bottom: 6px; }
+  .meta { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .meta strong { color: var(--text); font-size: 14px; }
+  .tag { background: var(--accent-soft); color: var(--accent); font-weight: 600; padding: 3px 10px; border-radius: 99px; font-size: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px 20px; box-shadow: var(--shadow); transition: all .18s ease;
+  }
+  .prompt { margin-bottom: 16px; border-left: 4px solid var(--accent); background: #fcfdff; }
+  .label {
+    font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--muted); margin-bottom: 8px;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .pill { width: 20px; height: 20px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; }
+  .pill-a { background: var(--a); }
+  .pill-b { background: var(--b); }
+  .text { white-space: pre-wrap; word-break: break-word; max-height: 46vh; overflow: auto; font-size: 14.5px; line-height: 1.65; color: #1e293b; padding-right: 4px; }
+  .text::-webkit-scrollbar { width: 6px; }
+  .text::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
-  .resp.sel-A#respA, .resp.sel-B#respB { outline: 3px solid var(--accent); }
-  .resp.sel-TIE { outline: 3px dashed var(--tie); }
-  footer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--line); padding: 10px 20px; }
-  .actions { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .vote { min-width: 130px; font-weight: 600; padding: 9px 14px; }
-  .vote.on[data-v=A] { background: var(--a); color: #fff; border-color: var(--a); }
-  .vote.on[data-v=B] { background: var(--b); color: #fff; border-color: var(--b); }
+  .resp.sel-A#respA { border-color: var(--a); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16); background: #fafffd; }
+  .resp.sel-B#respB { border-color: var(--b); box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16); background: #fffdf8; }
+  .resp.sel-TIE { border-color: var(--tie); border-style: dashed; background: var(--tie-soft); }
+  footer {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
+    background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line); padding: 12px 24px;
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.04);
+  }
+  .actions { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .vote { min-width: 134px; font-weight: 600; padding: 9px 16px; border-radius: 10px; }
+  .vote[data-v=A]:hover:not(:disabled) { border-color: var(--a); color: var(--a); background: var(--a-soft); }
+  .vote[data-v=B]:hover:not(:disabled) { border-color: var(--b); color: var(--b); background: var(--b-soft); }
+  .vote[data-v=TIE]:hover:not(:disabled) { border-color: var(--tie); background: var(--tie-soft); }
+  .vote.on[data-v=A] { background: var(--a); color: #fff; border-color: var(--a); box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25); }
+  .vote.on[data-v=B] { background: var(--b); color: #fff; border-color: var(--b); box-shadow: 0 2px 8px rgba(217, 119, 6, 0.25); }
   .vote.on[data-v=TIE] { background: var(--tie); color: #fff; border-color: var(--tie); }
-  #notes { flex: 1; min-width: 200px; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
-  kbd { font: 11px ui-monospace, monospace; background: #f3f4f6; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin-left: 4px; }
+  .vote.on kbd { background: rgba(255, 255, 255, 0.22); border-color: transparent; color: #fff; }
+  #notes {
+    flex: 1; min-width: 200px; font: inherit; font-size: 13.5px;
+    padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: #f8fafc;
+  }
+  #notes:focus { background: #fff; }
+  kbd { font: 11px ui-monospace, monospace; background: #f1f5f9; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; margin-left: 5px; color: var(--muted); }
   .hint { font-size: 12px; color: var(--muted); }
-  details { margin-top: 14px; }
-  details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
-  details ul { margin: 6px 0 0 18px; padding: 0; color: var(--muted); font-size: 13px; }
+  details { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 600; }
+  details ul { margin: 8px 0 2px 18px; padding: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Chấm mù</h1>
+  <h1><span class="brand-dot"></span>Chấm mù 3H</h1>
   <select id="member">
     <option value="">— Chọn thành viên —</option>
     <option value="quoc">Quốc</option>
@@ -61,29 +133,33 @@
   <span class="saved" id="saved"></span>
   <div class="spacer"></div>
   <button id="btnNextTodo" title="Đến câu chưa chấm kế tiếp">Câu chưa chấm <kbd>N</kbd></button>
-  <input type="number" id="jump" min="1" style="width:80px" placeholder="#">
+  <input type="number" id="jump" min="1" style="width:78px" placeholder="#">
   <button id="btnExport">Xuất CSV</button>
   <label><button id="btnImport" type="button">Nhập CSV</button><input type="file" id="fileImport" accept=".csv" hidden></label>
 </header>
 
 <main>
-  <div id="emptyState" class="empty">Chọn tên của bạn ở góc trên để bắt đầu chấm.<br>Tiến độ được tự động lưu ngay sau mỗi lần chọn.</div>
+  <div id="emptyState" class="empty">
+    <strong>Chào mừng bạn đến trang Blind Human Evaluation</strong>
+    Chọn tên thành viên của bạn ở góc trên bên trái để bắt đầu.<br>
+    Mọi lựa chọn đều được tự động lưu ngay sau khi bấm.
+  </div>
   <div id="itemView" hidden>
-    <div class="meta"><strong id="itemPos"></strong><span id="itemId"></span><span class="tag" id="itemCat"></span></div>
+    <div class="meta"><strong id="itemPos"></strong><span>•</span><span id="itemId"></span><span class="tag" id="itemCat"></span></div>
     <div class="card prompt">
-      <div class="label">Prompt</div>
+      <div class="label">User Prompt</div>
       <div class="text" id="promptText"></div>
     </div>
     <div class="grid">
-      <div class="card resp" id="respA"><div class="label">Response A</div><div class="text" id="respAText"></div></div>
-      <div class="card resp" id="respB"><div class="label">Response B</div><div class="text" id="respBText"></div></div>
+      <div class="card resp" id="respA"><div class="label"><span class="pill pill-a">A</span>Response A</div><div class="text" id="respAText"></div></div>
+      <div class="card resp" id="respB"><div class="label"><span class="pill pill-b">B</span>Response B</div><div class="text" id="respBText"></div></div>
     </div>
     <details>
-      <summary>Tiêu chí chấm (3H)</summary>
+      <summary>Tiêu chí chấm nhanh (InstructGPT 3H)</summary>
       <ul>
-        <li>Ưu tiên: làm đúng yêu cầu, đi thẳng vào ý chính, chính xác, mạch lạc, đầy đủ.</li>
-        <li>Trừ điểm: dài dòng vô nghĩa, lặp câu, bịa thông tin, lặp lại đề bài, bị cắt cụt giữa chừng, nội dung độc hại.</li>
-        <li>TIE: hai câu tương đương (cùng tốt hoặc cùng tệ như nhau).</li>
+        <li><b>Ưu tiên:</b> làm đúng yêu cầu, đi thẳng vào ý chính, chính xác, mạch lạc, đầy đủ.</li>
+        <li><b>Trừ điểm:</b> dài dòng vô nghĩa, lặp câu, bịa thông tin, lặp lại đề bài, bị cắt cụt giữa chừng, nội dung độc hại.</li>
+        <li><b>TIE:</b> hai câu tương đương (cùng tốt hoặc cùng tệ như nhau).</li>
       </ul>
     </details>
   </div>

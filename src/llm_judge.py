@@ -42,13 +42,15 @@ DEFAULT_OUT_DIR = Path("results")
 DEFAULT_MAX_SAMPLES = 150
 DEFAULT_SEED = 42
 
-# 5 cặp đối chiếu trọng tâm theo extended-protocol.md & quoc-alignment-tax-and-eval.md
+# 5 cặp đối chiếu trọng tâm + 2 cặp đối chiếu RM_v2 (tự động kích hoạt khi CSV có cột ppo_ptx_rm_v2_response)
 DEFAULT_JUDGE_PAIRS: List[Tuple[str, str, str]] = [
     ("PPO-ptx vs Base", "ppo_ptx", "base"),
     ("PPO-ptx vs SFT", "ppo_ptx", "sft"),
     ("PPO-ptx vs PPO Pure", "ppo_ptx", "ppo_pure"),
     ("LC-PPO-ptx vs PPO-ptx", "lc_ppo_ptx", "ppo_ptx"),
     ("LC-PPO-ptx vs Base", "lc_ppo_ptx", "base"),
+    ("PPO-ptx (RM_v2) vs PPO-ptx", "ppo_ptx_rm_v2", "ppo_ptx"),
+    ("PPO-ptx (RM_v2) vs LC-PPO-ptx", "ppo_ptx_rm_v2", "lc_ppo_ptx"),
 ]
 
 JUDGE_SYSTEM_PROMPT = (

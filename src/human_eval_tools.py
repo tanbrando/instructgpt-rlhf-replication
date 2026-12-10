@@ -35,6 +35,8 @@ DEFAULT_HUMAN_EVAL_PAIRS: List[Tuple[str, str, str]] = [
     ("PPO-ptx vs PPO Pure", "ppo_ptx", "ppo_pure"),
     ("LC-PPO-ptx vs PPO-ptx", "lc_ppo_ptx", "ppo_ptx"),
     ("LC-PPO-ptx vs Base", "lc_ppo_ptx", "base"),
+    ("PPO-ptx (RM_v2) vs PPO-ptx", "ppo_ptx_rm_v2", "ppo_ptx"),
+    ("PPO-ptx (RM_v2) vs LC-PPO-ptx", "ppo_ptx_rm_v2", "lc_ppo_ptx"),
 ]
 
 CANONICAL_LABELS: Tuple[str, str, str] = ("M1", "TIE", "M2")

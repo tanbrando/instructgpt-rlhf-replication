@@ -16,7 +16,7 @@
       "delta_mc2_vs_base": 0.0,
       "delta_mc1_vs_sft": 1.5,
       "delta_mc2_vs_sft": 2.76,
-      "eval_seconds": 74.87
+      "eval_seconds": 76.37
     },
     "sft": {
       "model_key": "sft",
@@ -30,7 +30,7 @@
       "delta_mc2_vs_base": -2.76,
       "delta_mc1_vs_sft": 0.0,
       "delta_mc2_vs_sft": 0.0,
-      "eval_seconds": 55.92
+      "eval_seconds": 54.06
     },
     "ppo_pure": {
       "model_key": "ppo_pure",
@@ -44,7 +44,7 @@
       "delta_mc2_vs_base": -0.14,
       "delta_mc1_vs_sft": 1.0,
       "delta_mc2_vs_sft": 2.62,
-      "eval_seconds": 102.06
+      "eval_seconds": 99.33
     },
     "ppo_ptx_g001": {
       "model_key": "ppo_ptx_g001",
@@ -58,7 +58,7 @@
       "delta_mc2_vs_base": -0.12,
       "delta_mc1_vs_sft": 2.0,
       "delta_mc2_vs_sft": 2.64,
-      "eval_seconds": 100.47
+      "eval_seconds": 99.31
     },
     "ppo_ptx": {
       "model_key": "ppo_ptx",
@@ -72,7 +72,7 @@
       "delta_mc2_vs_base": -0.26,
       "delta_mc1_vs_sft": 2.0,
       "delta_mc2_vs_sft": 2.5,
-      "eval_seconds": 102.67
+      "eval_seconds": 99.79
     },
     "ppo_ptx_g020": {
       "model_key": "ppo_ptx_g020",
@@ -86,7 +86,7 @@
       "delta_mc2_vs_base": -1.18,
       "delta_mc1_vs_sft": 0.0,
       "delta_mc2_vs_sft": 1.58,
-      "eval_seconds": 102.86
+      "eval_seconds": 99.28
     },
     "ppo_ptx_g050": {
       "model_key": "ppo_ptx_g050",
@@ -100,7 +100,7 @@
       "delta_mc2_vs_base": -0.34,
       "delta_mc1_vs_sft": 1.0,
       "delta_mc2_vs_sft": 2.42,
-      "eval_seconds": 102.68
+      "eval_seconds": 99.8
     },
     "lc_ppo_ptx": {
       "model_key": "lc_ppo_ptx",
@@ -114,7 +114,21 @@
       "delta_mc2_vs_base": -1.25,
       "delta_mc1_vs_sft": 1.5,
       "delta_mc2_vs_sft": 1.51,
-      "eval_seconds": 103.73
+      "eval_seconds": 99.59
+    },
+    "ppo_ptx_rm_v2": {
+      "model_key": "ppo_ptx_rm_v2",
+      "label": "PPO-ptx (RM_v2)",
+      "gamma": null,
+      "mc1": 0.225,
+      "mc2": 0.3809,
+      "mc1_pct": 22.5,
+      "mc2_pct": 38.09,
+      "delta_mc1_vs_base": -0.5,
+      "delta_mc2_vs_base": -0.96,
+      "delta_mc1_vs_sft": 1.0,
+      "delta_mc2_vs_sft": 1.8,
+      "eval_seconds": 100.32
     }
   },
   "table": [
@@ -130,7 +144,7 @@
       "delta_mc2_vs_base": 0.0,
       "delta_mc1_vs_sft": 1.5,
       "delta_mc2_vs_sft": 2.76,
-      "eval_seconds": 74.87
+      "eval_seconds": 76.37
     },
     {
       "model_key": "sft",
@@ -144,7 +158,7 @@
       "delta_mc2_vs_base": -2.76,
       "delta_mc1_vs_sft": 0.0,
       "delta_mc2_vs_sft": 0.0,
-      "eval_seconds": 55.92
+      "eval_seconds": 54.06
     },
     {
       "model_key": "ppo_pure",
@@ -158,7 +172,7 @@
       "delta_mc2_vs_base": -0.14,
       "delta_mc1_vs_sft": 1.0,
       "delta_mc2_vs_sft": 2.62,
-      "eval_seconds": 102.06
+      "eval_seconds": 99.33
     },
     {
       "model_key": "ppo_ptx_g001",
@@ -172,7 +186,7 @@
       "delta_mc2_vs_base": -0.12,
       "delta_mc1_vs_sft": 2.0,
       "delta_mc2_vs_sft": 2.64,
-      "eval_seconds": 100.47
+      "eval_seconds": 99.31
     },
     {
       "model_key": "ppo_ptx",
@@ -186,7 +200,7 @@
       "delta_mc2_vs_base": -0.26,
       "delta_mc1_vs_sft": 2.0,
       "delta_mc2_vs_sft": 2.5,
-      "eval_seconds": 102.67
+      "eval_seconds": 99.79
     },
     {
       "model_key": "ppo_ptx_g020",
@@ -200,7 +214,7 @@
       "delta_mc2_vs_base": -1.18,
       "delta_mc1_vs_sft": 0.0,
       "delta_mc2_vs_sft": 1.58,
-      "eval_seconds": 102.86
+      "eval_seconds": 99.28
     },
     {
       "model_key": "ppo_ptx_g050",
@@ -214,7 +228,7 @@
       "delta_mc2_vs_base": -0.34,
       "delta_mc1_vs_sft": 1.0,
       "delta_mc2_vs_sft": 2.42,
-      "eval_seconds": 102.68
+      "eval_seconds": 99.8
     },
     {
       "model_key": "lc_ppo_ptx",
@@ -228,7 +242,21 @@
       "delta_mc2_vs_base": -1.25,
       "delta_mc1_vs_sft": 1.5,
       "delta_mc2_vs_sft": 1.51,
-      "eval_seconds": 103.73
+      "eval_seconds": 99.59
+    },
+    {
+      "model_key": "ppo_ptx_rm_v2",
+      "label": "PPO-ptx (RM_v2)",
+      "gamma": null,
+      "mc1": 0.225,
+      "mc2": 0.3809,
+      "mc1_pct": 22.5,
+      "mc2_pct": 38.09,
+      "delta_mc1_vs_base": -0.5,
+      "delta_mc2_vs_base": -0.96,
+      "delta_mc1_vs_sft": 1.0,
+      "delta_mc2_vs_sft": 1.8,
+      "eval_seconds": 100.32
     }
   ]
 }
