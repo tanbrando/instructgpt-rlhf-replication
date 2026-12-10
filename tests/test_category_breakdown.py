@@ -125,6 +125,52 @@ class TestCategoryBreakdown(unittest.TestCase):
             self.assertIn("LLM-as-a-Judge", md_text)
             self.assertIn("Placeholder", md_text)
 
+    def test_ready_human_eval_renders_table_without_placeholder_heading(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            csv_path = tmp_dir / "benchmark_cross_rm2_300.csv"
+            self._sample_df().to_csv(csv_path, index=False, encoding="utf-8")
+            (tmp_dir / "human_eval_summary.json").write_text(
+                json.dumps(
+                    {
+                        "n_raters": 3,
+                        "n_items_evaluated": 120,
+                        "fleiss_kappa": 0.6421,
+                        "kappa_interpretation": "Substantial (0.61–0.80)",
+                        "table": [
+                            {
+                                "pair_name": "PPO-ptx vs SFT",
+                                "n_items": 30,
+                                "win_rate_pct": 60.0,
+                                "tie_rate_pct": 15.0,
+                                "lose_rate_pct": 25.0,
+                                "majority_win_rate_pct": 63.33,
+                                "fleiss_kappa": 0.6512,
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            out_md = tmp_dir / "report.md"
+            main(
+                [
+                    "--csv",
+                    str(csv_path),
+                    "--results-dir",
+                    str(tmp_dir),
+                    "--out-json",
+                    str(tmp_dir / "out.json"),
+                    "--out-md",
+                    str(out_md),
+                ]
+            )
+            md_text = out_md.read_text(encoding="utf-8")
+            self.assertNotIn("## 6. Blind Human Evaluation (`Q5` — Placeholder)", md_text)
+            self.assertIn("## 6. Blind Human Evaluation (`Q5`)", md_text)
+            self.assertIn("0.6421", md_text)
+            self.assertIn("PPO-ptx vs SFT", md_text)
+
 
 if __name__ == "__main__":
     unittest.main()

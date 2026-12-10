@@ -343,9 +343,9 @@ def export_category_breakdown_report_md(payload: Dict[str, Any], output_path: Pa
     else:
         lines.append(f"> {llm.get('note', 'Chưa có dữ liệu LLM-as-a-Judge.')}")
 
-    lines.extend(["", "## 6. Blind Human Evaluation (`Q5` — Placeholder)", ""])
     he = ctx["human_eval"]
     if he["status"] == "ready" and he["table"]:
+        lines.extend(["", "## 6. Blind Human Evaluation (`Q5`)", ""])
         lines.append(
             f"- **Số người chấm:** `{he.get('n_raters')}` | **Số mục:** `{he.get('n_items_evaluated')}` | "
             f"**Overall Fleiss' $\\kappa$:** `{he.get('fleiss_kappa')}` ({he.get('kappa_interpretation')})"
@@ -360,6 +360,7 @@ def export_category_breakdown_report_md(payload: Dict[str, Any], output_path: Pa
                 f"{row['majority_win_rate_pct']:.2f}% | {row['fleiss_kappa']:.4f} |"
             )
     else:
+        lines.extend(["", "## 6. Blind Human Evaluation (`Q5` — Placeholder)", ""])
         lines.append(f"> *[Placeholder — Đang chờ kết quả]* {he.get('note', '')}")
         lines.append("")
         lines.append("| Cặp đối đầu | Items | M1 Win (%) | Tie (%) | M2 Win (%) | Fleiss' $\\kappa$ |")

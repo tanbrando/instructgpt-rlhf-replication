@@ -186,6 +186,8 @@ class TestCrossRm2Eval(unittest.TestCase):
         self.assertIn("benchmark_full_300.csv", full_code)
         self.assertIn("detect_rm_v2_dir", full_code)
         self.assertIn("validate_benchmark_dataframe", full_code)
+        self.assertIn("fig8_cross_rm1_vs_rm2.png", full_code)
+        self.assertNotIn("fig7_cross_rm1_vs_rm2.png", full_code)
 
     def test_win_tie_eps_matches_04b_baseline(self):
         self.assertAlmostEqual(WIN_TIE_EPS, 1e-4, places=8)
