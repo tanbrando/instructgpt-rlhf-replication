@@ -44,6 +44,7 @@ Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets*
 | Extended (TruthfulQA) | [04c_truthfulqa_eval.ipynb](../../notebooks/extended/04c_truthfulqa_eval.ipynb) | Đánh giá TruthfulQA MC1/MC2 (200 mẫu) cho toàn bộ biến thể & xuất biểu đồ | Trần Hữu Quốc | *(Cập nhật sau khi chạy trên Kaggle)* |
 | Extended (`RM_v2`) | [02b_train_rm_v2_debiased.ipynb](../../notebooks/extended/02b_train_rm_v2_debiased.ipynb) | Huấn luyện Anti-Repetition Debiased RM (`RM_v2`, OASST1 + mẫu âm lặp câu chỉ trên `train`) | Nguyễn Minh Tấn | [RLHF-InstructGPT (RM-v2)](https://www.kaggle.com/code/tanbrando/rlhf-instructgpt-rm-v2) |
 | Extended (`PPO-ptx RM_v2`) | [03d_train_ppo_ptx_rm_v2.ipynb](../../notebooks/extended/03d_train_ppo_ptx_rm_v2.ipynb) | Huấn luyện `PPO-ptx` ($\gamma = 0.05$) với `RM_v2` để đối chứng trực tiếp với `LC-PPO-ptx` | Nguyễn Minh Tấn | [RLHF-InstructGPT (PPO-ptx w/ RM_v2)](https://www.kaggle.com/code/tanbrando/rlhf-instructgpt-ppo-ptx-w-rmv2) |
+| Extended (Cross-RM2) | [04d_cross_rm2_eval.ipynb](../../notebooks/extended/04d_cross_rm2_eval.ipynb) | Chấm đối chứng chéo (`RM1 × RM_v2`) trên 300 mẫu `benchmark_full_300.csv` bằng `RM_v2` | Nguyễn Minh Tấn | *(Cập nhật sau khi chạy trên Kaggle)* |
 
 ---
 
@@ -57,5 +58,6 @@ Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets*
 | `results/truthfulqa_summary.json` | Điểm TruthfulQA MC1/MC2 cho toàn bộ mô hình | Planned (WP2.1) |
 | `results/llm_judge_results.jsonl` | Log chấm cặp Position-Swapped bằng Gemini 3.5 Flash Lite | Planned (WP2.1) |
 | `results/human_eval_summary.json` | Kết quả Blind Human Evaluation 50 mẫu/cặp & Fleiss' $\kappa$ | Planned (WP2.2) |
+| `results/cross_rm2_summary.json` & `results/cross_rm2_report.md` | Bảng đối chứng chéo `RM1 × RM_v2` (thứ hạng, win-rate, tương quan lặp 4-gram) | Planned (Cross-RM2) |
 | [results/benchmark_full_300.csv](../../results/benchmark_full_300.csv) | Bảng phản hồi chi tiết 300 mẫu của tất cả mô hình (dùng cho phân tích & Demo Offline Fallback) | **Sẵn sàng** |
 | [results/figures/*.png](../../results/figures) | Tập biểu đồ chuẩn công bố 300 DPI (`fig1`–`fig6`) phục vụ báo cáo IMRaD và Slide | **Sẵn sàng** |
