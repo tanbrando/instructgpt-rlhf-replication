@@ -440,7 +440,7 @@ body {
 
 .field-label {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.92rem;
   color: var(--moss-ink-secondary);
   margin-bottom: 5px;
 }
@@ -490,7 +490,7 @@ body {
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  font-size: 0.76rem;
+  font-size: 0.9rem;
   color: var(--moss-ink-secondary);
 }
 
@@ -505,17 +505,17 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
   background: var(--surface-cream);
   border: none;
-  font-size: 0.74rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--moss-ink);
 }
 
 .matched-note {
-  font-size: 0.76rem;
+  font-size: 0.9rem;
   color: var(--moss-ink-secondary);
 }
 
@@ -703,19 +703,19 @@ body {
 
 .arc-item-stat {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.82rem;
   color: var(--moss-ink-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .arc-item-badge {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   border: none;
   background: rgba(237, 234, 224, 0.78);
   color: var(--moss-ink);
-  font-size: 0.7rem;
+  font-size: 0.84rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -731,7 +731,7 @@ body {
 .arc-scroll-hint {
   margin-top: 12px;
   text-align: right;
-  font-size: 0.72rem;
+  font-size: 0.86rem;
   color: var(--moss-ink-secondary);
 }
 
@@ -909,12 +909,12 @@ body {
 }
 
 .avatar-badge {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: var(--moss-sand);
   color: var(--moss-ink);
-  font-size: 0.7rem;
+  font-size: 0.84rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -934,7 +934,7 @@ body {
 }
 
 .resp-sub {
-  font-size: 0.76rem;
+  font-size: 0.9rem;
   color: var(--moss-ink-secondary);
 }
 
@@ -950,9 +950,9 @@ body {
   background: var(--surface-sand-soft);
   color: var(--moss-ink-secondary);
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 5px 12px;
   cursor: pointer;
 }
 
@@ -974,9 +974,9 @@ body {
 
 .metric-pill {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
   font-variant-numeric: tabular-nums;
 }
@@ -1778,7 +1778,7 @@ code {
 
 .svg-axis-label {
   fill: var(--moss-ink-secondary);
-  font-size: 9.5px;
+  font-size: 11.5px;
   font-weight: 500;
 }
 
@@ -1796,7 +1796,7 @@ code {
 
 .svg-point-label {
   fill: var(--moss-ink);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
 }
 
@@ -1812,7 +1812,7 @@ code {
   border-radius: var(--radius-md);
   background: rgba(15, 81, 50, 0.94);
   color: var(--calm-ivory);
-  font-size: 0.76rem;
+  font-size: 0.9rem;
   box-shadow: 0 8px 20px rgba(15, 81, 50, 0.25);
   white-space: nowrap;
 }
@@ -1865,7 +1865,7 @@ code {
 }
 
 .dual-bar-num {
-  font-size: 0.74rem;
+  font-size: 0.88rem;
   color: var(--moss-ink-secondary);
   font-variant-numeric: tabular-nums;
 }
@@ -1878,13 +1878,13 @@ code {
 
 .win-rate-row {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
+  grid-template-columns: 175px minmax(0, 1fr);
   align-items: center;
   gap: 10px;
 }
 
 .win-rate-pair {
-  font-size: 0.74rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--moss-ink);
   white-space: nowrap;
@@ -1898,7 +1898,7 @@ code {
 
 .win-rate-bar {
   display: flex;
-  height: 18px;
+  height: 20px;
   border-radius: var(--radius-pill);
   overflow: hidden;
   background: rgba(214, 211, 200, 0.45);
@@ -1908,7 +1908,7 @@ code {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.68rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: #ffffff;
   white-space: nowrap;
@@ -2458,10 +2458,28 @@ html[data-theme="dark"] {
 
 :root[data-theme="dark"] .text-input,
 :root[data-theme="dark"] .select-input,
+:root[data-theme="dark"] .composer-textarea,
 :root[data-theme="dark"] .prompt-textarea,
 :root[data-theme="dark"] .context-textarea {
-  background: rgba(18, 27, 38, 0.86);
-  color: var(--moss-ink);
+  background: rgba(12, 19, 28, 0.88);
+  color: #eef4f8;
+}
+
+:root[data-theme="dark"] .composer-textarea:focus,
+:root[data-theme="dark"] .text-input:focus,
+:root[data-theme="dark"] .select-input:focus {
+  background: rgba(16, 25, 36, 0.96);
+  box-shadow: 0 0 0 3px rgba(103, 197, 165, 0.28);
+}
+
+:root[data-theme="dark"] .composer-textarea::placeholder,
+:root[data-theme="dark"] .text-input::placeholder {
+  color: #8fa5b8;
+}
+
+:root[data-theme="dark"] .arc-item-badge {
+  background: rgba(30, 42, 56, 0.88);
+  color: #eef4f8;
 }
 
 :root[data-theme="dark"] .win-filter-chip {
