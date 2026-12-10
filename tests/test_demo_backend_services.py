@@ -289,9 +289,9 @@ class TestInferenceAndMetricsServices(unittest.TestCase):
         self.assertTrue(all(f.url.startswith("/api/v1/figures/") for f in overview.figures))
         self.assertIn("ppo_ptx", overview.repetition_4gram_pct)
         self.assertIsNotNone(overview.repetition_4gram_pct["ppo_ptx"])
-        self.assertFalse(overview.truthfulqa.available)
-        self.assertFalse(overview.llm_judge.available)
-        self.assertFalse(overview.human_eval.available)
+        self.assertEqual(overview.truthfulqa.available, settings.truthfulqa_json_path.exists())
+        self.assertEqual(overview.llm_judge.available, settings.llm_judge_jsonl_path.exists())
+        self.assertEqual(overview.human_eval.available, settings.human_eval_json_path.exists())
 
         # Auto-detect when optional truthfulqa_summary.json exists
         with tempfile.TemporaryDirectory() as tmp:
