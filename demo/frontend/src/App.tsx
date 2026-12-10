@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { fetchConfig, fetchSampleById, postCompare } from "./api/client";
 import { ArcSpotlightView } from "./components/ArcSpotlightView";
 import { BenchmarkExplorer } from "./components/BenchmarkExplorer";
-import { FloatingDock, type StudioTab } from "./components/FloatingDock";
+import { FloatingDock, type StudioTab, type StudioTheme } from "./components/FloatingDock";
 import { MetricsDashboard } from "./components/MetricsDashboard";
 import { PromptComposer, type ResultLayoutMode } from "./components/PromptComposer";
 import { PromptMetricsModal } from "./components/PromptMetricsModal";
@@ -14,6 +14,13 @@ type ViewStage = "prompt" | "results";
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<StudioTab>("compare");
+  const [theme, setTheme] = useState<StudioTheme>(() => {
+    try {
+      return window.localStorage.getItem("instructgpt-theme") === "dark" ? "dark" : "light";
+    } catch {
+      return "light";
+    }
+  });
   const [viewStage, setViewStage] = useState<ViewStage>("prompt");
   const [resultLayout, setResultLayout] = useState<ResultLayoutMode>("arc");
   const [sampleDrawerOpen, setSampleDrawerOpen] = useState(false);
@@ -45,6 +52,15 @@ export const App: React.FC = () => {
       // Handled gracefully if backend is still unavailable
     }
   };
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem("instructgpt-theme", theme);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  }, [theme]);
 
   useEffect(() => {
     let active = true;
@@ -319,6 +335,8 @@ export const App: React.FC = () => {
         activeTab={activeTab}
         onSelectTab={setActiveTab}
         modalConfigured={Boolean(config?.modal_configured)}
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
       />
     </div>
   );

@@ -43,4 +43,24 @@ describe("FloatingDock", () => {
     expect(onSelect).toHaveBeenCalledWith("metrics");
     expect(compareBtn).toBeInTheDocument();
   });
+
+  it("renders icon-based theme toggle button when onToggleTheme is provided", async () => {
+    const onSelect = vi.fn();
+    const onToggleTheme = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <FloatingDock
+        activeTab="compare"
+        onSelectTab={onSelect}
+        modalConfigured={false}
+        theme="light"
+        onToggleTheme={onToggleTheme}
+      />
+    );
+
+    const toggleBtn = screen.getByRole("button", { name: /Chuyển sang chế độ tối/i });
+    expect(toggleBtn).toHaveAttribute("aria-pressed", "false");
+    await user.click(toggleBtn);
+    expect(onToggleTheme).toHaveBeenCalledTimes(1);
+  });
 });

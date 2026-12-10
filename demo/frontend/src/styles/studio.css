@@ -2332,3 +2332,192 @@ code {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Floating Dock Theme Switch Button & Dark Mode (Midnight Starlight Kit)
+   ========================================================================== */
+.dock-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--surface-sand-soft);
+  color: var(--moss-ink);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.dock-theme-btn:hover {
+  background: var(--moss-primary);
+  color: var(--moss-cream);
+  transform: scale(1.06);
+}
+
+:root[data-theme="dark"] {
+  /* Midnight Starlight / Slate-Teal Palette (same borderless CALM/SYSTEM kit) */
+  --calm-forest: #67c5a5;
+  --calm-forest-hover: #82d6b9;
+  --calm-mint: #1d3d3b;
+  --calm-ivory: #0d131a;
+  --calm-stone: #1e2936;
+  --moss-ink: #eef4f8;
+  --moss-ink-secondary: #b0c0ce;
+  --moss-ink-muted: #7f92a3;
+
+  --moss-primary: var(--calm-forest);
+  --moss-primary-hover: var(--calm-forest-hover);
+  --moss-sage: var(--calm-mint);
+  --moss-sand: var(--calm-stone);
+  --moss-cream: #0d131a;
+
+  /* Translucent Obsidian / Midnight Glass Surfaces */
+  --surface-cream: rgba(15, 22, 30, 0.78);
+  --surface-cream-strong: rgba(18, 26, 36, 0.92);
+  --surface-sage-soft: rgba(29, 61, 59, 0.62);
+  --surface-sage-active: rgba(42, 92, 86, 0.86);
+  --surface-sand-soft: rgba(30, 42, 56, 0.78);
+  --surface-option-idle: rgba(18, 26, 36, 0.56);
+  --surface-option-hover: rgba(30, 44, 58, 0.82);
+  --surface-option-active: rgba(40, 88, 82, 0.86);
+
+  /* High-Contrast Dark Metric Pills */
+  --pill-rm-bg: #2a856b;
+  --pill-rm-text: #f3fbf8;
+  --ok-bg: rgba(42, 133, 107, 0.34);
+  --ok-text: #8ce5c7;
+  --warn-bg: rgba(217, 165, 58, 0.28);
+  --warn-text: #f8d889;
+  --err-bg: rgba(155, 45, 40, 0.38);
+  --err-text: #ffb4ab;
+
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow-float: 0 18px 46px rgba(0, 0, 0, 0.56);
+}
+
+:root[data-theme="dark"] body,
+html[data-theme="dark"] {
+  background-color: #070a0f;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(7, 10, 15, 0.16) 0%,
+      rgba(9, 13, 20, 0.34) 55%,
+      rgba(10, 15, 24, 0.52) 100%
+    ),
+    url("/bg-night.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+}
+
+:root[data-theme="dark"] .dock-edge-hint::after {
+  background: rgba(238, 244, 248, 0.34);
+}
+
+:root[data-theme="dark"] .dock-tab-btn.active,
+:root[data-theme="dark"] .primary-btn,
+:root[data-theme="dark"] .ref-float-btn.is-active-ref,
+:root[data-theme="dark"] .win-filter-chip.is-active,
+:root[data-theme="dark"] .secondary-btn.is-active-ref {
+  background: #2e8b72;
+  color: #f4fbf8;
+}
+
+:root[data-theme="dark"] .primary-btn:hover,
+:root[data-theme="dark"] .dock-theme-btn:hover {
+  background: #3aa386;
+  color: #f4fbf8;
+}
+
+:root[data-theme="dark"] .interactive-chart-card,
+:root[data-theme="dark"] .grouped-col-chart,
+:root[data-theme="dark"] .grouped-legend,
+:root[data-theme="dark"] .bar-chart-row,
+:root[data-theme="dark"] .metrics-page-dots {
+  background: rgba(15, 22, 30, 0.82);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-theme="dark"] .reference-box {
+  background: rgba(26, 58, 56, 0.72);
+}
+
+:root[data-theme="dark"] .ref-float-btn {
+  background: rgba(18, 26, 36, 0.9);
+  color: #8ce5c7;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme="dark"] .ref-float-btn:hover {
+  background: rgba(28, 40, 54, 0.96);
+}
+
+:root[data-theme="dark"] .text-input,
+:root[data-theme="dark"] .select-input,
+:root[data-theme="dark"] .prompt-textarea,
+:root[data-theme="dark"] .context-textarea {
+  background: rgba(18, 27, 38, 0.86);
+  color: var(--moss-ink);
+}
+
+:root[data-theme="dark"] .win-filter-chip {
+  background: rgba(30, 42, 56, 0.82);
+  color: var(--moss-ink-secondary);
+}
+
+:root[data-theme="dark"] .win-filter-chip:hover {
+  background: rgba(42, 82, 78, 0.72);
+  color: var(--moss-ink);
+}
+
+:root[data-theme="dark"] .grouped-detail-bar {
+  background: rgba(29, 61, 59, 0.58);
+  color: #8ce5c7;
+}
+
+:root[data-theme="dark"] .rep-highlight {
+  background: rgba(217, 165, 58, 0.36);
+  color: #fef3d2;
+}
+
+:root[data-theme="dark"] .svg-axis-line {
+  stroke: rgba(238, 244, 248, 0.28);
+}
+
+:root[data-theme="dark"] .svg-ppl-tag {
+  fill: #ff8a80;
+}
+
+:root[data-theme="dark"] .win-parity-line {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(238, 244, 248, 0.72) 0 3px,
+    transparent 3px 6px
+  );
+}
+
+:root[data-theme="dark"] .metrics-page-dot {
+  background: rgba(140, 229, 199, 0.32);
+}
+
+:root[data-theme="dark"] .metrics-page-dot.is-active {
+  background: #67c5a5;
+}
+
+:root[data-theme="dark"] .data-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+:root[data-theme="dark"] .data-table thead th {
+  background: rgba(29, 61, 59, 0.55);
+  color: #ccebe0;
+}
+
+:root[data-theme="dark"] .chart-hover-tooltip {
+  background: rgba(22, 48, 46, 0.96);
+  color: #eef4f8;
+}
