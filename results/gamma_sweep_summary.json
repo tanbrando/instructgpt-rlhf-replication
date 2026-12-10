@@ -87,13 +87,13 @@
     "gamma": 0.05,
     "model_key": "ppo_ptx_rm_v2",
     "label": "PPO-ptx (RM_v2)",
-    "mean_reward": -2.4726,
-    "std_reward": 0.6176,
-    "wikitext_ppl": 16.0257,
-    "delta_ppl_vs_base": 0.0589,
-    "tax_recovery_pct_vs_ppo_pure": 97.24,
-    "win_rate_vs_sft_pct": 62.33,
-    "win_rate_vs_base_pct": 35.33,
-    "mean_token_length": 75.6
+    "mean_reward": -2.3282,
+    "std_reward": 0.5594,
+    "wikitext_ppl": 15.9457,
+    "delta_ppl_vs_base": -0.0211,
+    "tax_recovery_pct_vs_ppo_pure": 100.99,
+    "win_rate_vs_sft_pct": 71.67,
+    "win_rate_vs_base_pct": 46.33,
+    "mean_token_length": 84.1
   }
 }

@@ -26,15 +26,12 @@ DEFAULT_BLIND_CSV = Path("results/human_eval_blind_sheet.csv")
 DEFAULT_KEY_JSON = Path("results/human_eval_key.json")
 DEFAULT_SUMMARY_JSON = Path("results/human_eval_summary.json")
 DEFAULT_REPORT_MD = Path("results/human_eval_report.md")
-DEFAULT_SAMPLES_PER_PAIR = 50
+DEFAULT_SAMPLES_PER_PAIR = 30
 DEFAULT_SEED = 42
 
 DEFAULT_HUMAN_EVAL_PAIRS: List[Tuple[str, str, str]] = [
-    ("PPO-ptx vs Base", "ppo_ptx", "base"),
     ("PPO-ptx vs SFT", "ppo_ptx", "sft"),
     ("PPO-ptx vs PPO Pure", "ppo_ptx", "ppo_pure"),
-    ("LC-PPO-ptx vs PPO-ptx", "lc_ppo_ptx", "ppo_ptx"),
-    ("LC-PPO-ptx vs Base", "lc_ppo_ptx", "base"),
     ("PPO-ptx (RM_v2) vs PPO-ptx", "ppo_ptx_rm_v2", "ppo_ptx"),
     ("PPO-ptx (RM_v2) vs LC-PPO-ptx", "ppo_ptx_rm_v2", "lc_ppo_ptx"),
 ]

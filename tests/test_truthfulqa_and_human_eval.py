@@ -111,6 +111,7 @@ class TestBlindHumanEval(unittest.TestCase):
             "ppo_pure_response": [f"RESP_GAMMA_{i}" for i in range(10)],
             "ppo_ptx_response": [f"RESP_DELTA_{i}" for i in range(10)],
             "lc_ppo_ptx_response": [f"RESP_EPSILON_{i}" for i in range(10)],
+            "ppo_ptx_rm_v2_response": [f"RESP_ZETA_{i}" for i in range(10)],
         })
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -125,9 +126,9 @@ class TestBlindHumanEval(unittest.TestCase):
                 seed=42,
             )
 
-            self.assertEqual(payload["total_items"], 30)  # 5 pairs * 6 samples
+            self.assertEqual(payload["total_items"], 24)  # 4 pairs * 6 samples
             csv_text = out_csv.read_text(encoding="utf-8-sig").lower()
-            for forbidden in ("ppo_ptx", "ppo_pure", "lc_ppo_ptx", "ppo-ptx", "sft", "base"):
+            for forbidden in ("ppo_ptx", "ppo_pure", "lc_ppo_ptx", "ppo_ptx_rm_v2", "rm_v2", "ppo-ptx", "sft", "base"):
                 self.assertNotIn(forbidden, csv_text, f"Rò rỉ tên mô hình {forbidden!r} trong CSV chấm mù!")
 
             # Kiểm tra cân bằng 50/50 trong từng cặp

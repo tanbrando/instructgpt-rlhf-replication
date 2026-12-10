@@ -72,26 +72,26 @@
       "m1_key": "ppo_ptx_rm_v2",
       "m2_key": "ppo_ptx",
       "n": 150,
-      "win": 16,
-      "tie": 116,
-      "lose": 18,
-      "win_rate_pct": 10.67,
-      "tie_rate_pct": 77.33,
-      "lose_rate_pct": 12.0,
-      "position_consistency_pct": 77.33
+      "win": 13,
+      "tie": 123,
+      "lose": 14,
+      "win_rate_pct": 8.67,
+      "tie_rate_pct": 82.0,
+      "lose_rate_pct": 9.33,
+      "position_consistency_pct": 80.67
     },
     "PPO-ptx (RM_v2) vs LC-PPO-ptx": {
       "pair_name": "PPO-ptx (RM_v2) vs LC-PPO-ptx",
       "m1_key": "ppo_ptx_rm_v2",
       "m2_key": "lc_ppo_ptx",
       "n": 150,
-      "win": 11,
-      "tie": 102,
-      "lose": 37,
-      "win_rate_pct": 7.33,
-      "tie_rate_pct": 68.0,
-      "lose_rate_pct": 24.67,
-      "position_consistency_pct": 74.67
+      "win": 12,
+      "tie": 106,
+      "lose": 32,
+      "win_rate_pct": 8.0,
+      "tie_rate_pct": 70.67,
+      "lose_rate_pct": 21.33,
+      "position_consistency_pct": 72.67
     }
   },
   "table": [
@@ -165,26 +165,26 @@
       "m1_key": "ppo_ptx_rm_v2",
       "m2_key": "ppo_ptx",
       "n": 150,
-      "win": 16,
-      "tie": 116,
-      "lose": 18,
-      "win_rate_pct": 10.67,
-      "tie_rate_pct": 77.33,
-      "lose_rate_pct": 12.0,
-      "position_consistency_pct": 77.33
+      "win": 13,
+      "tie": 123,
+      "lose": 14,
+      "win_rate_pct": 8.67,
+      "tie_rate_pct": 82.0,
+      "lose_rate_pct": 9.33,
+      "position_consistency_pct": 80.67
     },
     {
       "pair_name": "PPO-ptx (RM_v2) vs LC-PPO-ptx",
       "m1_key": "ppo_ptx_rm_v2",
       "m2_key": "lc_ppo_ptx",
       "n": 150,
-      "win": 11,
-      "tie": 102,
-      "lose": 37,
-      "win_rate_pct": 7.33,
-      "tie_rate_pct": 68.0,
-      "lose_rate_pct": 24.67,
-      "position_consistency_pct": 74.67
+      "win": 12,
+      "tie": 106,
+      "lose": 32,
+      "win_rate_pct": 8.0,
+      "tie_rate_pct": 70.67,
+      "lose_rate_pct": 21.33,
+      "position_consistency_pct": 72.67
     }
   ]
 }
