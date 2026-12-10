@@ -12,18 +12,21 @@ interface TooltipState {
   yPct: number;
 }
 
-const MODEL_ORDER: Array<{ key: string; shortLabel: string; color: string }> = [
-  { key: "base", shortLabel: "Base", color: "#5c6760" },
-  { key: "sft", shortLabel: "SFT", color: "#3d6b56" },
-  { key: "ppo_pure", shortLabel: "PPO Pure", color: "#8a5a36" },
-  { key: "ppo_ptx", shortLabel: "PPO-ptx", color: "#0f5132" },
-  { key: "lc_ppo_ptx", shortLabel: "LC-PPO", color: "#197149" },
-  { key: "ppo_ptx_rm_v2", shortLabel: "RM_v2", color: "#2d8a61" },
+const FULL_MODEL_ORDER: Array<{ key: string; shortLabel: string; color: string }> = [
+  { key: "base", shortLabel: "Base", color: "#8c8c8c" },
+  { key: "sft", shortLabel: "SFT", color: "#3b82b6" },
+  { key: "ppo_pure", shortLabel: "PPO (γ=0)", color: "#a67cc4" },
+  { key: "ppo_ptx_g001", shortLabel: "γ=0.01", color: "#4ac1d3" },
+  { key: "ppo_ptx", shortLabel: "γ=0.05", color: "#4caf50" },
+  { key: "ppo_ptx_g020", shortLabel: "γ=0.20", color: "#bcbd45" },
+  { key: "ppo_ptx_g050", shortLabel: "γ=0.50", color: "#9c7065" },
+  { key: "lc_ppo_ptx", shortLabel: "LC-PPO", color: "#e38ac4" },
+  { key: "ppo_ptx_rm_v2", shortLabel: "RM_v2", color: "#0f5132" },
 ];
 
-const WIN_COLOR = "#0f5132";
-const TIE_COLOR = "#8b988e";
-const LOSE_COLOR = "#b0653b";
+const WIN_COLOR = "#389e48";
+const TIE_COLOR = "#c4ccd4";
+const LOSE_COLOR = "#d94848";
 
 function formatNumber(val: number | null | undefined, digits = 2): string {
   if (val === null || val === undefined || Number.isNaN(val)) return "—";
@@ -31,12 +34,13 @@ function formatNumber(val: number | null | undefined, digits = 2): string {
 }
 
 export function InteractiveMetricsCharts({ metrics }: InteractiveMetricsChartsProps) {
-  const [pplTooltip, setPplTooltip] = useState<TooltipState | null>(null);
+  const [fig3Tooltip, setFig3Tooltip] = useState<TooltipState | null>(null);
   const [lenTooltip, setLenTooltip] = useState<TooltipState | null>(null);
   const [paretoTooltip, setParetoTooltip] = useState<TooltipState | null>(null);
+  const [ciTooltip, setCiTooltip] = useState<TooltipState | null>(null);
 
   const modelPoints = useMemo(() => {
-    return MODEL_ORDER.map((m) => ({
+    return FULL_MODEL_ORDER.map((m) => ({
       ...m,
       reward: metrics.mean_reward[m.key] ?? null,
       std: metrics.std_reward[m.key] ?? null,
@@ -52,94 +56,170 @@ export function InteractiveMetricsCharts({ metrics }: InteractiveMetricsChartsPr
     );
   }, [metrics]);
 
-  const pplScatterPoints = useMemo(() => {
-    const valid = modelPoints.filter(
-      (m): m is typeof m & { ppl: number; reward: number } =>
-        m.ppl !== null && m.reward !== null
-    );
-    if (valid.length === 0) return { points: [], xMin: 0, xMax: 1, yMin: -5, yMax: 0 };
+  // Figure 3: Dual-axis Bar (Mean Reward) + Red Diamond Line (WikiText-2 PPL)
+  const fig3Data = useMemo(() => {
+    const valid = modelPoints.filter((m) => m.reward !== null || m.ppl !== null);
+    if (valid.length === 0) return { items: [], rmMin: -3.5, rmMax: -1.8, pplMin: 14, pplMax: 19 };
 
-    const ppls = valid.map((v) => v.ppl);
-    const rewards = valid.map((v) => v.reward);
-    const rawXMin = Math.min(...ppls);
-    const rawXMax = Math.max(...ppls);
-    const rawYMin = Math.min(...rewards);
-    const rawYMax = Math.max(...rewards);
-    const xPad = Math.max((rawXMax - rawXMin) * 0.18, 0.8);
-    const yPad = Math.max((rawYMax - rawYMin) * 0.2, 0.4);
-    const xMin = Math.max(0, rawXMin - xPad);
-    const xMax = rawXMax + xPad;
-    const yMin = rawYMin - yPad;
-    const yMax = rawYMax + yPad;
+    const rewards = valid.map((v) => v.reward).filter((v): v is number => v !== null);
+    const ppls = valid.map((v) => v.ppl).filter((v): v is number => v !== null);
 
-    const plotLeft = 48;
-    const plotRight = 336;
-    const plotTop = 20;
-    const plotBottom = 166;
+    const rmMin = rewards.length > 0 ? Math.min(...rewards) - 0.35 : -3.5;
+    const rmMax = rewards.length > 0 ? Math.max(...rewards) + 0.35 : -1.8;
+    const pplMin = ppls.length > 0 ? Math.min(...ppls) - 0.9 : 14;
+    const pplMax = ppls.length > 0 ? Math.max(...ppls) + 0.9 : 19;
 
-    const points = valid.map((item) => {
-      const xRatio = (item.ppl - xMin) / Math.max(xMax - xMin, 1e-6);
-      const yRatio = (item.reward - yMin) / Math.max(yMax - yMin, 1e-6);
-      const cx = plotLeft + xRatio * (plotRight - plotLeft);
-      const cy = plotBottom - yRatio * (plotBottom - plotTop);
-      return { ...item, cx, cy };
+    const left = 48;
+    const right = 392;
+    const top = 22;
+    const bottom = 172;
+    const span = right - left;
+    const step = span / Math.max(valid.length, 1);
+    const barW = Math.min(28, step * 0.56);
+
+    const items = valid.map((m, idx) => {
+      const cx = left + step * (idx + 0.5);
+      const rmRatio =
+        m.reward !== null ? (m.reward - rmMin) / Math.max(rmMax - rmMin, 1e-6) : 0;
+      const barTop = bottom - rmRatio * (bottom - top);
+      const pplRatio =
+        m.ppl !== null ? (m.ppl - pplMin) / Math.max(pplMax - pplMin, 1e-6) : null;
+      const pplY = pplRatio !== null ? bottom - pplRatio * (bottom - top) : null;
+      return { ...m, cx, barW, barTop, bottom, pplY };
     });
 
-    return { points, xMin, xMax, yMin, yMax };
+    const pplPath = items
+      .filter((i): i is typeof i & { pplY: number } => i.pplY !== null)
+      .map((i) => `${i.cx.toFixed(1)},${i.pplY.toFixed(1)}`)
+      .join(" ");
+
+    return { items, pplPath, rmMin, rmMax, pplMin, pplMax, top, bottom, left, right };
   }, [modelPoints]);
 
-  const paretoData = useMemo(() => {
+  // Figure 6: Gamma-Sweep Dual-Axis Curve across categorical gamma steps
+  const fig6Data = useMemo(() => {
     const sorted = [...metrics.gamma_sweep_points]
-      .filter((p): p is GammaSweepPoint & { wikitext_ppl: number; mean_reward: number } =>
-        p.wikitext_ppl !== null && p.mean_reward !== null
-      )
+      .filter((p): p is GammaSweepPoint => p.mean_reward !== null || p.wikitext_ppl !== null)
       .sort((a, b) => a.gamma - b.gamma);
 
-    const lcPoint =
-      metrics.lc_ppo_ptx_point &&
-      metrics.lc_ppo_ptx_point.wikitext_ppl !== null &&
-      metrics.lc_ppo_ptx_point.mean_reward !== null
-        ? metrics.lc_ppo_ptx_point
-        : null;
+    const lcPoint = metrics.lc_ppo_ptx_point ?? null;
+    const basePpl = metrics.wikitext_perplexity["base"] ?? null;
+    if (sorted.length === 0) {
+      return { points: [], rmPolyline: "", pplPolyline: "", lcMapped: null, basePplY: null };
+    }
 
-    const all = lcPoint ? [...sorted, lcPoint] : sorted;
-    if (all.length === 0) return { linePoints: [], lcPoint: null, polyline: "" };
+    const allRewards = [
+      ...sorted.map((p) => p.mean_reward),
+      lcPoint?.mean_reward ?? null,
+    ].filter((v): v is number => v !== null);
+    const allPpls = [
+      ...sorted.map((p) => p.wikitext_ppl),
+      lcPoint?.wikitext_ppl ?? null,
+      basePpl,
+    ].filter((v): v is number => v !== null);
 
-    const ppls = all.map((p) => p.wikitext_ppl as number);
-    const rewards = all.map((p) => p.mean_reward as number);
-    const rawXMin = Math.min(...ppls);
-    const rawXMax = Math.max(...ppls);
-    const rawYMin = Math.min(...rewards);
-    const rawYMax = Math.max(...rewards);
-    const xPad = Math.max((rawXMax - rawXMin) * 0.18, 0.6);
-    const yPad = Math.max((rawYMax - rawYMin) * 0.22, 0.35);
-    const xMin = Math.max(0, rawXMin - xPad);
-    const xMax = rawXMax + xPad;
-    const yMin = rawYMin - yPad;
-    const yMax = rawYMax + yPad;
+    const rmMin = allRewards.length > 0 ? Math.min(...allRewards) - 0.2 : -3.2;
+    const rmMax = allRewards.length > 0 ? Math.max(...allRewards) + 0.25 : -2.1;
+    const pplMin = allPpls.length > 0 ? Math.min(...allPpls) - 0.9 : 14;
+    const pplMax = allPpls.length > 0 ? Math.max(...allPpls) + 0.9 : 19;
 
-    const plotLeft = 48;
-    const plotRight = 336;
-    const plotTop = 20;
-    const plotBottom = 166;
+    const left = 52;
+    const right = 388;
+    const top = 22;
+    const bottom = 172;
+    const span = right - left;
 
-    const mapPoint = (p: GammaSweepPoint) => {
-      const xRatio = ((p.wikitext_ppl ?? xMin) - xMin) / Math.max(xMax - xMin, 1e-6);
-      const yRatio = ((p.mean_reward ?? yMin) - yMin) / Math.max(yMax - yMin, 1e-6);
+    const mapYReward = (r: number) =>
+      bottom - ((r - rmMin) / Math.max(rmMax - rmMin, 1e-6)) * (bottom - top);
+    const mapYPpl = (p: number) =>
+      bottom - ((p - pplMin) / Math.max(pplMax - pplMin, 1e-6)) * (bottom - top);
+
+    const points = sorted.map((p, idx) => {
+      const cx =
+        sorted.length === 1
+          ? (left + right) / 2
+          : left + (idx / (sorted.length - 1)) * span;
       return {
         ...p,
-        cx: plotLeft + xRatio * (plotRight - plotLeft),
-        cy: plotBottom - yRatio * (plotBottom - plotTop),
+        cx,
+        rmY: p.mean_reward !== null ? mapYReward(p.mean_reward) : null,
+        pplY: p.wikitext_ppl !== null ? mapYPpl(p.wikitext_ppl) : null,
       };
+    });
+
+    const rmPolyline = points
+      .filter((pt): pt is typeof pt & { rmY: number } => pt.rmY !== null)
+      .map((pt) => `${pt.cx.toFixed(1)},${pt.rmY.toFixed(1)}`)
+      .join(" ");
+
+    const pplPolyline = points
+      .filter((pt): pt is typeof pt & { pplY: number } => pt.pplY !== null)
+      .map((pt) => `${pt.cx.toFixed(1)},${pt.pplY.toFixed(1)}`)
+      .join(" ");
+
+    const g005 = points.find((pt) => Math.abs(pt.gamma - 0.05) < 1e-6) ?? points[Math.floor(points.length / 2)];
+    const lcMapped =
+      lcPoint && g005
+        ? {
+            ...lcPoint,
+            cx: g005.cx,
+            rmY: lcPoint.mean_reward !== null ? mapYReward(lcPoint.mean_reward) : null,
+            pplY: lcPoint.wikitext_ppl !== null ? mapYPpl(lcPoint.wikitext_ppl) : null,
+          }
+        : null;
+
+    const basePplY = basePpl !== null ? mapYPpl(basePpl) : null;
+
+    return {
+      points,
+      rmPolyline,
+      pplPolyline,
+      lcMapped,
+      basePpl,
+      basePplY,
+      rmMin,
+      rmMax,
+      pplMin,
+      pplMax,
     };
-
-    const linePoints = sorted.map(mapPoint);
-    const polyline = linePoints.map((pt) => `${pt.cx.toFixed(1)},${pt.cy.toFixed(1)}`).join(" ");
-    const mappedLc = lcPoint ? mapPoint(lcPoint) : null;
-
-    return { linePoints, lcPoint: mappedLc, polyline };
   }, [metrics]);
 
+  // Figure 1 summary: Mean ± SD Reward intervals
+  const rewardCiData = useMemo(() => {
+    const valid = modelPoints.filter(
+      (m): m is typeof m & { reward: number } => m.reward !== null
+    );
+    if (valid.length === 0) return { items: [], yMin: -5, yMax: 0 };
+
+    const lows = valid.map((m) => m.reward - (m.std ?? 0));
+    const highs = valid.map((m) => m.reward + (m.std ?? 0));
+    const yMin = Math.min(...lows) - 0.3;
+    const yMax = Math.max(...highs) + 0.3;
+    const left = 46;
+    const right = 394;
+    const top = 20;
+    const bottom = 172;
+    const step = (right - left) / Math.max(valid.length, 1);
+
+    const mapY = (v: number) =>
+      bottom - ((v - yMin) / Math.max(yMax - yMin, 1e-6)) * (bottom - top);
+
+    const items = valid.map((m, idx) => {
+      const cx = left + step * (idx + 0.5);
+      const sd = m.std ?? 0;
+      return {
+        ...m,
+        cx,
+        yMean: mapY(m.reward),
+        yLow: mapY(m.reward - sd),
+        yHigh: mapY(m.reward + sd),
+      };
+    });
+
+    return { items, yMin, yMax };
+  }, [modelPoints]);
+
+  // Figure 2: Pairwise Win / Tie / Lose rates
   const winRates = useMemo(() => {
     const entries = Object.entries(metrics.win_tie_lose || {});
     return entries.map(([pair, counts]) => {
@@ -159,24 +239,20 @@ export function InteractiveMetricsCharts({ metrics }: InteractiveMetricsChartsPr
     });
   }, [metrics.win_tie_lose]);
 
-  const maxTokens = Math.max(
-    1,
-    ...modelPoints.map((m) => m.tokens ?? 0)
-  );
-  const maxRep = Math.max(
-    1,
-    ...modelPoints.map((m) => m.rep4 ?? 0)
-  );
+  const maxTokens = Math.max(1, ...modelPoints.map((m) => m.tokens ?? 0));
+  const maxRep = Math.max(1, ...modelPoints.map((m) => m.rep4 ?? 0));
 
   return (
     <div className="interactive-charts-grid" data-testid="interactive-charts-grid">
-      {/* Chart 1: Reward vs WikiText Perplexity Scatter */}
+      {/* Chart 1 (Figure 3 Reconstruction): Alignment Tax Trade-off (Bar RM + Line PPL) */}
       <section className="interactive-chart-card" data-testid="chart-ppl-reward">
         <div className="interactive-chart-head">
           <div>
-            <div className="interactive-chart-title">Reward vs WikiText Perplexity</div>
+            <div className="interactive-chart-title">
+              Alignment Tax Trade-off — Mean Reward (↑) vs WikiText PPL (↓)
+            </div>
             <div className="interactive-chart-sub">
-              Góc trên-trái (Reward cao, PPL thấp) đạt cân bằng alignment tối ưu
+              Phục dựng Figure 3: Cột màu = Mean RM Score (trục trái) · Đường đỏ = WikiText-2 PPL (trục phải)
             </div>
           </div>
         </div>
@@ -184,71 +260,118 @@ export function InteractiveMetricsCharts({ metrics }: InteractiveMetricsChartsPr
         <div className="interactive-svg-wrap">
           <svg
             className="interactive-svg"
-            viewBox="0 0 360 198"
+            viewBox="0 0 440 205"
             role="img"
-            aria-label="Biểu đồ tương tác Reward và WikiText Perplexity"
+            aria-label="Biểu đồ Alignment Tax Trade-off Mean Reward và WikiText Perplexity"
           >
-            <line x1="48" y1="20" x2="48" y2="166" className="svg-axis-line" />
-            <line x1="48" y1="166" x2="336" y2="166" className="svg-axis-line" />
-            <text x="192" y="190" textAnchor="middle" className="svg-axis-label">
-              WikiText-2 Perplexity (thấp hơn = ít Alignment Tax)
-            </text>
+            <line x1="48" y1="22" x2="48" y2="172" className="svg-axis-line" />
+            <line x1="392" y1="22" x2="392" y2="172" className="svg-axis-line" />
+            <line x1="48" y1="172" x2="392" y2="172" className="svg-axis-line" />
+
             <text
               x="14"
-              y="95"
+              y="97"
               textAnchor="middle"
-              transform="rotate(-90 14 95)"
+              transform="rotate(-90 14 97)"
               className="svg-axis-label"
             >
-              Mean RM
+              Mean RM (↑)
+            </text>
+            <text
+              x="426"
+              y="97"
+              textAnchor="middle"
+              transform="rotate(90 426 97)"
+              className="svg-axis-label"
+              style={{ fill: "#c62828" }}
+            >
+              WikiText PPL (↓)
             </text>
 
-            {pplScatterPoints.points.map((pt) => (
+            {fig3Data.items.map((item) => (
               <g
-                key={pt.key}
+                key={item.key}
                 className="svg-point-group"
                 onMouseEnter={() =>
-                  setPplTooltip({
-                    title: pt.shortLabel,
+                  setFig3Tooltip({
+                    title: item.shortLabel,
                     lines: [
-                      `RM: ${formatNumber(pt.reward, 3)}`,
-                      `PPL: ${formatNumber(pt.ppl, 2)}`,
+                      `Mean RM: ${formatNumber(item.reward, 3)}`,
+                      `WikiText PPL: ${formatNumber(item.ppl, 2)}`,
                     ],
-                    xPct: (pt.cx / 360) * 100,
-                    yPct: (pt.cy / 198) * 100,
+                    xPct: (item.cx / 440) * 100,
+                    yPct: (Math.min(item.barTop, item.pplY ?? item.barTop) / 205) * 100,
                   })
                 }
-                onMouseLeave={() => setPplTooltip(null)}
+                onMouseLeave={() => setFig3Tooltip(null)}
               >
-                <circle
-                  cx={pt.cx}
-                  cy={pt.cy}
-                  r={7}
-                  fill={pt.color}
-                  className="svg-scatter-dot"
+                <rect
+                  x={item.cx - item.barW / 2}
+                  y={item.barTop}
+                  width={item.barW}
+                  height={Math.max(4, item.bottom - item.barTop)}
+                  rx={3}
+                  fill={item.color}
+                  fillOpacity={0.86}
                 />
                 <text
-                  x={pt.cx}
-                  y={pt.cy - 11}
+                  x={item.cx}
+                  y={item.barTop - 5}
                   textAnchor="middle"
                   className="svg-point-label"
                 >
-                  {pt.shortLabel}
+                  {formatNumber(item.reward, 2)}
+                </text>
+                <text
+                  x={item.cx}
+                  y={188}
+                  textAnchor="middle"
+                  className="svg-axis-label"
+                >
+                  {item.shortLabel}
                 </text>
               </g>
             ))}
+
+            {fig3Data.pplPath && (
+              <polyline
+                fill="none"
+                stroke="#c62828"
+                strokeWidth="2.2"
+                points={fig3Data.pplPath}
+              />
+            )}
+
+            {fig3Data.items.map((item) =>
+              item.pplY !== null ? (
+                <g key={`${item.key}-ppl`} pointerEvents="none">
+                  <polygon
+                    points={`${item.cx},${item.pplY - 5} ${item.cx + 5},${item.pplY} ${item.cx},${item.pplY + 5} ${item.cx - 5},${item.pplY}`}
+                    fill="#c62828"
+                  />
+                  <text
+                    x={item.cx}
+                    y={item.pplY + 14}
+                    textAnchor="middle"
+                    className="svg-ppl-tag"
+                  >
+                    {formatNumber(item.ppl, 2)}
+                  </text>
+                </g>
+              ) : null
+            )}
           </svg>
 
-          {pplTooltip && (
+          {fig3Tooltip && (
             <div
               className="chart-hover-tooltip"
               style={{
-                left: `${Math.min(Math.max(pplTooltip.xPct, 18), 80)}%`,
-                top: `${Math.max(pplTooltip.yPct - 12, 6)}%`,
+                left: `${Math.min(Math.max(fig3Tooltip.xPct, 18), 82)}%`,
+                top: `${Math.max(fig3Tooltip.yPct - 8, 8)}%`,
               }}
             >
-              <strong>{pplTooltip.title}</strong>
-              {pplTooltip.lines.map((line) => (
+              <strong>{fig3Tooltip.title}</strong>
+              {fig3Tooltip.lines.map((line) => (
                 <span key={line}>{line}</span>
               ))}
             </div>
@@ -256,7 +379,200 @@ export function InteractiveMetricsCharts({ metrics }: InteractiveMetricsChartsPr
         </div>
       </section>
 
-      {/* Chart 2: Mean Token Length & 4-gram Repetition */}
+      {/* Chart 2 (Figure 6 Reconstruction): Gamma-Sweep Dual-Axis Curve */}
+      <section className="interactive-chart-card" data-testid="chart-gamma-pareto">
+        <div className="interactive-chart-head">
+          <div>
+            <div className="interactive-chart-title">
+              γ-Sweep Pareto Trade-off — Reward (↑) vs WikiText PPL (↓)
+            </div>
+            <div className="interactive-chart-sub">
+              Phục dựng Figure 6: Xanh dương = RM Reward · Đỏ nét đứt = PPL · Sao/Vuông = LC-PPO-ptx
+            </div>
+          </div>
+        </div>
+
+        <div className="interactive-svg-wrap">
+          <svg
+            className="interactive-svg"
+            viewBox="0 0 440 205"
+            role="img"
+            aria-label="Biểu đồ đường cong Pareto gamma-sweep"
+          >
+            <line x1="52" y1="22" x2="52" y2="172" className="svg-axis-line" />
+            <line x1="388" y1="22" x2="388" y2="172" className="svg-axis-line" />
+            <line x1="52" y1="172" x2="388" y2="172" className="svg-axis-line" />
+
+            <text
+              x="14"
+              y="97"
+              textAnchor="middle"
+              transform="rotate(-90 14 97)"
+              className="svg-axis-label"
+              style={{ fill: "#1f4e78" }}
+            >
+              Mean RM (↑)
+            </text>
+            <text
+              x="426"
+              y="97"
+              textAnchor="middle"
+              transform="rotate(90 426 97)"
+              className="svg-axis-label"
+              style={{ fill: "#c62828" }}
+            >
+              WikiText PPL (↓)
+            </text>
+
+            {fig6Data.basePplY !== null && (
+              <>
+                <line
+                  x1="52"
+                  y1={fig6Data.basePplY}
+                  x2="388"
+                  y2={fig6Data.basePplY}
+                  stroke="#7f8c8d"
+                  strokeWidth="1.2"
+                  strokeDasharray="3 3"
+                />
+                <text
+                  x="384"
+                  y={fig6Data.basePplY - 4}
+                  textAnchor="end"
+                  className="svg-axis-label"
+                >
+                  Base PPL ({formatNumber(fig6Data.basePpl, 2)})
+                </text>
+              </>
+            )}
+
+            {fig6Data.rmPolyline && (
+              <polyline
+                fill="none"
+                stroke="#1f4e78"
+                strokeWidth="2.4"
+                points={fig6Data.rmPolyline}
+              />
+            )}
+
+            {fig6Data.pplPolyline && (
+              <polyline
+                fill="none"
+                stroke="#c62828"
+                strokeWidth="2.2"
+                strokeDasharray="5 4"
+                points={fig6Data.pplPolyline}
+              />
+            )}
+
+            {fig6Data.points.map((pt) => (
+              <g
+                key={pt.model_key}
+                className="svg-point-group"
+                onMouseEnter={() =>
+                  setParetoTooltip({
+                    title: pt.label,
+                    lines: [
+                      `γ = ${pt.gamma}`,
+                      `RM: ${formatNumber(pt.mean_reward, 3)} | PPL: ${formatNumber(pt.wikitext_ppl, 2)}`,
+                      `Tax recovery: ${formatNumber(pt.tax_recovery_pct_vs_ppo_pure, 1)}%`,
+                    ],
+                    xPct: (pt.cx / 440) * 100,
+                    yPct: ((pt.rmY ?? pt.pplY ?? 90) / 205) * 100,
+                  })
+                }
+                onMouseLeave={() => setParetoTooltip(null)}
+              >
+                {pt.rmY !== null && (
+                  <>
+                    <circle cx={pt.cx} cy={pt.rmY} r={5.5} fill="#1f4e78" />
+                    <text
+                      x={pt.cx}
+                      y={pt.rmY - 9}
+                      textAnchor="middle"
+                      className="svg-point-label"
+                      style={{ fill: "#1f4e78" }}
+                    >
+                      {formatNumber(pt.mean_reward, 3)}
+                    </text>
+                  </>
+                )}
+                {pt.pplY !== null && (
+                  <>
+                    <polygon
+                      points={`${pt.cx},${pt.pplY - 5} ${pt.cx + 5},${pt.pplY} ${pt.cx},${pt.pplY + 5} ${pt.cx - 5},${pt.pplY}`}
+                      fill="#c62828"
+                    />
+                    <text
+                      x={pt.cx}
+                      y={pt.pplY + 14}
+                      textAnchor="middle"
+                      className="svg-ppl-tag"
+                    >
+                      {formatNumber(pt.wikitext_ppl, 2)}
+                    </text>
+                  </>
+                )}
+                <text x={pt.cx} y={189} textAnchor="middle" className="svg-axis-label">
+                  γ={pt.gamma}
+                </text>
+              </g>
+            ))}
+
+            {fig6Data.lcMapped && (
+              <g
+                className="svg-point-group"
+                onMouseEnter={() =>
+                  setParetoTooltip({
+                    title: fig6Data.lcMapped!.label,
+                    lines: [
+                      `RM: ${formatNumber(fig6Data.lcMapped!.mean_reward, 3)}`,
+                      `PPL: ${formatNumber(fig6Data.lcMapped!.wikitext_ppl, 2)}`,
+                    ],
+                    xPct: (fig6Data.lcMapped!.cx / 440) * 100,
+                    yPct: ((fig6Data.lcMapped!.rmY ?? 85) / 205) * 100,
+                  })
+                }
+                onMouseLeave={() => setParetoTooltip(null)}
+              >
+                {fig6Data.lcMapped.rmY !== null && (
+                  <polygon
+                    points={`${fig6Data.lcMapped.cx},${fig6Data.lcMapped.rmY - 7} ${fig6Data.lcMapped.cx + 2.5},${fig6Data.lcMapped.rmY - 2} ${fig6Data.lcMapped.cx + 7},${fig6Data.lcMapped.rmY - 2} ${fig6Data.lcMapped.cx + 3.5},${fig6Data.lcMapped.rmY + 2} ${fig6Data.lcMapped.cx + 5},${fig6Data.lcMapped.rmY + 7} ${fig6Data.lcMapped.cx},${fig6Data.lcMapped.rmY + 4} ${fig6Data.lcMapped.cx - 5},${fig6Data.lcMapped.rmY + 7} ${fig6Data.lcMapped.cx - 3.5},${fig6Data.lcMapped.rmY + 2} ${fig6Data.lcMapped.cx - 7},${fig6Data.lcMapped.rmY - 2} ${fig6Data.lcMapped.cx - 2.5},${fig6Data.lcMapped.rmY - 2}`}
+                    fill="#2e7d32"
+                  />
+                )}
+                {fig6Data.lcMapped.pplY !== null && (
+                  <rect
+                    x={fig6Data.lcMapped.cx - 5}
+                    y={fig6Data.lcMapped.pplY - 5}
+                    width={10}
+                    height={10}
+                    rx={2}
+                    fill="#ef6c00"
+                  />
+                )}
+              </g>
+            )}
+          </svg>
+
+          {paretoTooltip && (
+            <div
+              className="chart-hover-tooltip"
+              style={{
+                left: `${Math.min(Math.max(paretoTooltip.xPct, 18), 82)}%`,
+                top: `${Math.max(paretoTooltip.yPct - 10, 8)}%`,
+              }}
+            >
+              <strong>{paretoTooltip.title}</strong>
+              {paretoTooltip.lines.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Chart 3: Token Length & 4-gram Repetition */}
       <section className="interactive-chart-card" data-testid="chart-length-rep">
         <div className="interactive-chart-head">
           <div>
@@ -327,13 +643,15 @@ export function InteractiveMetricsCharts({ metrics }: InteractiveMetricsChartsPr
         </div>
       </section>
 
-      {/* Chart 3: Gamma-Sweep Pareto Curve */}
-      <section className="interactive-chart-card" data-testid="chart-gamma-pareto">
+      {/* Chart 4 (Figure 1 Summary): Mean Reward ± SD Distribution Interval */}
+      <section className="interactive-chart-card" data-testid="chart-reward-ci">
         <div className="interactive-chart-head">
           <div>
-            <div className="interactive-chart-title">Đường cong Pareto γ-Sweep</div>
+            <div className="interactive-chart-title">
+              Phân phối Reward Score (Mean ± SD)
+            </div>
             <div className="interactive-chart-sub">
-              Quỹ đạo đánh đổi PPL vs RM khi tăng γ từ 0.0 đến 0.50 (+ điểm LC-PPO-ptx)
+              Phục dựng tóm tắt Figure 1: Điểm trung bình và độ lệch chuẩn trên tập kiểm thử
             </div>
           </div>
         </div>
@@ -341,118 +659,87 @@ export function InteractiveMetricsCharts({ metrics }: InteractiveMetricsChartsPr
         <div className="interactive-svg-wrap">
           <svg
             className="interactive-svg"
-            viewBox="0 0 360 198"
+            viewBox="0 0 440 205"
             role="img"
-            aria-label="Biểu đồ đường cong Pareto gamma-sweep"
+            aria-label="Biểu đồ phân phối Mean và độ lệch chuẩn Reward Score"
           >
-            <line x1="48" y1="20" x2="48" y2="166" className="svg-axis-line" />
-            <line x1="48" y1="166" x2="336" y2="166" className="svg-axis-line" />
-            <text x="192" y="190" textAnchor="middle" className="svg-axis-label">
-              WikiText-2 Perplexity
-            </text>
+            <line x1="46" y1="20" x2="46" y2="172" className="svg-axis-line" />
+            <line x1="46" y1="172" x2="394" y2="172" className="svg-axis-line" />
             <text
               x="14"
-              y="95"
+              y="97"
               textAnchor="middle"
-              transform="rotate(-90 14 95)"
+              transform="rotate(-90 14 97)"
               className="svg-axis-label"
             >
-              Mean RM
+              RM Score (Mean ± SD)
             </text>
 
-            {paretoData.polyline && (
-              <polyline
-                fill="none"
-                stroke="#0f5132"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                points={paretoData.polyline}
-              />
-            )}
-
-            {paretoData.linePoints.map((pt) => (
+            {rewardCiData.items.map((item) => (
               <g
-                key={pt.model_key}
+                key={item.key}
                 className="svg-point-group"
                 onMouseEnter={() =>
-                  setParetoTooltip({
-                    title: pt.label,
+                  setCiTooltip({
+                    title: item.shortLabel,
                     lines: [
-                      `γ = ${pt.gamma}`,
-                      `RM: ${formatNumber(pt.mean_reward, 3)} | PPL: ${formatNumber(pt.wikitext_ppl, 2)}`,
-                      `Tax rec: ${formatNumber(pt.tax_recovery_pct_vs_ppo_pure, 1)}%`,
+                      `Mean: ${formatNumber(item.reward, 4)}`,
+                      `Std Dev: ±${formatNumber(item.std, 4)}`,
                     ],
-                    xPct: (pt.cx / 360) * 100,
-                    yPct: (pt.cy / 198) * 100,
+                    xPct: (item.cx / 440) * 100,
+                    yPct: (item.yMean / 205) * 100,
                   })
                 }
-                onMouseLeave={() => setParetoTooltip(null)}
+                onMouseLeave={() => setCiTooltip(null)}
               >
-                <circle
-                  cx={pt.cx}
-                  cy={pt.cy}
-                  r={6}
-                  fill="#0f5132"
-                  className="svg-scatter-dot"
+                <line
+                  x1={item.cx}
+                  y1={item.yHigh}
+                  x2={item.cx}
+                  y2={item.yLow}
+                  stroke={item.color}
+                  strokeWidth="3"
+                  strokeLinecap="round"
                 />
+                <line
+                  x1={item.cx - 6}
+                  y1={item.yHigh}
+                  x2={item.cx + 6}
+                  y2={item.yHigh}
+                  stroke={item.color}
+                  strokeWidth="2"
+                />
+                <line
+                  x1={item.cx - 6}
+                  y1={item.yLow}
+                  x2={item.cx + 6}
+                  y2={item.yLow}
+                  stroke={item.color}
+                  strokeWidth="2"
+                />
+                <circle cx={item.cx} cy={item.yMean} r={5.5} fill={item.color} />
                 <text
-                  x={pt.cx}
-                  y={pt.cy - 10}
+                  x={item.cx}
+                  y={189}
                   textAnchor="middle"
-                  className="svg-point-label"
+                  className="svg-axis-label"
                 >
-                  γ={pt.gamma}
+                  {item.shortLabel}
                 </text>
               </g>
             ))}
-
-            {paretoData.lcPoint && (
-              <g
-                className="svg-point-group"
-                onMouseEnter={() =>
-                  setParetoTooltip({
-                    title: paretoData.lcPoint!.label,
-                    lines: [
-                      `RM: ${formatNumber(paretoData.lcPoint!.mean_reward, 3)}`,
-                      `PPL: ${formatNumber(paretoData.lcPoint!.wikitext_ppl, 2)}`,
-                    ],
-                    xPct: (paretoData.lcPoint!.cx / 360) * 100,
-                    yPct: (paretoData.lcPoint!.cy / 198) * 100,
-                  })
-                }
-                onMouseLeave={() => setParetoTooltip(null)}
-              >
-                <rect
-                  x={paretoData.lcPoint.cx - 6}
-                  y={paretoData.lcPoint.cy - 6}
-                  width={12}
-                  height={12}
-                  rx={3}
-                  fill="#1f7a4c"
-                />
-                <text
-                  x={paretoData.lcPoint.cx}
-                  y={paretoData.lcPoint.cy - 10}
-                  textAnchor="middle"
-                  className="svg-point-label"
-                >
-                  LC-PPO
-                </text>
-              </g>
-            )}
           </svg>
 
-          {paretoTooltip && (
+          {ciTooltip && (
             <div
               className="chart-hover-tooltip"
               style={{
-                left: `${Math.min(Math.max(paretoTooltip.xPct, 18), 80)}%`,
-                top: `${Math.max(paretoTooltip.yPct - 14, 6)}%`,
+                left: `${Math.min(Math.max(ciTooltip.xPct, 18), 82)}%`,
+                top: `${Math.max(ciTooltip.yPct - 10, 8)}%`,
               }}
             >
-              <strong>{paretoTooltip.title}</strong>
-              {paretoTooltip.lines.map((line) => (
+              <strong>{ciTooltip.title}</strong>
+              {ciTooltip.lines.map((line) => (
                 <span key={line}>{line}</span>
               ))}
             </div>
@@ -460,14 +747,19 @@ export function InteractiveMetricsCharts({ metrics }: InteractiveMetricsChartsPr
         </div>
       </section>
 
-      {/* Optional Chart 4: Win / Tie / Lose stacked bars when data is present */}
+      {/* Chart 5 (Figure 2 Reconstruction): Pairwise Win / Tie / Lose with 50% Parity */}
       {winRates.length > 0 && (
-        <section className="interactive-chart-card" data-testid="chart-win-tie-lose">
+        <section
+          className="interactive-chart-card interactive-chart-wide"
+          data-testid="chart-win-tie-lose"
+        >
           <div className="interactive-chart-head">
             <div>
-              <div className="interactive-chart-title">Tỷ lệ Win / Tie / Lose (RM Judge)</div>
+              <div className="interactive-chart-title">
+                Pairwise Win / Tie / Lose Rates (InstructGPT Style)
+              </div>
               <div className="interactive-chart-sub">
-                So sánh đối đầu trực tiếp dựa trên Reward Model score
+                Phục dựng Figure 2: Đường nét đứt 50% Parity · Xanh = Win · Xám = Tie · Đỏ = Lose
               </div>
             </div>
           </div>
@@ -478,22 +770,35 @@ export function InteractiveMetricsCharts({ metrics }: InteractiveMetricsChartsPr
                 <div className="win-rate-meta">
                   <span>{item.pair}</span>
                   <span>
-                    W {item.win} / T {item.tie} / L {item.lose}
+                    W {item.winPct.toFixed(1)}% / T {item.tiePct.toFixed(1)}% / L{" "}
+                    {item.losePct.toFixed(1)}%
                   </span>
                 </div>
-                <div className="win-rate-bar">
-                  <div
-                    style={{ width: `${item.winPct}%`, background: WIN_COLOR }}
-                    title={`Win: ${item.win}`}
-                  />
-                  <div
-                    style={{ width: `${item.tiePct}%`, background: TIE_COLOR }}
-                    title={`Tie: ${item.tie}`}
-                  />
-                  <div
-                    style={{ width: `${item.losePct}%`, background: LOSE_COLOR }}
-                    title={`Lose: ${item.lose}`}
-                  />
+                <div className="win-rate-bar-wrap">
+                  <div className="win-rate-bar">
+                    <div
+                      className="win-seg"
+                      style={{ width: `${item.winPct}%`, background: WIN_COLOR }}
+                      title={`Win: ${item.win} (${item.winPct.toFixed(1)}%)`}
+                    >
+                      {item.winPct >= 14 ? `${item.winPct.toFixed(1)}%` : ""}
+                    </div>
+                    <div
+                      className="win-seg win-seg-tie"
+                      style={{ width: `${item.tiePct}%`, background: TIE_COLOR }}
+                      title={`Tie: ${item.tie} (${item.tiePct.toFixed(1)}%)`}
+                    >
+                      {item.tiePct >= 10 ? `${item.tiePct.toFixed(1)}%` : ""}
+                    </div>
+                    <div
+                      className="win-seg"
+                      style={{ width: `${item.losePct}%`, background: LOSE_COLOR }}
+                      title={`Lose: ${item.lose} (${item.losePct.toFixed(1)}%)`}
+                    >
+                      {item.losePct >= 14 ? `${item.losePct.toFixed(1)}%` : ""}
+                    </div>
+                  </div>
+                  <div className="win-parity-line" aria-hidden="true" />
                 </div>
               </div>
             ))}

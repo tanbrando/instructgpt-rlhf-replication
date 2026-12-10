@@ -8,7 +8,15 @@ interface PromptMetricsModalProps {
   onClose: () => void;
 }
 
-type MetricAxis = "tokens" | "rm" | "rep";
+interface GroupedBarItem {
+  key: string;
+  label: string;
+  shortLabel: string;
+  tokens: number;
+  rm: number | null;
+  rep: number;
+  bandLabel: string;
+}
 
 export const PromptMetricsModal: React.FC<PromptMetricsModalProps> = ({
   models,
@@ -16,7 +24,6 @@ export const PromptMetricsModal: React.FC<PromptMetricsModalProps> = ({
   repetitionWarnPct,
   onClose,
 }) => {
-  const [axis, setAxis] = useState<MetricAxis>("tokens");
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
 
   useEffect(() => {
@@ -29,176 +36,151 @@ export const PromptMetricsModal: React.FC<PromptMetricsModalProps> = ({
 
   const rows = models.filter((m) => m.key in result.outputs && result.outputs[m.key]?.available);
 
-  interface ChartItem {
-    key: string;
-    label: string;
-    value: number;
-    display: string;
-    tone: "ok" | "warn" | "forest";
-    sub: string;
-  }
-
-  const items: ChartItem[] = [];
+  const items: GroupedBarItem[] = [];
   if (result.reference_output) {
     const ref = result.reference_output;
-    if (axis === "tokens") {
-      items.push({
-        key: "ref",
-        label: "Reference (Dolly-15k)",
-        value: ref.token_length,
-        display: `${ref.token_length} tok`,
-        tone: "forest",
-        sub: "Chuẩn tham chiếu",
-      });
-    } else if (axis === "rm" && ref.rm_score !== null) {
-      items.push({
-        key: "ref",
-        label: "Reference (Dolly-15k)",
-        value: ref.rm_score,
-        display: ref.rm_score.toFixed(4),
-        tone: "forest",
-        sub: "Chuẩn tham chiếu",
-      });
-    } else if (axis === "rep") {
-      items.push({
-        key: "ref",
-        label: "Reference (Dolly-15k)",
-        value: ref.repetition_4gram_pct,
-        display: `${ref.repetition_4gram_pct.toFixed(1)}%`,
-        tone: "ok",
-        sub: "Chuẩn tham chiếu",
-      });
-    }
+    items.push({
+      key: "ref",
+      label: "Reference (Dolly-15k)",
+      shortLabel: "Ref",
+      tokens: ref.token_length,
+      rm: ref.rm_score,
+      rep: ref.repetition_4gram_pct,
+      bandLabel: "Chuẩn tham chiếu",
+    });
   }
 
   for (const m of rows) {
     const out = result.outputs[m.key];
     if (!out) continue;
-    if (axis === "tokens") {
-      items.push({
-        key: m.key,
-        label: m.label,
-        value: out.token_length,
-        display: `${out.token_length} tok`,
-        tone: out.band_status === "in_band" ? "ok" : "warn",
-        sub:
-          out.band_status === "in_band"
-            ? "Trong Soft Band [30, 90]"
-            : out.band_status === "short"
-              ? "Ngắn (<30)"
-              : "Dài (>90)",
-      });
-    } else if (axis === "rm" && out.rm_score !== null) {
-      items.push({
-        key: m.key,
-        label: m.label,
-        value: out.rm_score,
-        display: out.rm_score.toFixed(4),
-        tone: m.is_hero ? "forest" : "ok",
-        sub: `Tokens: ${out.token_length}`,
-      });
-    } else if (axis === "rep") {
-      items.push({
-        key: m.key,
-        label: m.label,
-        value: out.repetition_4gram_pct,
-        display: `${out.repetition_4gram_pct.toFixed(1)}%`,
-        tone: out.repetition_4gram_pct >= repetitionWarnPct ? "warn" : "ok",
-        sub: out.repetition_4gram_pct >= repetitionWarnPct ? "Lặp cao" : "Ít lặp",
-      });
-    }
+    items.push({
+      key: m.key,
+      label: m.label,
+      shortLabel: m.short_badge || m.label.split(" ")[0],
+      tokens: out.token_length,
+      rm: out.rm_score,
+      rep: out.repetition_4gram_pct,
+      bandLabel:
+        out.band_status === "in_band"
+          ? "Trong [30, 90]"
+          : out.band_status === "short"
+            ? "Ngắn (<30)"
+            : "Dài (>90)",
+    });
   }
 
-  // Compute normalized bar width percentage [12%, 100%]
-  const values = items.map((i) => i.value);
-  const minVal = values.length ? Math.min(...values) : 0;
-  const maxVal = values.length ? Math.max(...values) : 1;
+  const maxTokens = Math.max(1, ...items.map((i) => i.tokens));
+  const rmValues = items
+    .map((i) => i.rm)
+    .filter((v): v is number => v !== null && !Number.isNaN(v));
+  const minRm = rmValues.length > 0 ? Math.min(...rmValues) : -5;
+  const maxRm = rmValues.length > 0 ? Math.max(...rmValues) : 0;
+  const rmSpan = Math.max(maxRm - minRm, 0.25);
+  const maxRep = Math.max(10, ...items.map((i) => i.rep));
 
-  const getWidthPct = (val: number): number => {
-    if (axis === "rm") {
-      const span = Math.max(0.01, maxVal - minVal);
-      return 22 + ((val - minVal) / span) * 78;
-    }
-    const ceiling = Math.max(1, maxVal);
-    return Math.max(8, (val / ceiling) * 100);
-  };
+  const hoveredItem = items.find((i) => i.key === hoveredKey) ?? null;
 
   return (
     <div
       className="modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Biểu đồ so sánh chỉ số của prompt hiện tại"
+      aria-label="Biểu đồ so sánh chỉ số các mô hình cho prompt hiện tại"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="drawer-modal">
+      <div className="drawer-modal prompt-metrics-modal">
         <div className="drawer-header">
           <div>
-            <div className="resp-title">Biểu đồ so sánh chỉ số — Prompt hiện tại</div>
-            <div className="resp-sub">{result.matched_prompt}</div>
+            <h3>Biểu đồ so sánh chỉ số theo Prompt</h3>
+            <p className="drawer-sub">
+              {result.matched_prompt} (ngưỡng cảnh báo lặp: {repetitionWarnPct}%)
+            </p>
           </div>
           <button type="button" className="secondary-btn" onClick={onClose}>
             Đóng
           </button>
         </div>
 
-        <div className="chart-axis-tabs" role="tablist" aria-label="Chọn chỉ số biểu đồ">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={axis === "tokens"}
-            className={`section-dot-btn ${axis === "tokens" ? "active" : ""}`}
-            onClick={() => setAxis("tokens")}
-          >
-            Độ dài Token (Soft Band [30, 90])
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={axis === "rm"}
-            className={`section-dot-btn ${axis === "rm" ? "active" : ""}`}
-            onClick={() => setAxis("rm")}
-          >
-            Điểm Reward Model (↑)
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={axis === "rep"}
-            className={`section-dot-btn ${axis === "rep" ? "active" : ""}`}
-            onClick={() => setAxis("rep")}
-          >
-            Tỷ lệ lặp 4-gram % (↓)
-          </button>
+        <div className="grouped-legend" aria-label="Chú thích 3 cột chỉ số">
+          <span className="legend-chip">
+            <span className="legend-swatch swatch-tokens" />
+            Tokens (0–{maxTokens})
+          </span>
+          <span className="legend-chip">
+            <span className="legend-swatch swatch-rm" />
+            RM Score (chuẩn hóa {minRm.toFixed(2)} → {maxRm.toFixed(2)})
+          </span>
+          <span className="legend-chip">
+            <span className="legend-swatch swatch-rep" />
+            Lặp 4-gram % (0–{maxRep.toFixed(0)}%)
+          </span>
         </div>
 
-        <div className="bar-chart-list" data-testid="prompt-metrics-bar-chart">
+        <div className="grouped-col-chart" data-testid="prompt-metrics-bar-chart">
           {items.map((item) => {
-            const wPct = getWidthPct(item.value);
-            const isHovered = hoveredKey === item.key;
+            const tokenPct = Math.max(8, (item.tokens / maxTokens) * 100);
+            const rmPct =
+              item.rm !== null
+                ? Math.max(12, 16 + ((item.rm - minRm) / rmSpan) * 84)
+                : 0;
+            const repPct = Math.max(item.rep > 0 ? 10 : 4, (item.rep / maxRep) * 100);
+
             return (
               <div
                 key={item.key}
-                className={`bar-chart-row ${isHovered ? "is-hovered" : ""}`}
+                className={`grouped-col-item ${hoveredKey === item.key ? "is-hovered" : ""}`}
                 onMouseEnter={() => setHoveredKey(item.key)}
                 onMouseLeave={() => setHoveredKey(null)}
               >
-                <div className="bar-chart-label">
-                  <strong>{item.label}</strong>
-                  <span className="bar-chart-sub">{item.sub}</span>
+                <div className="grouped-col-bars">
+                  <div className="vbar-slot">
+                    <span className="vbar-val">{item.tokens}</span>
+                    <div
+                      className="vbar-fill vbar-tokens"
+                      style={{ height: `${tokenPct}%` }}
+                      title={`${item.label} — Tokens: ${item.tokens}`}
+                    />
+                  </div>
+                  <div className="vbar-slot">
+                    <span className="vbar-val">
+                      {item.rm !== null ? item.rm.toFixed(2) : "—"}
+                    </span>
+                    <div
+                      className="vbar-fill vbar-rm"
+                      style={{ height: `${rmPct}%` }}
+                      title={`${item.label} — RM: ${item.rm !== null ? item.rm.toFixed(4) : "—"}`}
+                    />
+                  </div>
+                  <div className="vbar-slot">
+                    <span className="vbar-val">{item.rep.toFixed(0)}%</span>
+                    <div
+                      className="vbar-fill vbar-rep"
+                      style={{ height: `${repPct}%` }}
+                      title={`${item.label} — Lặp 4-gram: ${item.rep.toFixed(1)}%`}
+                    />
+                  </div>
                 </div>
-                <div className="bar-chart-track">
-                  <div
-                    className={`bar-chart-fill tone-${item.tone}`}
-                    style={{ width: `${wPct.toFixed(1)}%` }}
-                  />
+                <div className="grouped-col-label" title={item.label}>
+                  {item.shortLabel}
                 </div>
-                <div className="bar-chart-value">{item.display}</div>
               </div>
             );
           })}
+        </div>
+
+        <div className="grouped-detail-bar">
+          {hoveredItem ? (
+            <>
+              <strong>{hoveredItem.label}</strong>
+              <span>Tokens: {hoveredItem.tokens} ({hoveredItem.bandLabel})</span>
+              <span>RM: {hoveredItem.rm !== null ? hoveredItem.rm.toFixed(4) : "—"}</span>
+              <span>Lặp 4-gram: {hoveredItem.rep.toFixed(1)}%</span>
+            </>
+          ) : (
+            <span>Di chuột lên từng nhóm 3 cột để xem chi tiết thông số của mô hình.</span>
+          )}
         </div>
       </div>
     </div>

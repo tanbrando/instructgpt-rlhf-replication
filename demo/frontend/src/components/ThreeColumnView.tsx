@@ -124,7 +124,7 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
     return (
       <div
         className={`reference-box ${
-          isSideBySide ? "reference-box-col" : "reference-box-wide"
+          isSideBySide ? "reference-box-col focus-right-ref" : "reference-box-wide"
         }`}
       >
         <div className="reference-head">
@@ -147,16 +147,18 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
     if (focusedModel) {
       return (
         <div className="two-col-focus-row">
-          <ModelCard
-            key={focusedModel.key}
-            metadata={focusedModel}
-            output={result.outputs[focusedModel.key]}
-            repetitionWarnPct={repetitionWarnPct}
-            focusAction={{
-              isFocused: true,
-              onToggleFocus: () => setFocusedModelKey(null),
-            }}
-          />
+          <div className="focus-left-slot">
+            <ModelCard
+              key={focusedModel.key}
+              metadata={focusedModel}
+              output={result.outputs[focusedModel.key]}
+              repetitionWarnPct={repetitionWarnPct}
+              focusAction={{
+                isFocused: true,
+                onToggleFocus: () => setFocusedModelKey(null),
+              }}
+            />
+          </div>
           {renderReferencePanel(true)}
         </div>
       );

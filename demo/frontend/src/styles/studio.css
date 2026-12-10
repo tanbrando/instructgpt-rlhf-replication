@@ -1027,6 +1027,47 @@ body {
   height: 100%;
 }
 
+.focus-left-slot {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  animation: focusCardToLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.focus-left-slot > .model-card {
+  height: 100%;
+  flex: 1;
+}
+
+.focus-right-ref {
+  animation: refRiseToRight 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes focusCardToLeft {
+  from {
+    opacity: 0.45;
+    transform: translateX(64px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes refRiseToRight {
+  from {
+    opacity: 0.45;
+    transform: translate(-36px, 90px) scaleY(0.72);
+    transform-origin: bottom right;
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scaleY(1);
+    transform-origin: bottom right;
+  }
+}
+
 .reference-box-col {
   max-height: none;
   height: 100%;
@@ -1765,12 +1806,183 @@ code {
   color: var(--moss-ink);
 }
 
+.win-rate-bar-wrap {
+  position: relative;
+}
+
 .win-rate-bar {
   display: flex;
-  height: 12px;
+  height: 18px;
   border-radius: var(--radius-pill);
   overflow: hidden;
   background: rgba(214, 211, 200, 0.45);
+}
+
+.win-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.win-seg-tie {
+  color: var(--moss-ink);
+}
+
+.win-parity-line {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(24, 34, 28, 0.7) 0 3px,
+    transparent 3px 6px
+  );
+  pointer-events: none;
+}
+
+.interactive-chart-wide {
+  grid-column: 1 / -1;
+}
+
+.svg-ppl-tag {
+  fill: #c62828;
+  font-size: 8.5px;
+  font-weight: 700;
+}
+
+.grouped-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(250, 249, 244, 0.65);
+}
+
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--moss-ink);
+}
+
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.swatch-tokens,
+.vbar-tokens {
+  background: #0f5132;
+}
+
+.swatch-rm,
+.vbar-rm {
+  background: #c07a28;
+}
+
+.swatch-rep,
+.vbar-rep {
+  background: #b84a39;
+}
+
+.grouped-col-chart {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(64px, 1fr);
+  gap: 12px;
+  align-items: end;
+  height: 250px;
+  padding: 22px 12px 10px;
+  border-radius: var(--radius-lg);
+  background: rgba(250, 249, 244, 0.68);
+  overflow-x: auto;
+}
+
+.grouped-col-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: var(--radius-md);
+  transition: background 0.16s ease;
+}
+
+.grouped-col-item.is-hovered,
+.grouped-col-item:hover {
+  background: rgba(183, 217, 193, 0.35);
+}
+
+.grouped-col-bars {
+  flex: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(12px, 1fr));
+  gap: 5px;
+  align-items: end;
+  min-height: 0;
+}
+
+.vbar-slot {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+.vbar-val {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--moss-ink-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vbar-fill {
+  width: 100%;
+  max-width: 18px;
+  border-radius: 5px 5px 2px 2px;
+  transition: height 0.25s ease, opacity 0.15s ease;
+}
+
+.grouped-col-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--moss-ink);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.grouped-detail-bar {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(183, 217, 193, 0.38);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  font-size: 0.84rem;
+  color: var(--calm-forest);
 }
 
 .raw-figures-section {
