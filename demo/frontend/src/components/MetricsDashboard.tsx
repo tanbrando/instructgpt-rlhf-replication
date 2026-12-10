@@ -1,7 +1,15 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { fetchMetrics } from "../api/client";
 import type { FigureItem, MetricsOverview, OptionalEvalStatus } from "../types/api";
 import { InteractiveMetricsCharts } from "./InteractiveMetricsCharts";
+
+const PAGE_LABELS = [
+  "01 · Tổng quan & Bảng chỉ số",
+  "02 · γ-Sweep & Đánh giá mở rộng",
+  "03 · Alignment Tax & Phân phối RM",
+  "04 · Đường cong Pareto & Độ dài",
+  "05 · Đối đầu Pairwise & Ảnh gốc",
+];
 
 const DISPLAY_MODEL_ORDER: Array<{ key: string; label: string }> = [
   { key: "base", label: "Base (Pythia-1.4B)" },
@@ -45,6 +53,8 @@ export const MetricsDashboard: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [lightboxFigure, setLightboxFigure] = useState<FigureItem | null>(null);
   const [showRawFigures, setShowRawFigures] = useState(false);
+  const [activePage, setActivePage] = useState(0);
+  const snapRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -135,8 +145,41 @@ export const MetricsDashboard: React.FC = () => {
       </div>
     ) : null;
 
+  const handleSnapScroll = () => {
+    const el = snapRef.current;
+    if (!el || el.clientHeight <= 0) return;
+    const idx = Math.round(el.scrollTop / el.clientHeight);
+    setActivePage(Math.max(0, Math.min(PAGE_LABELS.length - 1, idx)));
+  };
+
+  const jumpToPage = (idx: number) => {
+    const el = snapRef.current;
+    if (!el) return;
+    setActivePage(idx);
+    el.scrollTo({ top: idx * el.clientHeight, behavior: "smooth" });
+  };
+
   return (
-    <section className="metrics-snap-container" data-testid="metrics-snap-container">
+    <div className="metrics-dashboard-root">
+      <nav className="metrics-page-dots" aria-label="Điều hướng trang Tổng hợp chỉ số">
+        {PAGE_LABELS.map((label, idx) => (
+          <button
+            key={label}
+            type="button"
+            className={`metrics-page-dot ${activePage === idx ? "is-active" : ""}`}
+            title={label}
+            aria-label={label}
+            aria-current={activePage === idx ? "page" : undefined}
+            onClick={() => jumpToPage(idx)}
+          />
+        ))}
+      </nav>
+      <section
+        ref={snapRef}
+        className="metrics-snap-container"
+        data-testid="metrics-snap-container"
+        onScroll={handleSnapScroll}
+      >
       {/* Vùng 1: 3 ô KPI + Bảng tổng hợp chỉ số (cố định 1 window) */}
       <div className="metrics-snap-page">
       <div className="editorial-hero-stamp">
@@ -285,6 +328,7 @@ export const MetricsDashboard: React.FC = () => {
           </div>
         </div>
       )}
-    </section>
+      </section>
+    </div>
   );
 };

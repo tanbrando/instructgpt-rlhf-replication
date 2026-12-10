@@ -318,13 +318,9 @@ export function InteractiveMetricsCharts({
     <div className="win-rate-list">
       {rows.map((item) => (
         <div key={item.pair} className="win-rate-row">
-          <div className="win-rate-meta">
-            <span>{item.pair}</span>
-            <span>
-              W {item.winPct.toFixed(1)}% / T {item.tiePct.toFixed(1)}% / L{" "}
-              {item.losePct.toFixed(1)}%
-            </span>
-          </div>
+          <span className="win-rate-pair" title={item.pair}>
+            {item.pair}
+          </span>
           <div className="win-rate-bar-wrap">
             <div className="win-rate-bar">
               <div
@@ -332,21 +328,21 @@ export function InteractiveMetricsCharts({
                 style={{ width: `${item.winPct}%`, background: WIN_COLOR }}
                 title={`Win: ${item.win} (${item.winPct.toFixed(1)}%)`}
               >
-                {item.winPct >= 14 ? `${item.winPct.toFixed(1)}%` : ""}
+                {item.winPct >= 16 ? `${item.winPct.toFixed(1)}%` : ""}
               </div>
               <div
                 className="win-seg win-seg-tie"
                 style={{ width: `${item.tiePct}%`, background: TIE_COLOR }}
                 title={`Tie: ${item.tie} (${item.tiePct.toFixed(1)}%)`}
               >
-                {item.tiePct >= 10 ? `${item.tiePct.toFixed(1)}%` : ""}
+                {item.tiePct >= 12 ? `${item.tiePct.toFixed(1)}%` : ""}
               </div>
               <div
                 className="win-seg"
                 style={{ width: `${item.losePct}%`, background: LOSE_COLOR }}
                 title={`Lose: ${item.lose} (${item.losePct.toFixed(1)}%)`}
               >
-                {item.losePct >= 14 ? `${item.losePct.toFixed(1)}%` : ""}
+                {item.losePct >= 16 ? `${item.losePct.toFixed(1)}%` : ""}
               </div>
             </div>
             <div className="win-parity-line" aria-hidden="true" />
