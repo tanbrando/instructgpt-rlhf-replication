@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { fetchMetrics } from "../api/client";
 import type { FigureItem, MetricsOverview, OptionalEvalStatus } from "../types/api";
+import { InteractiveMetricsCharts } from "./InteractiveMetricsCharts";
 
 const DISPLAY_MODEL_ORDER: Array<{ key: string; label: string }> = [
   { key: "base", label: "Base (Pythia-1.4B)" },
@@ -43,6 +44,7 @@ export const MetricsDashboard: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [lightboxFigure, setLightboxFigure] = useState<FigureItem | null>(null);
+  const [showRawFigures, setShowRawFigures] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -205,29 +207,47 @@ export const MetricsDashboard: React.FC = () => {
         <OptionalEvalCard title="Blind Human Evaluation (Fleiss' κ)" status={metrics.human_eval} />
       </div>
 
+      <div className="group-heading">Biểu đồ Tương tác (Tổng hợp từ dữ liệu thực nghiệm)</div>
+      <InteractiveMetricsCharts metrics={metrics} />
+
       {metrics.figures.length > 0 && (
-        <>
-          <div className="group-heading">
-            Thư viện Biểu đồ Thực nghiệm (300 DPI — bấm vào hình để phóng to)
+        <div className="raw-figures-section">
+          <div className="raw-figures-toggle-row">
+            <button
+              type="button"
+              className="secondary-btn"
+              onClick={() => setShowRawFigures((prev) => !prev)}
+            >
+              {showRawFigures
+                ? `Ẩn ảnh gốc 300 DPI (${metrics.figures.length})`
+                : `Xem ảnh gốc 300 DPI (${metrics.figures.length})`}
+            </button>
           </div>
-          <div className="figure-grid">
-            {metrics.figures.map((fig) => (
-              <figure key={fig.filename} className="figure-card" style={{ margin: 0 }}>
-                <button
-                  type="button"
-                  className="figure-zoom-btn"
-                  onClick={() => setLightboxFigure(fig)}
-                >
-                  <img src={fig.url} alt={fig.title} loading="lazy" />
-                </button>
-                <figcaption>
-                  <div className="figure-title">{fig.title}</div>
-                  <p className="figure-caption">{fig.caption}</p>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </>
+          {showRawFigures && (
+            <>
+              <div className="group-heading">
+                Thư viện Biểu đồ Thực nghiệm (300 DPI — bấm vào hình để phóng to)
+              </div>
+              <div className="figure-grid">
+                {metrics.figures.map((fig) => (
+                  <figure key={fig.filename} className="figure-card" style={{ margin: 0 }}>
+                    <button
+                      type="button"
+                      className="figure-zoom-btn"
+                      onClick={() => setLightboxFigure(fig)}
+                    >
+                      <img src={fig.url} alt={fig.title} loading="lazy" />
+                    </button>
+                    <figcaption>
+                      <div className="figure-title">{fig.title}</div>
+                      <p className="figure-caption">{fig.caption}</p>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
       )}
 
       {lightboxFigure && (

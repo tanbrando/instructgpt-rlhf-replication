@@ -122,7 +122,11 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
   const renderReferencePanel = (isSideBySide: boolean) => {
     if (!result.reference_output) return null;
     return (
-      <div className={`reference-box ${isSideBySide ? "reference-box-col" : ""}`}>
+      <div
+        className={`reference-box ${
+          isSideBySide ? "reference-box-col" : "reference-box-wide"
+        }`}
+      >
         <div className="reference-head">
           <span>Reference (Dolly-15k)</span>
           <span className="metric-pill pill-ok">
@@ -179,28 +183,13 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
           ))}
         </div>
 
-        {hasRef && (
-          <div className="ref-bottom-area">
-            <div className="ref-toggle-row">
-              <button
-                type="button"
-                className={`secondary-btn ${showRefPanel ? "is-active-ref" : ""}`}
-                onClick={() => {
-                  setShowRefPanel((prev) => {
-                    if (prev) setFocusedModelKey(null);
-                    return !prev;
-                  });
-                }}
-              >
-                {showRefPanel ? "Ẩn Reference" : "Hiện Reference"}
-              </button>
-            </div>
-            {showRefPanel && renderReferencePanel(false)}
-          </div>
-        )}
+        {hasRef && showRefPanel && renderReferencePanel(false)}
       </>
     );
   };
+
+  const canShowFloatRef =
+    hasRef && (activeSection !== 2 || (showGammaSweep && hasGammaInResult));
 
   return (
     <section
@@ -233,38 +222,50 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
         {renderSectionCards(featuredModels)}
       </div>
 
-      {/* Horizontal Section 03: Extended Gamma Sweep */}
+      {/* Horizontal Section 03: Extended Gamma Sweep (no inline Reference) */}
       <div
         className="h-section-slide"
         data-testid="h-section-2"
         data-section-state={sectionState(2)}
         aria-hidden={activeSection !== 2}
       >
-        {renderSectionHeader("03", "Mở rộng & Tham chiếu")}
+        {renderSectionHeader("03", "Mở rộng (γ-Sweep)")}
 
         {showGammaSweep && hasGammaInResult ? (
           renderSectionCards(gammaModels)
         ) : (
-          <>
-            {renderReferencePanel(false)}
-            <div className="resp-card">
-              <div className="resp-title">Nhóm γ-Sweep (0.01 / 0.20 / 0.50)</div>
-              <div className="resp-sub">
-                Bật để tải thêm 3 mốc khảo sát hệ số trộn tiền huấn luyện PTX trên tập 300 mẫu.
-              </div>
-              <div>
-                <button
-                  type="button"
-                  className="secondary-btn"
-                  onClick={onEnableGammaSweep}
-                >
-                  Hiện thêm 3 mốc γ-Sweep
-                </button>
-              </div>
+          <div className="resp-card">
+            <div className="resp-title">Nhóm γ-Sweep (0.01 / 0.20 / 0.50)</div>
+            <div className="resp-sub">
+              Bật để tải thêm 3 mốc khảo sát hệ số trộn tiền huấn luyện PTX trên tập 300 mẫu.
             </div>
-          </>
+            <div>
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={onEnableGammaSweep}
+              >
+                Hiện thêm 3 mốc γ-Sweep
+              </button>
+            </div>
+          </div>
         )}
       </div>
+
+      {canShowFloatRef && (
+        <button
+          type="button"
+          className={`ref-float-btn ${showRefPanel ? "is-active-ref" : ""}`}
+          onClick={() => {
+            setShowRefPanel((prev) => {
+              if (prev) setFocusedModelKey(null);
+              return !prev;
+            });
+          }}
+        >
+          {showRefPanel ? "Ẩn Reference" : "Hiện Reference"}
+        </button>
+      )}
     </section>
   );
 };

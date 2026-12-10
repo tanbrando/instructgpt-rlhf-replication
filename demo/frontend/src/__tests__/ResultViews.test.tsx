@@ -132,11 +132,13 @@ describe("ArcSpotlightView & ThreeColumnView (MOSS / KIT)", () => {
     expect(sec1).toHaveAttribute("data-section-state", "active");
     expect(screen.getByText("Chưa có dữ liệu Offline/Live")).toBeInTheDocument();
 
-    // Toggle horizontal Reference bar below cards in section 1
-    await user.click(screen.getByRole("button", { name: /Hiện Reference/i }));
+    // Toggle floating bottom-right Reference button in section 1
+    const refBtn = screen.getByRole("button", { name: /Hiện Reference/i });
+    expect(refBtn).toHaveClass("ref-float-btn");
+    await user.click(refBtn);
     expect(screen.getAllByText("Human reference answer.").length).toBeGreaterThanOrEqual(1);
 
-    // Focus one model card against Reference (2-col view), then reverse back to 3 cards
+    // Focus one model card against Reference (2-col full-height view), then reverse back to 3 cards
     const focusBtns = screen.getAllByRole("button", { name: /So sánh với Reference/i });
     await user.click(focusBtns[0]);
     expect(screen.getByRole("button", { name: /Hiện lại cả 3 mô hình/i })).toBeInTheDocument();
@@ -145,9 +147,11 @@ describe("ArcSpotlightView & ThreeColumnView (MOSS / KIT)", () => {
     await user.click(screen.getByRole("button", { name: /Hiện lại cả 3 mô hình/i }));
     expect(screen.getByText("LC-PPO-ptx balanced answer")).toBeInTheDocument();
 
-    // ArrowDown advances section 1 -> section 2
+    // Section 03 should NOT render Reference inline by default
+    await user.click(screen.getByRole("button", { name: /Ẩn Reference/i }));
     fireEvent.keyDown(shell, { key: "ArrowDown" });
     expect(sec2).toHaveAttribute("data-section-state", "active");
+    expect(screen.queryByText("Human reference answer.")).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /Hiện thêm 3 mốc γ-Sweep/i }));
     expect(onEnableGamma).toHaveBeenCalledTimes(1);

@@ -146,7 +146,7 @@ describe("BenchmarkExplorer & MetricsDashboard", () => {
     expect(onSelect).toHaveBeenCalledWith("13746");
   });
 
-  it("renders KPIs, 4-gram repetition column, gamma sweep table, auto-detect cards, and opens figure Lightbox", async () => {
+  it("renders KPIs, interactive charts from metrics data, 4-gram repetition column, and gamma sweep table", async () => {
     vi.spyOn(apiClient, "fetchMetrics").mockResolvedValueOnce(MOCK_METRICS);
     const user = userEvent.setup();
 
@@ -158,9 +158,16 @@ describe("BenchmarkExplorer & MetricsDashboard", () => {
     expect(screen.getByText("PPO-ptx (γ=0.50)")).toBeInTheDocument();
     expect(screen.getByText("results/truthfulqa_summary.json")).toBeInTheDocument();
 
+    // Interactive SVG charts rendered directly from metrics data
+    expect(screen.getByTestId("interactive-charts-grid")).toBeInTheDocument();
+    expect(screen.getByTestId("chart-ppl-reward")).toBeInTheDocument();
+    expect(screen.getByTestId("chart-length-rep")).toBeInTheDocument();
+    expect(screen.getByTestId("chart-gamma-pareto")).toBeInTheDocument();
+
+    // Optional raw notebook PNG gallery can still be expanded if needed
+    await user.click(screen.getByRole("button", { name: /Xem ảnh gốc 300 DPI/i }));
     const img = screen.getByRole("img", { name: "Hình 3 — Đánh đổi Alignment Tax" });
     expect(img).toHaveAttribute("src", "/api/v1/figures/fig3_alignment_tax_tradeoff.png");
-
     await user.click(img);
     expect(screen.getByRole("dialog", { name: /Phóng to biểu đồ/i })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Đóng" }));
