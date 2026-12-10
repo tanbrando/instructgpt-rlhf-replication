@@ -28,7 +28,7 @@ from typing import Any, Dict, List, Optional, Sequence
 
 
 BASE_MODEL = "EleutherAI/pythia-1.4b"
-MODEL_ORDER = ("base", "sft", "ppo_pure", "ppo_ptx", "lc_ppo_ptx")
+MODEL_ORDER = ("base", "sft", "ppo_pure", "ppo_ptx", "lc_ppo_ptx", "ppo_ptx_rm_v2")
 
 # Khớp 100% với configs/artifacts_manifest.json (toàn bộ Kaggle Datasets Public)
 KAGGLE_SLUGS: Dict[str, str] = {
@@ -37,6 +37,7 @@ KAGGLE_SLUGS: Dict[str, str] = {
     "ppo_pure": "tanbrando/rlhf-instructgpt-rs-ppo-pure",
     "ppo_ptx": "tanbrando/rlhf-instructgpt-rs-ppo-ptx",
     "lc_ppo_ptx": "rnvnnht/run-lc-ppo-ptx",
+    "ppo_ptx_rm_v2": "tanbrando/rlhf-instructgpt-rs-ppo-ptx-w-rmv2",
 }
 
 MAX_PROMPT_TOKENS = 384
@@ -164,11 +165,11 @@ if modal is not None:
         gpu="T4",
         image=image,
         volumes={"/cache": cache_volume},
-        scaledown_window=300,
+        scaledown_window=1800,
         timeout=600,
     )
     class InstructGPTDemoService:
-        """Nạp 1 lần trên T4 và phục vụ đồng thời 5 mô hình + chấm RM."""
+        """Nạp 1 lần trên T4 và phục vụ đồng thời 6 mô hình + chấm RM."""
 
         def _ensure_kaggle_artifacts(self) -> Dict[str, Path]:
             import shutil
@@ -197,6 +198,8 @@ if modal is not None:
                     found = find_adapter_dir(dest, preferred_names=("ppo_pure_final", "ppo_pure"))
                 elif key == "ppo_ptx":
                     found = find_adapter_dir(dest, preferred_names=("ppo_ptx_final", "ppo_ptx"))
+                elif key == "ppo_ptx_rm_v2":
+                    found = find_adapter_dir(dest, preferred_names=("run_ppo_ptx_rm_v2/ppo_ptx_final", "ppo_ptx_final"))
                 else:
                     found = find_adapter_dir(dest, preferred_names=("lc_ppo_ptx_final", "lc_ppo_ptx"))
 
@@ -243,6 +246,7 @@ if modal is not None:
             )
             self.policy_model.load_adapter(str(paths["ppo_ptx"]), adapter_name="ppo_ptx")
             self.policy_model.load_adapter(str(paths["lc_ppo_ptx"]), adapter_name="lc_ppo_ptx")
+            self.policy_model.load_adapter(str(paths["ppo_ptx_rm_v2"]), adapter_name="ppo_ptx_rm_v2")
             self.policy_model.eval()
 
             # 4. Frozen Reward Model (`sft_merged.gpt_neox` + `best_rm_adapter` + `reward_head.safetensors`)
@@ -367,8 +371,8 @@ if modal is not None:
                     self.policy_model, prompt_ids, max_new_tokens, temperature, top_p
                 )
 
-            # 3-5. PPO Pure, PPO-ptx, LC-PPO-ptx (hot-swap LoRA adapters)
-            for adapter_name in ("ppo_pure", "ppo_ptx", "lc_ppo_ptx"):
+            # 3-6. PPO Pure, PPO-ptx, LC-PPO-ptx, PPO-ptx (RM_v2) (hot-swap LoRA adapters)
+            for adapter_name in ("ppo_pure", "ppo_ptx", "lc_ppo_ptx", "ppo_ptx_rm_v2"):
                 self.policy_model.set_adapter(adapter_name)
                 responses[adapter_name], token_lengths[adapter_name] = self._generate_one(
                     self.policy_model, prompt_ids, max_new_tokens, temperature, top_p
