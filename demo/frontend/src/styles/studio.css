@@ -816,17 +816,27 @@ body {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-height: 0;
   align-items: stretch;
-  transition:
-    flex-basis 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.h-section-cards-row.has-ref-open {
-  max-height: calc(100% - 210px);
+.h-section-cards-row.is-returning-focus {
+  animation: cardsReturnFromFocus 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardsReturnFromFocus {
+  from {
+    opacity: 0.55;
+    transform: translateX(-28px) scaleX(0.92);
+    transform-origin: left center;
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
+    transform-origin: left center;
+  }
 }
 
 .h-section-dots {
@@ -1097,28 +1107,44 @@ body {
 }
 
 .reference-box-wide {
+  height: 26vh;
   max-height: 30vh;
-  min-height: 150px;
+  min-height: 0;
   transform-origin: bottom center;
-  animation: refExpandFromBottomCenter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: refExpandFromBottomCenter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reference-box-wide.is-returning-focus {
+  animation: refReturnFromRight 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes refExpandFromBottomCenter {
   from {
     opacity: 0;
-    min-height: 0;
-    max-height: 0;
+    height: 0;
     padding-top: 0;
     padding-bottom: 0;
-    transform: translateY(24px) scale(0.84);
+    transform: translateY(16px) scale(0.92);
   }
   to {
     opacity: 1;
-    min-height: 150px;
-    max-height: 30vh;
+    height: 26vh;
     padding-top: 12px;
     padding-bottom: 12px;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes refReturnFromRight {
+  from {
+    opacity: 0.5;
+    transform: translate(36px, -72px) scaleY(1.22);
+    transform-origin: bottom right;
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scaleY(1);
+    transform-origin: bottom right;
   }
 }
 

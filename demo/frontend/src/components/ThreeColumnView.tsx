@@ -37,8 +37,10 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
   const [activeSection, setActiveSection] = useState(0);
   const [showRefPanel, setShowRefPanel] = useState(false);
   const [focusedModelKey, setFocusedModelKey] = useState<string | null>(null);
+  const [returningFromFocus, setReturningFromFocus] = useState(false);
   const shellRef = useRef<HTMLElement | null>(null);
   const lastWheelTsRef = useRef(0);
+  const returnTimerRef = useRef<number | null>(null);
 
   const baselineModels = models.filter((m) => m.group === "baseline");
   const featuredModels = models.filter((m) => m.group === "featured");
@@ -48,7 +50,28 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
 
   useEffect(() => {
     setFocusedModelKey(null);
+    setReturningFromFocus(false);
   }, [activeSection, result.matched_prompt]);
+
+  useEffect(() => {
+    return () => {
+      if (returnTimerRef.current !== null) {
+        window.clearTimeout(returnTimerRef.current);
+      }
+    };
+  }, []);
+
+  const triggerReturnFromFocus = () => {
+    setReturningFromFocus(true);
+    setFocusedModelKey(null);
+    if (returnTimerRef.current !== null) {
+      window.clearTimeout(returnTimerRef.current);
+    }
+    returnTimerRef.current = window.setTimeout(() => {
+      setReturningFromFocus(false);
+      returnTimerRef.current = null;
+    }, 450);
+  };
 
   const stepSection = (delta: number) => {
     setActiveSection((prev) => {
@@ -124,7 +147,9 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
     return (
       <div
         className={`reference-box ${
-          isSideBySide ? "reference-box-col focus-right-ref" : "reference-box-wide"
+          isSideBySide
+            ? "reference-box-col focus-right-ref"
+            : `reference-box-wide ${returningFromFocus ? "is-returning-focus" : ""}`
         }`}
       >
         <div className="reference-head">
@@ -155,7 +180,7 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
               repetitionWarnPct={repetitionWarnPct}
               focusAction={{
                 isFocused: true,
-                onToggleFocus: () => setFocusedModelKey(null),
+                onToggleFocus: triggerReturnFromFocus,
               }}
             />
           </div>
@@ -169,7 +194,7 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
         <div
           className={`h-section-cards-row ${
             hasRef && showRefPanel ? "has-ref-open" : ""
-          }`}
+          } ${returningFromFocus ? "is-returning-focus" : ""}`}
         >
           {sectionModels.map((m) => (
             <ModelCard

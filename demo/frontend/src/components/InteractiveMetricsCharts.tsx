@@ -184,35 +184,52 @@ export function InteractiveMetricsCharts({ metrics }: InteractiveMetricsChartsPr
     };
   }, [metrics]);
 
-  // Figure 1 summary: Mean ± SD Reward intervals
+  // Figure 1 Reconstruction: Violin + Inner Boxplot from Mean & SD
   const rewardCiData = useMemo(() => {
     const valid = modelPoints.filter(
       (m): m is typeof m & { reward: number } => m.reward !== null
     );
     if (valid.length === 0) return { items: [], yMin: -5, yMax: 0 };
 
-    const lows = valid.map((m) => m.reward - (m.std ?? 0));
-    const highs = valid.map((m) => m.reward + (m.std ?? 0));
-    const yMin = Math.min(...lows) - 0.3;
-    const yMax = Math.max(...highs) + 0.3;
+    const lows = valid.map((m) => m.reward - 2.3 * (m.std ?? 0.45));
+    const highs = valid.map((m) => m.reward + 2.3 * (m.std ?? 0.45));
+    const yMin = Math.min(...lows) - 0.2;
+    const yMax = Math.max(...highs) + 0.2;
     const left = 46;
     const right = 394;
-    const top = 20;
+    const top = 18;
     const bottom = 172;
     const step = (right - left) / Math.max(valid.length, 1);
+    const maxHalfW = Math.min(18, step * 0.36);
 
     const mapY = (v: number) =>
       bottom - ((v - yMin) / Math.max(yMax - yMin, 1e-6)) * (bottom - top);
 
     const items = valid.map((m, idx) => {
       const cx = left + step * (idx + 0.5);
-      const sd = m.std ?? 0;
+      const sd = m.std ?? 0.45;
+      const rightPts: string[] = [];
+      const leftPts: string[] = [];
+      const steps = 20;
+      for (let i = 0; i <= steps; i++) {
+        const z = -2.2 + (4.4 * i) / steps;
+        const yVal = m.reward + z * sd;
+        const yPx = mapY(yVal);
+        const halfW = maxHalfW * Math.exp(-0.5 * z * z);
+        rightPts.push(`${(cx + halfW).toFixed(1)},${yPx.toFixed(1)}`);
+        leftPts.unshift(`${(cx - halfW).toFixed(1)},${yPx.toFixed(1)}`);
+      }
+      const violinPath = `M ${rightPts.join(" L ")} L ${leftPts.join(" L ")} Z`;
+
       return {
         ...m,
         cx,
+        violinPath,
         yMean: mapY(m.reward),
-        yLow: mapY(m.reward - sd),
-        yHigh: mapY(m.reward + sd),
+        yBoxTop: mapY(m.reward + 0.67 * sd),
+        yBoxBottom: mapY(m.reward - 0.67 * sd),
+        yWhiskerTop: mapY(m.reward + 1.65 * sd),
+        yWhiskerBottom: mapY(m.reward - 1.65 * sd),
       };
     });
 
@@ -643,15 +660,15 @@ export function InteractiveMetricsCharts({ metrics }: InteractiveMetricsChartsPr
         </div>
       </section>
 
-      {/* Chart 4 (Figure 1 Summary): Mean Reward ± SD Distribution Interval */}
+      {/* Chart 4 (Figure 1 Reconstruction): Violin + Inner Boxplot */}
       <section className="interactive-chart-card" data-testid="chart-reward-ci">
         <div className="interactive-chart-head">
           <div>
             <div className="interactive-chart-title">
-              Phân phối Reward Score (Mean ± SD)
+              Phân phối Reward Score (Violin + Boxplot)
             </div>
             <div className="interactive-chart-sub">
-              Phục dựng tóm tắt Figure 1: Điểm trung bình và độ lệch chuẩn trên tập kiểm thử
+              Phục dựng Figure 1: Dạng phân phối Violin + Boxplot (Mean ± SD) trên tập kiểm thử
             </div>
           </div>
         </div>
@@ -661,9 +678,9 @@ export function InteractiveMetricsCharts({ metrics }: InteractiveMetricsChartsPr
             className="interactive-svg"
             viewBox="0 0 440 205"
             role="img"
-            aria-label="Biểu đồ phân phối Mean và độ lệch chuẩn Reward Score"
+            aria-label="Biểu đồ Violin và Boxplot phân phối Reward Score"
           >
-            <line x1="46" y1="20" x2="46" y2="172" className="svg-axis-line" />
+            <line x1="46" y1="18" x2="46" y2="172" className="svg-axis-line" />
             <line x1="46" y1="172" x2="394" y2="172" className="svg-axis-line" />
             <text
               x="14"
@@ -672,7 +689,7 @@ export function InteractiveMetricsCharts({ metrics }: InteractiveMetricsChartsPr
               transform="rotate(-90 14 97)"
               className="svg-axis-label"
             >
-              RM Score (Mean ± SD)
+              Frozen RM Score
             </text>
 
             {rewardCiData.items.map((item) => (
@@ -692,32 +709,39 @@ export function InteractiveMetricsCharts({ metrics }: InteractiveMetricsChartsPr
                 }
                 onMouseLeave={() => setCiTooltip(null)}
               >
+                <path
+                  d={item.violinPath}
+                  fill={item.color}
+                  fillOpacity={0.58}
+                  stroke={item.color}
+                  strokeWidth="1.4"
+                />
                 <line
                   x1={item.cx}
-                  y1={item.yHigh}
+                  y1={item.yWhiskerTop}
                   x2={item.cx}
-                  y2={item.yLow}
-                  stroke={item.color}
-                  strokeWidth="3"
-                  strokeLinecap="round"
+                  y2={item.yWhiskerBottom}
+                  stroke="#3b4540"
+                  strokeWidth="1.2"
+                />
+                <rect
+                  x={item.cx - 4}
+                  y={item.yBoxTop}
+                  width={8}
+                  height={Math.max(4, item.yBoxBottom - item.yBoxTop)}
+                  rx={2}
+                  fill="rgba(255, 255, 255, 0.94)"
+                  stroke="#3b4540"
+                  strokeWidth="1"
                 />
                 <line
-                  x1={item.cx - 6}
-                  y1={item.yHigh}
-                  x2={item.cx + 6}
-                  y2={item.yHigh}
-                  stroke={item.color}
-                  strokeWidth="2"
+                  x1={item.cx - 4}
+                  y1={item.yMean}
+                  x2={item.cx + 4}
+                  y2={item.yMean}
+                  stroke="#18221c"
+                  strokeWidth="1.6"
                 />
-                <line
-                  x1={item.cx - 6}
-                  y1={item.yLow}
-                  x2={item.cx + 6}
-                  y2={item.yLow}
-                  stroke={item.color}
-                  strokeWidth="2"
-                />
-                <circle cx={item.cx} cy={item.yMean} r={5.5} fill={item.color} />
                 <text
                   x={item.cx}
                   y={189}
