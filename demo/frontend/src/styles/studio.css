@@ -2133,7 +2133,7 @@ code {
   min-height: 0;
   height: 100%;
   overflow-y: auto;
-  scroll-snap-type: y proximity;
+  scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
 }
@@ -2144,14 +2144,14 @@ code {
 
 .metrics-snap-page {
   height: auto;
-  min-height: 82vh;
+  min-height: 100%;
   flex-shrink: 0;
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   overflow: visible;
-  padding: 6px 34px 32px 4px;
+  padding: 6px 34px 28px 4px;
 }
 
 .metrics-snap-page .editorial-hero-stamp {
@@ -2193,7 +2193,7 @@ code {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
-  min-height: 84vh;
+  min-height: 100%;
   align-items: stretch;
   align-content: stretch;
 }
@@ -2203,27 +2203,57 @@ code {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 70vh;
+  min-height: 76vh;
 }
 
 .chart-branch-pair .interactive-svg-wrap {
   flex: 1;
   display: flex;
-  align-items: center;
+  align-items: stretch;
 }
 
 .chart-branch-pair .interactive-svg {
   width: 100%;
   height: 100%;
-  max-height: 56vh;
+  min-height: 54vh;
+  max-height: 66vh;
 }
 
 .chart-branch-single {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  min-height: 84vh;
-  justify-content: center;
+  min-height: 100%;
+  justify-content: flex-start;
+}
+
+.win-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.win-filter-chip {
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 6px 13px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(214, 211, 200, 0.55);
+  color: var(--moss-ink);
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.win-filter-chip:hover {
+  background: rgba(183, 217, 193, 0.7);
+  transform: translateY(-1px);
+}
+
+.win-filter-chip.is-active {
+  background: var(--calm-forest);
+  color: var(--calm-ivory);
 }
 
 .win-rate-split-grid {
@@ -2232,6 +2262,43 @@ code {
   gap: 20px;
   flex: 1;
   align-content: space-evenly;
+}
+
+.win-rate-single-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.win-rate-single-col .win-rate-list {
+  gap: 14px;
+}
+
+.win-rate-row.is-detailed {
+  grid-template-columns: 185px minmax(0, 1fr) 170px;
+  gap: 14px;
+}
+
+.win-rate-row.is-detailed .win-rate-pair {
+  font-size: 0.9rem;
+}
+
+.win-rate-row.is-detailed .win-rate-bar {
+  height: 28px;
+}
+
+.win-rate-row.is-detailed .win-seg {
+  font-size: 0.78rem;
+}
+
+.win-rate-detail-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--moss-ink-secondary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
 }
 
 @media (max-width: 1040px) {

@@ -42,6 +42,7 @@ export function InteractiveMetricsCharts({
   const [lenTooltip, setLenTooltip] = useState<TooltipState | null>(null);
   const [paretoTooltip, setParetoTooltip] = useState<TooltipState | null>(null);
   const [ciTooltip, setCiTooltip] = useState<TooltipState | null>(null);
+  const [selectedPairModel, setSelectedPairModel] = useState<string | null>(null);
 
   const modelPoints = useMemo(() => {
     return FULL_MODEL_ORDER.map((m) => ({
@@ -75,8 +76,8 @@ export function InteractiveMetricsCharts({
 
     const left = 48;
     const right = 392;
-    const top = 22;
-    const bottom = 172;
+    const top = 26;
+    const bottom = 274;
     const span = right - left;
     const step = span / Math.max(valid.length, 1);
     const barW = Math.min(28, step * 0.56);
@@ -129,8 +130,8 @@ export function InteractiveMetricsCharts({
 
     const left = 52;
     const right = 388;
-    const top = 22;
-    const bottom = 172;
+    const top = 26;
+    const bottom = 274;
     const span = right - left;
 
     const mapYReward = (r: number) =>
@@ -199,8 +200,8 @@ export function InteractiveMetricsCharts({
 
     const left = 46;
     const right = 394;
-    const top = 18;
-    const bottom = 172;
+    const top = 22;
+    const bottom = 274;
 
     if (hasEmpirical) {
       const valid = distOrder
@@ -314,10 +315,31 @@ export function InteractiveMetricsCharts({
   const maxTokens = Math.max(1, ...modelPoints.map((m) => m.tokens ?? 0));
   const maxRep = Math.max(1, ...modelPoints.map((m) => m.rep4 ?? 0));
 
-  const renderWinRateColumn = (rows: typeof winRates) => (
+  const pairModels = useMemo(() => {
+    const seen = new Set<string>();
+    winRates.forEach((item) => {
+      item.pair.split(" vs ").forEach((part) => {
+        const clean = part.trim();
+        if (clean) seen.add(clean);
+      });
+    });
+    return Array.from(seen);
+  }, [winRates]);
+
+  const filteredWinRates = useMemo(() => {
+    if (!selectedPairModel) return winRates;
+    return winRates.filter((item) =>
+      item.pair
+        .split(" vs ")
+        .map((s) => s.trim())
+        .includes(selectedPairModel)
+    );
+  }, [winRates, selectedPairModel]);
+
+  const renderWinRateColumn = (rows: typeof winRates, showDetails = false) => (
     <div className="win-rate-list">
       {rows.map((item) => (
-        <div key={item.pair} className="win-rate-row">
+        <div key={item.pair} className={`win-rate-row ${showDetails ? "is-detailed" : ""}`}>
           <span className="win-rate-pair" title={item.pair}>
             {item.pair}
           </span>
@@ -328,31 +350,36 @@ export function InteractiveMetricsCharts({
                 style={{ width: `${item.winPct}%`, background: WIN_COLOR }}
                 title={`Win: ${item.win} (${item.winPct.toFixed(1)}%)`}
               >
-                {item.winPct >= 16 ? `${item.winPct.toFixed(1)}%` : ""}
+                {item.winPct >= 14 ? `${item.winPct.toFixed(1)}%` : ""}
               </div>
               <div
                 className="win-seg win-seg-tie"
                 style={{ width: `${item.tiePct}%`, background: TIE_COLOR }}
                 title={`Tie: ${item.tie} (${item.tiePct.toFixed(1)}%)`}
               >
-                {item.tiePct >= 12 ? `${item.tiePct.toFixed(1)}%` : ""}
+                {item.tiePct >= 10 ? `${item.tiePct.toFixed(1)}%` : ""}
               </div>
               <div
                 className="win-seg"
                 style={{ width: `${item.losePct}%`, background: LOSE_COLOR }}
                 title={`Lose: ${item.lose} (${item.losePct.toFixed(1)}%)`}
               >
-                {item.losePct >= 16 ? `${item.losePct.toFixed(1)}%` : ""}
+                {item.losePct >= 14 ? `${item.losePct.toFixed(1)}%` : ""}
               </div>
             </div>
             <div className="win-parity-line" aria-hidden="true" />
           </div>
+          {showDetails && (
+            <span className="win-rate-detail-text">
+              W {item.winPct.toFixed(1)}% · T {item.tiePct.toFixed(1)}% · L {item.losePct.toFixed(1)}%
+            </span>
+          )}
         </div>
       ))}
     </div>
   );
 
-  const winMid = Math.ceil(winRates.length / 2);
+  const winMid = Math.ceil(filteredWinRates.length / 2);
 
   return (
     <div className="interactive-charts-branches" data-testid="interactive-charts-grid">
@@ -374,28 +401,28 @@ export function InteractiveMetricsCharts({
         <div className="interactive-svg-wrap">
           <svg
             className="interactive-svg"
-            viewBox="0 0 440 205"
+            viewBox="0 0 440 310"
             role="img"
             aria-label="Biểu đồ Alignment Tax Trade-off Mean Reward và WikiText Perplexity"
           >
-            <line x1="48" y1="22" x2="48" y2="172" className="svg-axis-line" />
-            <line x1="392" y1="22" x2="392" y2="172" className="svg-axis-line" />
-            <line x1="48" y1="172" x2="392" y2="172" className="svg-axis-line" />
+            <line x1="48" y1="26" x2="48" y2="274" className="svg-axis-line" />
+            <line x1="392" y1="26" x2="392" y2="274" className="svg-axis-line" />
+            <line x1="48" y1="274" x2="392" y2="274" className="svg-axis-line" />
 
             <text
               x="14"
-              y="97"
+              y="150"
               textAnchor="middle"
-              transform="rotate(-90 14 97)"
+              transform="rotate(-90 14 150)"
               className="svg-axis-label"
             >
               Mean RM (↑)
             </text>
             <text
               x="426"
-              y="97"
+              y="150"
               textAnchor="middle"
-              transform="rotate(90 426 97)"
+              transform="rotate(90 426 150)"
               className="svg-axis-label"
               style={{ fill: "#c62828" }}
             >
@@ -414,7 +441,7 @@ export function InteractiveMetricsCharts({
                       `WikiText PPL: ${formatNumber(item.ppl, 2)}`,
                     ],
                     xPct: (item.cx / 440) * 100,
-                    yPct: (Math.min(item.barTop, item.pplY ?? item.barTop) / 205) * 100,
+                    yPct: (Math.min(item.barTop, item.pplY ?? item.barTop) / 310) * 100,
                   })
                 }
                 onMouseLeave={() => setFig3Tooltip(null)}
@@ -438,7 +465,7 @@ export function InteractiveMetricsCharts({
                 </text>
                 <text
                   x={item.cx}
-                  y={188}
+                  y={292}
                   textAnchor="middle"
                   className="svg-axis-label"
                 >
@@ -513,17 +540,17 @@ export function InteractiveMetricsCharts({
         <div className="interactive-svg-wrap">
           <svg
             className="interactive-svg"
-            viewBox="0 0 440 205"
+            viewBox="0 0 440 310"
             role="img"
             aria-label="Biểu đồ phân phối Reward Score"
           >
-            <line x1="46" y1="18" x2="46" y2="172" className="svg-axis-line" />
-            <line x1="46" y1="172" x2="394" y2="172" className="svg-axis-line" />
+            <line x1="46" y1="22" x2="46" y2="274" className="svg-axis-line" />
+            <line x1="46" y1="274" x2="394" y2="274" className="svg-axis-line" />
             <text
               x="14"
-              y="97"
+              y="148"
               textAnchor="middle"
-              transform="rotate(-90 14 97)"
+              transform="rotate(-90 14 148)"
               className="svg-axis-label"
             >
               Frozen RM Score
@@ -546,7 +573,7 @@ export function InteractiveMetricsCharts({
                           `Std Dev: ±${formatNumber(item.std, 4)}`,
                         ],
                     xPct: (item.cx / 440) * 100,
-                    yPct: (item.yMedian / 205) * 100,
+                    yPct: (item.yMedian / 310) * 100,
                   })
                 }
                 onMouseLeave={() => setCiTooltip(null)}
@@ -619,7 +646,7 @@ export function InteractiveMetricsCharts({
                 )}
                 <text
                   x={item.cx}
-                  y={189}
+                  y={292}
                   textAnchor="middle"
                   className="svg-axis-label"
                 >
@@ -665,19 +692,19 @@ export function InteractiveMetricsCharts({
         <div className="interactive-svg-wrap">
           <svg
             className="interactive-svg"
-            viewBox="0 0 440 205"
+            viewBox="0 0 440 310"
             role="img"
             aria-label="Biểu đồ đường cong Pareto gamma-sweep"
           >
-            <line x1="52" y1="22" x2="52" y2="172" className="svg-axis-line" />
-            <line x1="388" y1="22" x2="388" y2="172" className="svg-axis-line" />
-            <line x1="52" y1="172" x2="388" y2="172" className="svg-axis-line" />
+            <line x1="52" y1="26" x2="52" y2="274" className="svg-axis-line" />
+            <line x1="388" y1="26" x2="388" y2="274" className="svg-axis-line" />
+            <line x1="52" y1="274" x2="388" y2="274" className="svg-axis-line" />
 
             <text
               x="14"
-              y="97"
+              y="150"
               textAnchor="middle"
-              transform="rotate(-90 14 97)"
+              transform="rotate(-90 14 150)"
               className="svg-axis-label"
               style={{ fill: "#1f4e78" }}
             >
@@ -685,9 +712,9 @@ export function InteractiveMetricsCharts({
             </text>
             <text
               x="426"
-              y="97"
+              y="150"
               textAnchor="middle"
-              transform="rotate(90 426 97)"
+              transform="rotate(90 426 150)"
               className="svg-axis-label"
               style={{ fill: "#c62828" }}
             >
@@ -748,7 +775,7 @@ export function InteractiveMetricsCharts({
                       `Tax recovery: ${formatNumber(pt.tax_recovery_pct_vs_ppo_pure, 1)}%`,
                     ],
                     xPct: (pt.cx / 440) * 100,
-                    yPct: ((pt.rmY ?? pt.pplY ?? 90) / 205) * 100,
+                    yPct: ((pt.rmY ?? pt.pplY ?? 140) / 310) * 100,
                   })
                 }
                 onMouseLeave={() => setParetoTooltip(null)}
@@ -783,7 +810,7 @@ export function InteractiveMetricsCharts({
                     </text>
                   </>
                 )}
-                <text x={pt.cx} y={189} textAnchor="middle" className="svg-axis-label">
+                <text x={pt.cx} y={292} textAnchor="middle" className="svg-axis-label">
                   γ={pt.gamma}
                 </text>
               </g>
@@ -800,7 +827,7 @@ export function InteractiveMetricsCharts({
                       `PPL: ${formatNumber(fig6Data.lcMapped!.wikitext_ppl, 2)}`,
                     ],
                     xPct: (fig6Data.lcMapped!.cx / 440) * 100,
-                    yPct: ((fig6Data.lcMapped!.rmY ?? 85) / 205) * 100,
+                    yPct: ((fig6Data.lcMapped!.rmY ?? 140) / 310) * 100,
                   })
                 }
                 onMouseLeave={() => setParetoTooltip(null)}
@@ -928,15 +955,44 @@ export function InteractiveMetricsCharts({
                     Pairwise Win / Tie / Lose Rates (InstructGPT Style)
                   </div>
                   <div className="interactive-chart-sub">
-                    Phục dựng Figure 2 (chia 2 cột): Đường nét đứt 50% Parity · Xanh = Win · Xám = Tie · Đỏ = Lose
+                    Chọn 1 mô hình để lọc các cặp liên quan hoặc xem toàn bộ (50% Parity · Xanh = Win · Xám = Tie · Đỏ = Lose)
                   </div>
                 </div>
               </div>
 
-              <div className="win-rate-split-grid">
-                {renderWinRateColumn(winRates.slice(0, winMid))}
-                {renderWinRateColumn(winRates.slice(winMid))}
+              <div className="win-filter-bar" role="group" aria-label="Lọc theo mô hình Pairwise">
+                <button
+                  type="button"
+                  className={`win-filter-chip ${selectedPairModel === null ? "is-active" : ""}`}
+                  onClick={() => setSelectedPairModel(null)}
+                >
+                  Tất cả ({winRates.length})
+                </button>
+                {pairModels.map((modelName) => {
+                  const active = selectedPairModel === modelName;
+                  return (
+                    <button
+                      key={modelName}
+                      type="button"
+                      className={`win-filter-chip ${active ? "is-active" : ""}`}
+                      onClick={() => setSelectedPairModel(active ? null : modelName)}
+                    >
+                      {modelName}
+                    </button>
+                  );
+                })}
               </div>
+
+              {selectedPairModel || filteredWinRates.length <= 6 ? (
+                <div className="win-rate-single-col">
+                  {renderWinRateColumn(filteredWinRates, true)}
+                </div>
+              ) : (
+                <div className="win-rate-split-grid">
+                  {renderWinRateColumn(filteredWinRates.slice(0, winMid))}
+                  {renderWinRateColumn(filteredWinRates.slice(winMid))}
+                </div>
+              )}
             </section>
           )}
           {rawFiguresSlot}
