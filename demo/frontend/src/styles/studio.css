@@ -755,7 +755,7 @@ body {
   inset: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 14px;
   padding: 8px 4px 16px;
   transform-origin: center center;
@@ -816,9 +816,17 @@ body {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
   align-items: stretch;
+  transition:
+    flex-basis 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.h-section-cards-row.has-ref-open {
+  max-height: calc(100% - 210px);
 }
 
 .h-section-dots {
@@ -1035,9 +1043,10 @@ body {
   animation: focusCardToLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.focus-left-slot > .model-card {
+.focus-left-slot > * {
   height: 100%;
   flex: 1;
+  min-height: 0;
 }
 
 .focus-right-ref {
@@ -1068,15 +1077,6 @@ body {
   }
 }
 
-.reference-box-col {
-  max-height: none;
-  height: 100%;
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-
 .reference-box {
   background: rgba(183, 217, 193, 0.65);
   border: none;
@@ -1087,9 +1087,39 @@ body {
   flex-shrink: 0;
 }
 
+.reference-box-col {
+  max-height: none;
+  height: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
 .reference-box-wide {
   max-height: 30vh;
   min-height: 150px;
+  transform-origin: bottom center;
+  animation: refExpandFromBottomCenter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes refExpandFromBottomCenter {
+  from {
+    opacity: 0;
+    min-height: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    transform: translateY(24px) scale(0.84);
+  }
+  to {
+    opacity: 1;
+    min-height: 150px;
+    max-height: 30vh;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .ref-float-btn {

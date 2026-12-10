@@ -166,7 +166,11 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
 
     return (
       <>
-        <div className="h-section-cards-row">
+        <div
+          className={`h-section-cards-row ${
+            hasRef && showRefPanel ? "has-ref-open" : ""
+          }`}
+        >
           {sectionModels.map((m) => (
             <ModelCard
               key={m.key}
