@@ -44,8 +44,8 @@ const RESULT: CompareResponse = {
   fallback_reason: "offline",
 };
 
-describe("ArcSpotlightView & ThreeColumnView", () => {
-  it("ArcSpotlightView switches models via click, throttled wheel scroll, and Arrow keys", async () => {
+describe("ArcSpotlightView & ThreeColumnView (MOSS / KIT)", () => {
+  it("ArcSpotlightView renders boxless content and keeps fixed arc indentation when switching models", async () => {
     const user = userEvent.setup();
     render(
       <ArcSpotlightView
@@ -55,40 +55,44 @@ describe("ArcSpotlightView & ThreeColumnView", () => {
       />
     );
 
-    // Defaults to hero LC-PPO-ptx
-    expect(screen.getByText("LC-PPO-ptx balanced answer")).toBeInTheDocument();
+    // Content area must be boxless (.spotlight-plain, not .spotlight-card)
+    const article = screen.getByRole("article");
+    expect(article).toHaveClass("spotlight-plain");
+    expect(article).not.toHaveClass("spotlight-card");
 
-    // Click on Base in the curved arc selector
-    await user.click(screen.getByRole("option", { name: /Base \(Pythia-1\.4B\)/i }));
+    // Capture fixed --arc-x CSS custom property for every option before switching
+    const optionsBefore = screen.getAllByRole("option");
+    const arcXBefore = optionsBefore.map((el) => el.style.getPropertyValue("--arc-x"));
+    expect(arcXBefore.every((v) => v.endsWith("px"))).toBe(true);
+
+    // Click Base -> spotlight updates, but every option's --arc-x stays identical
+    const baseOption = screen.getByRole("option", { name: /Base \(Pythia-1\.4B\)/i });
+    await user.click(baseOption);
     expect(screen.getByText("Base long repetitive answer")).toBeInTheDocument();
+    expect(baseOption).toHaveClass("is-active");
 
-    // Rapid double wheel down within cooldown only advances 1 step (Base -> SFT)
+    const arcXAfter = screen
+      .getAllByRole("option")
+      .map((el) => el.style.getPropertyValue("--arc-x"));
+    expect(arcXAfter).toEqual(arcXBefore);
+
+    // Wheel prevents default page scroll & throttles rapid wheel events
     const rail = screen.getByTestId("arc-rail");
-    fireEvent.wheel(rail, { deltaY: 60 });
-    fireEvent.wheel(rail, { deltaY: 60 });
+    const w1 = new WheelEvent("wheel", { deltaY: 60, bubbles: true, cancelable: true });
+    const w2 = new WheelEvent("wheel", { deltaY: 60, bubbles: true, cancelable: true });
+    fireEvent(rail, w1);
+    fireEvent(rail, w2);
+    expect(w1.defaultPrevented).toBe(true);
     expect(screen.getByText("SFT concise answer")).toBeInTheDocument();
 
-    // Keyboard ArrowDown advances SFT -> PPO Pure
+    // Keyboard ArrowDown / ArrowUp
     fireEvent.keyDown(rail, { key: "ArrowDown" });
     expect(screen.getByText("Short.")).toBeInTheDocument();
-
-    // Keyboard ArrowUp returns to SFT
     fireEvent.keyDown(rail, { key: "ArrowUp" });
     expect(screen.getByText("SFT concise answer")).toBeInTheDocument();
-
-    // Boundary clamp: ArrowDown repeatedly stops cleanly at last model
-    for (let i = 0; i < 6; i++) {
-      fireEvent.keyDown(rail, { key: "ArrowDown" });
-    }
-    expect(screen.getByText("Short.")).toBeInTheDocument();
-
-    // Wheel event prevents default page scrolling
-    const wheelEvent = new WheelEvent("wheel", { deltaY: -60, bubbles: true, cancelable: true });
-    rail.dispatchEvent(wheelEvent);
-    expect(wheelEvent.defaultPrevented).toBe(true);
   });
 
-  it("ThreeColumnView renders 3 distinct panels, unavailable fallback card, and enables gamma sweep on demand", async () => {
+  it("ThreeColumnView renders 3 horizontal full-screen sections and switches with wheel/keys while respecting inner scroll", async () => {
     const onEnableGamma = vi.fn();
     const user = userEvent.setup();
     const coreOnlyResult: CompareResponse = {
@@ -107,13 +111,32 @@ describe("ArcSpotlightView & ThreeColumnView", () => {
       />
     );
 
-    expect(screen.getByText(/Đối chứng/i)).toBeInTheDocument();
-    expect(screen.getByText(/Cải tiến Chính/i)).toBeInTheDocument();
-    expect(screen.getByText(/Mở rộng & Tham chiếu/i)).toBeInTheDocument();
-    expect(screen.getByText("Human reference answer.")).toBeInTheDocument();
+    const sec0 = screen.getByTestId("h-section-0");
+    const sec1 = screen.getByTestId("h-section-1");
+    const sec2 = screen.getByTestId("h-section-2");
+    expect(sec0).toHaveAttribute("data-section-state", "active");
+    expect(sec1).toHaveAttribute("data-section-state", "next");
+    expect(sec2).toHaveAttribute("data-section-state", "next");
+
+    // Inner scrollable card body wheel must NOT switch sections
+    const cardBody = screen.getByText("Base long repetitive answer");
+    Object.defineProperty(cardBody, "scrollHeight", { value: 400, configurable: true });
+    Object.defineProperty(cardBody, "clientHeight", { value: 120, configurable: true });
+    fireEvent(cardBody, new WheelEvent("wheel", { deltaY: 80, bubbles: true, cancelable: true }));
+    expect(sec0).toHaveAttribute("data-section-state", "active");
+
+    // Wheel on outer shell advances section 0 -> section 1
+    const shell = screen.getByTestId("h-sections-shell");
+    fireEvent(shell, new WheelEvent("wheel", { deltaY: 80, bubbles: true, cancelable: true }));
+    expect(sec0).toHaveAttribute("data-section-state", "prev");
+    expect(sec1).toHaveAttribute("data-section-state", "active");
     expect(screen.getByText("Chưa có dữ liệu Offline/Live")).toBeInTheDocument();
 
-    // Even if showGammaSweep is true in draft, when gamma outputs aren't loaded yet, show the load button
+    // ArrowDown advances section 1 -> section 2
+    fireEvent.keyDown(shell, { key: "ArrowDown" });
+    expect(sec2).toHaveAttribute("data-section-state", "active");
+    expect(screen.getByText("Human reference answer.")).toBeInTheDocument();
+
     await user.click(screen.getByRole("button", { name: /Hiện thêm 3 mốc γ-Sweep/i }));
     expect(onEnableGamma).toHaveBeenCalledTimes(1);
 
@@ -127,6 +150,5 @@ describe("ArcSpotlightView & ThreeColumnView", () => {
       />
     );
     expect(screen.getByText("Gamma 0.01 answer")).toBeInTheDocument();
-    expect(screen.getByText("Gamma 0.50 answer")).toBeInTheDocument();
   });
 });

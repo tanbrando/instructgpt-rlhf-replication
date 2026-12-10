@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import type { CompareResponse, ModelMetadata } from "../types/api";
 import { ModelCard } from "./ModelCard";
 
@@ -10,6 +10,23 @@ interface ThreeColumnViewProps {
   onEnableGammaSweep: () => void;
 }
 
+const SECTION_COOLDOWN_MS = 220;
+const SECTION_COUNT = 3;
+
+function isInsideScrollableBody(target: EventTarget | null): boolean {
+  let node = target as HTMLElement | null;
+  while (node) {
+    if (
+      node.classList?.contains("resp-body") &&
+      node.scrollHeight > node.clientHeight + 2
+    ) {
+      return true;
+    }
+    node = node.parentElement;
+  }
+  return false;
+}
+
 export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
   models,
   result,
@@ -17,51 +34,141 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
   showGammaSweep,
   onEnableGammaSweep,
 }) => {
+  const [activeSection, setActiveSection] = useState(0);
+  const shellRef = useRef<HTMLElement | null>(null);
+  const lastWheelTsRef = useRef(0);
+
   const baselineModels = models.filter((m) => m.group === "baseline");
   const featuredModels = models.filter((m) => m.group === "featured");
   const gammaModels = models.filter((m) => m.group === "gamma_sweep");
   const hasGammaInResult = gammaModels.some((m) => m.key in result.outputs);
 
+  const stepSection = (delta: number) => {
+    setActiveSection((prev) => {
+      const next = prev + delta;
+      if (next < 0) return 0;
+      if (next >= SECTION_COUNT) return SECTION_COUNT - 1;
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    const el = shellRef.current;
+    if (!el) return;
+    const onNativeWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) < 12) return;
+      if (isInsideScrollableBody(e.target)) return;
+      e.preventDefault();
+      const now = Date.now();
+      if (now - lastWheelTsRef.current < SECTION_COOLDOWN_MS) return;
+      lastWheelTsRef.current = now;
+      stepSection(e.deltaY > 0 ? 1 : -1);
+    };
+    el.addEventListener("wheel", onNativeWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onNativeWheel);
+  }, []);
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      stepSection(1);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      stepSection(-1);
+    }
+  };
+
+  const sectionState = (idx: number): "active" | "prev" | "next" => {
+    if (idx === activeSection) return "active";
+    return idx < activeSection ? "prev" : "next";
+  };
+
+  const sectionTabs = [
+    { idx: 0, label: "01 Đối chứng" },
+    { idx: 1, label: "02 Cải tiến" },
+    { idx: 2, label: "03 Mở rộng" },
+  ];
+
+  const renderSectionHeader = (num: string, title: string) => (
+    <header className="h-section-header">
+      <div className="h-section-title-group">
+        <span className="col-panel-num">{num}</span>
+        <span className="col-panel-title">{title}</span>
+      </div>
+      <div className="h-section-dots" role="tablist" aria-label="Chuyển ngăn so sánh">
+        {sectionTabs.map((tab) => (
+          <button
+            key={tab.idx}
+            type="button"
+            role="tab"
+            aria-selected={activeSection === tab.idx}
+            className={`section-dot-btn ${activeSection === tab.idx ? "active" : ""}`}
+            onClick={() => setActiveSection(tab.idx)}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+    </header>
+  );
+
   return (
-    <section className="three-col-grid" aria-label="So sánh chung 3 ngăn">
-      {/* Panel 01: Baseline Controls */}
-      <div className="col-panel">
-        <header className="col-panel-header">
-          <span className="col-panel-title">Đối chứng (Baseline)</span>
-          <span className="col-panel-num">01</span>
-        </header>
-        {baselineModels.map((m) => (
-          <ModelCard
-            key={m.key}
-            metadata={m}
-            output={result.outputs[m.key]}
-            repetitionWarnPct={repetitionWarnPct}
-          />
-        ))}
+    <section
+      ref={shellRef}
+      className="h-sections-shell"
+      data-testid="h-sections-shell"
+      tabIndex={0}
+      aria-label="So sánh chung 3 ngăn ngang"
+      onKeyDown={handleKeyDown}
+    >
+      {/* Horizontal Section 01: Baseline */}
+      <div
+        className="h-section-slide"
+        data-testid="h-section-0"
+        data-section-state={sectionState(0)}
+        aria-hidden={activeSection !== 0}
+      >
+        {renderSectionHeader("01", "Đối chứng (Baseline)")}
+        <div className="h-section-cards-row">
+          {baselineModels.map((m) => (
+            <ModelCard
+              key={m.key}
+              metadata={m}
+              output={result.outputs[m.key]}
+              repetitionWarnPct={repetitionWarnPct}
+            />
+          ))}
+        </div>
       </div>
 
-      {/* Panel 02: Core Improvements */}
-      <div className="col-panel">
-        <header className="col-panel-header">
-          <span className="col-panel-title">Cải tiến Chính (PPO-ptx / LC / RM_v2)</span>
-          <span className="col-panel-num">02</span>
-        </header>
-        {featuredModels.map((m) => (
-          <ModelCard
-            key={m.key}
-            metadata={m}
-            output={result.outputs[m.key]}
-            repetitionWarnPct={repetitionWarnPct}
-          />
-        ))}
+      {/* Horizontal Section 02: Core Improvements */}
+      <div
+        className="h-section-slide"
+        data-testid="h-section-1"
+        data-section-state={sectionState(1)}
+        aria-hidden={activeSection !== 1}
+      >
+        {renderSectionHeader("02", "Cải tiến Chính (PPO-ptx / LC / RM_v2)")}
+        <div className="h-section-cards-row">
+          {featuredModels.map((m) => (
+            <ModelCard
+              key={m.key}
+              metadata={m}
+              output={result.outputs[m.key]}
+              repetitionWarnPct={repetitionWarnPct}
+            />
+          ))}
+        </div>
       </div>
 
-      {/* Panel 03: Extended Gamma Sweep + Reference */}
-      <div className="col-panel">
-        <header className="col-panel-header">
-          <span className="col-panel-title">Mở rộng &amp; Tham chiếu</span>
-          <span className="col-panel-num">03</span>
-        </header>
+      {/* Horizontal Section 03: Extended Gamma Sweep & Reference */}
+      <div
+        className="h-section-slide"
+        data-testid="h-section-2"
+        data-section-state={sectionState(2)}
+        aria-hidden={activeSection !== 2}
+      >
+        {renderSectionHeader("03", "Mở rộng & Tham chiếu")}
 
         {result.reference_output && (
           <div className="reference-box">
@@ -76,14 +183,16 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
         )}
 
         {showGammaSweep && hasGammaInResult ? (
-          gammaModels.map((m) => (
-            <ModelCard
-              key={m.key}
-              metadata={m}
-              output={result.outputs[m.key]}
-              repetitionWarnPct={repetitionWarnPct}
-            />
-          ))
+          <div className="h-section-cards-row">
+            {gammaModels.map((m) => (
+              <ModelCard
+                key={m.key}
+                metadata={m}
+                output={result.outputs[m.key]}
+                repetitionWarnPct={repetitionWarnPct}
+              />
+            ))}
+          </div>
         ) : (
           <div className="resp-card">
             <div className="resp-title">Nhóm γ-Sweep (0.01 / 0.20 / 0.50)</div>

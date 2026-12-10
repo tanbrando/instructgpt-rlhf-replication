@@ -153,10 +153,12 @@ export const ArcSpotlightView: React.FC<ArcSpotlightViewProps> = ({
   const repVal = activeOutput?.repetition_4gram_pct ?? 0;
   const repCls = repVal >= repetitionWarnPct ? "pill-warn" : "pill-ok";
 
+  const mid = (displayModels.length - 1) / 2;
+
   return (
     <section className="arc-stage">
-      {/* Left: Focused Editorial Spotlight Card */}
-      <article className={`spotlight-card ${activeModel.is_hero ? "is-hero" : ""}`}>
+      {/* Left: Boxless Editorial Content */}
+      <article className="spotlight-plain">
         <header className="spotlight-top-meta">
           <div className="resp-identity">
             <span className="spotlight-index">
@@ -204,7 +206,7 @@ export const ArcSpotlightView: React.FC<ArcSpotlightViewProps> = ({
         {result.reference_output && (
           <div className="reference-box">
             <div className="reference-head">
-              <span>Reference (Câu trả lời chuẩn Dolly-15k)</span>
+              <span>Reference (Dolly-15k)</span>
               <span className="metric-pill pill-ok">
                 {result.reference_output.token_length} tokens
               </span>
@@ -214,7 +216,7 @@ export const ArcSpotlightView: React.FC<ArcSpotlightViewProps> = ({
         )}
       </article>
 
-      {/* Right: Curved Vertical Arc Wheel Selector (inspired by Image 2) */}
+      {/* Right: Fixed-Arc Compact Selector */}
       <div
         ref={railRef}
         className="arc-rail-wrap"
@@ -226,24 +228,23 @@ export const ArcSpotlightView: React.FC<ArcSpotlightViewProps> = ({
       >
         <svg
           className="arc-curve-svg"
-          viewBox="0 0 110 460"
+          viewBox="0 0 96 420"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
           <path
-            d="M 10 10 Q 104 230 10 450"
+            d="M 10 10 Q 90 210 10 410"
             fill="none"
-            stroke="#1d6b87"
-            strokeWidth="1.5"
+            stroke="#5b6b4f"
+            strokeWidth="1.4"
             strokeDasharray="3 5"
           />
         </svg>
 
         <div className="arc-items-list">
           {displayModels.map((model, idx) => {
-            const offset = idx - safeIdx;
-            const curveShiftX = Math.min(44, offset * offset * 8);
-            const scale = offset === 0 ? 1.04 : Math.max(0.9, 1 - Math.abs(offset) * 0.03);
+            const distFromCenter = idx - mid;
+            const fixedCurveX = Math.round(distFromCenter * distFromCenter * 6);
             const itemOut = result.outputs[model.key];
             const itemStat = itemOut?.available
               ? `${itemOut.token_length} tok · Rep ${itemOut.repetition_4gram_pct.toFixed(0)}%`
@@ -256,9 +257,7 @@ export const ArcSpotlightView: React.FC<ArcSpotlightViewProps> = ({
                 role="option"
                 aria-selected={idx === safeIdx}
                 className={`arc-item-btn ${idx === safeIdx ? "is-active" : ""}`}
-                style={{
-                  transform: `translateX(${-curveShiftX}px) scale(${scale})`,
-                }}
+                style={{ ["--arc-x" as string]: `${-fixedCurveX}px` }}
                 onClick={() => setSelectedIdx(idx)}
               >
                 <span className="arc-item-labels">
@@ -272,7 +271,7 @@ export const ArcSpotlightView: React.FC<ArcSpotlightViewProps> = ({
         </div>
 
         <div className="arc-scroll-hint">
-          Lăn chuột · Bấm chọn · Phím ↑ / ↓ ({safeIdx + 1}/{displayModels.length})
+          Cuộn · Bấm · ↑ / ↓ ({safeIdx + 1}/{displayModels.length})
         </div>
       </div>
     </section>
