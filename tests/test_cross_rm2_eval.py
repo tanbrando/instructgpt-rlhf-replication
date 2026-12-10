@@ -161,7 +161,7 @@ class TestCrossRm2Eval(unittest.TestCase):
             self.assertIn("in-distribution", md_text.lower())
 
             # Optional plot helper must either produce PNG or return None gracefully without matplotlib
-            fig_path = plot_cross_rm1_vs_rm2(loaded, out_dir / "fig7_cross_rm1_vs_rm2.png")
+            fig_path = plot_cross_rm1_vs_rm2(loaded, out_dir / "fig8_cross_rm1_vs_rm2.png")
             if fig_path is not None:
                 self.assertTrue(fig_path.exists())
 

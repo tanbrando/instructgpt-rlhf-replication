@@ -816,7 +816,7 @@ def main(argv: Optional[Sequence[str]] = None) -> Dict[str, Any]:
     csv_out = out_dir / "benchmark_cross_rm2_300.csv"
     json_out = out_dir / "cross_rm2_summary.json"
     md_out = out_dir / "cross_rm2_report.md"
-    fig_out = out_dir / "fig7_cross_rm1_vs_rm2.png"
+    fig_out = out_dir / "fig8_cross_rm1_vs_rm2.png"
 
     df.to_csv(csv_out, index=False, encoding="utf-8")
     json_out.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
