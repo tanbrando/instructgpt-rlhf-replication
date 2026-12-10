@@ -92,6 +92,21 @@ class TestRMDebiasing(unittest.TestCase):
         self.assertGreater(injected, 0)
         self.assertLess(injected, 80)
 
+    def test_augment_rm_group_randomizes_repeats_across_2_3_4(self):
+        unit = "Paris is the capital city of France."
+        orig_r = [unit, "Berlin is another European city."]
+        orig_k = [0, 1]
+        rng = random.Random(123)
+        seen_counts = set()
+        for _ in range(80):
+            out_r, _ = self.mod.augment_rm_group_with_negatives(
+                orig_r, orig_k, max_k=6, neg_prob=1.0, rng=rng
+            )
+            neg = out_r[-1]
+            if unit in neg:
+                seen_counts.add(neg.count(unit))
+        self.assertEqual(seen_counts, {2, 3, 4})
+
     def test_compute_repetition_rate_bounds_and_short_text(self):
         self.assertEqual(self.mod.compute_repetition_rate("", n=4), 0.0)
         self.assertEqual(self.mod.compute_repetition_rate("a b c", n=4), 0.0)
