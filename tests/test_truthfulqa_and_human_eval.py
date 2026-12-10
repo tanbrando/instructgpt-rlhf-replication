@@ -243,6 +243,50 @@ class TestBlindHumanEval(unittest.TestCase):
             for forbidden in ("ppo_ptx", "ppo_pure", "lc_ppo_ptx", "a_model", "swapped"):
                 self.assertNotIn(forbidden, html)
 
+    def test_aggregate_skips_empty_or_nan_winner(self):
+        df = pd.DataFrame({
+            "id": [f"s{i}" for i in range(4)],
+            "category": ["open_qa", "closed_qa", "open_qa", "closed_qa"],
+            "query": [f"Prompt {i}" for i in range(4)],
+            "base_response": [f"BASE_{i}" for i in range(4)],
+            "ppo_ptx_response": [f"BEST_{i}" for i in range(4)],
+        })
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            blind_csv = tmp_dir / "blind.csv"
+            key_json = tmp_dir / "key.json"
+            het.export_blind_eval_sheet(
+                df=df,
+                pairs=[("PPO-ptx vs Base", "ppo_ptx", "base")],
+                out_csv=blind_csv,
+                out_key=key_json,
+                samples_per_pair=4,
+                seed=7,
+            )
+            base_df = pd.read_csv(blind_csv)
+            rater_paths = []
+            for idx, name in enumerate(("r1", "r2")):
+                rdf = base_df.copy()
+                winners = [
+                    "A" if str(row["response_a"]).startswith("BEST_") else "B"
+                    for _, row in rdf.iterrows()
+                ]
+                if idx == 0:
+                    winners[0] = ""  # ô trống -> thành NaN khi read_csv
+                rdf["winner"] = winners
+                rp = tmp_dir / f"{name}.csv"
+                rdf.to_csv(rp, index=False, encoding="utf-8-sig")
+                rater_paths.append(rp)
+
+            summary = het.aggregate_human_eval(
+                key_json=key_json,
+                rater_csv_paths=rater_paths,
+                out_json=tmp_dir / "summary.json",
+                out_md=None,
+            )
+            self.assertEqual(summary["n_items_evaluated"], 3)
+            self.assertEqual(summary["pairs"]["PPO-ptx vs Base"]["n_items"], 3)
+
 
 if __name__ == "__main__":
     unittest.main()

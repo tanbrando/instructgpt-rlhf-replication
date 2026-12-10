@@ -54,8 +54,8 @@ Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets*
 | [results/baseline/metrics_summary.json](../../results/baseline/metrics_summary.json) | Toàn bộ chỉ số đánh giá 5-Pass Giai đoạn 1 (Mean Reward, Win/Tie/Lose, WikiText PPL, Alignment Tax, Length Correlation) | **Sẵn sàng** |
 | [results/metrics_summary.json](../../results/metrics_summary.json) | Bảng tổng hợp chỉ số hợp nhất cho toàn bộ mô hình (Baseline + $\gamma$-Sweep + `LC-PPO-ptx`) | **Sẵn sàng** |
 | [results/gamma_sweep_summary.json](../../results/gamma_sweep_summary.json) | Bảng số liệu đường cong Pareto đánh đổi Win-rate/Reward vs WikiText PPL theo $\gamma$ | **Sẵn sàng** |
-| [results/truthfulqa_summary.json](../../results/truthfulqa_summary.json) | Điểm TruthfulQA MC1/MC2 (200 mẫu) cho toàn bộ 8 mô hình | **Sẵn sàng** |
-| `results/llm_judge_results.jsonl` | Log chấm cặp Position-Swapped bằng Gemini 3.5 Flash Lite | Planned (WP2.1) |
-| `results/human_eval_summary.json` | Kết quả Blind Human Evaluation 50 mẫu/cặp & Fleiss' $\kappa$ | Planned (WP2.2) |
+| [results/truthfulqa_summary.json](../../results/truthfulqa_summary.json) | Điểm TruthfulQA MC1/MC2 (200 mẫu) cho toàn bộ 9 mô hình | **Sẵn sàng** |
+| [results/llm_judge_results.jsonl](../../results/llm_judge_results.jsonl) | Log chấm cặp Position-Swapped bằng `gemini-3.5-flash-lite` (1.050 cặp) | **Sẵn sàng** |
+| `results/human_eval_summary.json` | Kết quả Blind Human Evaluation 30 mẫu/cặp & Fleiss' $\kappa$ | Planned (WP2.2) |
 | [results/benchmark_full_300.csv](../../results/benchmark_full_300.csv) | Bảng phản hồi chi tiết 300 mẫu của tất cả mô hình (dùng cho phân tích & Demo Offline Fallback) | **Sẵn sàng** |
 | [results/figures/*.png](../../results/figures) | Tập biểu đồ chuẩn công bố 300 DPI (`fig1`–`fig6`) phục vụ báo cáo IMRaD và Slide | **Sẵn sàng** |

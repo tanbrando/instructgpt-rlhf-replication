@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Module 4D: Position-Swapped LLM-as-a-Judge (gemini-2.5-flash) — Hạng mục Q4
+Module 4D: Position-Swapped LLM-as-a-Judge (gemini-3.5-flash-lite) — Hạng mục Q4
 Project: InstructGPT RLHF Replication & Alignment Tax Study (Ouyang et al., 2022)
 
-Chấm cặp độc lập trên CPU bằng Gemini API (`gemini-2.5-flash`, temperature=0.0, JSON output)
+Chấm cặp độc lập trên CPU bằng Gemini API (`gemini-3.5-flash-lite`, temperature=0.0, JSON output)
 với cơ chế hoán vị vị trí A/B (Position-Swapping Protocol):
   - Lượt 1: (A = M1, B = M2) -> v1
   - Lượt 2: (A = M2, B = M1) -> v2
@@ -505,7 +505,7 @@ def run_llm_judge(
     (out_dir / "llm_judge_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
 
     md_lines = [
-        "# Position-Swapped LLM-as-a-Judge Report (`gemini-2.5-flash`)",
+        f"# Position-Swapped LLM-as-a-Judge Report (`{summary.get('judge_model', DEFAULT_MODEL)}`)",
         "",
         "| Pair (M1 vs M2) | N | M1 Win (%) | Tie (%) | M2 Win (%) | Position Consistency (%) |",
         "|---|---:|---:|---:|---:|---:|",

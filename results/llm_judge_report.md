@@ -1,4 +1,4 @@
-# Position-Swapped LLM-as-a-Judge Report (`gemini-2.5-flash`)
+# Position-Swapped LLM-as-a-Judge Report (`gemini-3.5-flash-lite`)
 
 | Pair (M1 vs M2) | N | M1 Win (%) | Tie (%) | M2 Win (%) | Position Consistency (%) |
 |---|---:|---:|---:|---:|---:|

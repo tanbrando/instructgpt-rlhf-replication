@@ -293,6 +293,8 @@ def aggregate_human_eval(
             iid = str(row["item_id"]).strip()
             if iid not in items_meta:
                 continue
+            if pd.isna(row["winner"]) or not str(row["winner"]).strip():
+                continue
             swapped = bool(items_meta[iid]["swapped"])
             rmap[iid] = decode_vote_to_pair_outcome(row["winner"], swapped=swapped)
         rater_maps.append((rp.stem or f"rater_{idx}", rmap))
