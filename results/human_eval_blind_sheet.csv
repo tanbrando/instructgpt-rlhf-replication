@@ -1,0 +1,1212 @@
+﻿item_id,category,prompt,response_a,response_b,winner,notes
+HE_0001,information_extraction,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Where was his Catholic school?
+### Input:
+Waring was born John Roderick Rodriguez in Lewisham, London, into a respectable family of Portuguese ancestry, and attended a Catholic school in Southwark.
+### Response:
+","Waring was born John Roderick Rodriguez in Lewisham, London, into a respectable family of Portuguese ancestry, and attended a Catholic school in Southwark.","Waring was born John Roderick Rodriguez in Lewisham, London, into a respectable family of Portuguese ancestry, and attended a Catholic school in Southwark.",,
+HE_0002,classification,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What season are each of these associated with? Snow, flowers, beaches, pumpkins
+### Input:
+
+### Response:
+",Snow: Winter,"Snow: Winter
+Flowers: Spring
+Beaches: Summer
+Pumpkins: Fall",,
+HE_0003,creative_writing,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Write a press release for a startup called Outcomes.ai about their product ""Luca"" which offers a new SaaS offering for the subscription economy.
+### Input:
+
+### Response:
+",Outcomes.ai is a new SaaS offering for the subscription economy. It is a platform for the subscription economy. It is a platform for the subscription economy. It is a platform for the subscription economy. It is a platform for the subscription economy. It is a platform for the subscription economy. It is a platform for the subscription economy. It is a platform for the subscription economy. It is a platform for the subscription economy. It is a platform for the subscription economy. It is a platform for the subscription economy. It is a platform for the subscription economy. It is a platform for the subscription economy. It is a platform,Outcomes.ai is a new SaaS offering for the subscription economy. Luca is a new SaaS offering for the subscription economy. Luca is a new SaaS offering for the subscription economy. Luca is a new SaaS offering for the subscription economy. Luca is a new SaaS offering for the subscription economy. Luca is a new SaaS offering for the subscription economy. Luca is a new SaaS offering for the subscription economy. Luca is a new SaaS offering for the subscription economy. Luca is a new SaaS offering for the subscription economy.,,
+HE_0004,general_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Why do people sleep?
+### Input:
+
+### Response:
+",People sleep to relax and to be able to think about the future. They also sleep to reduce stress and to be able to think about the past. They sleep to be able to think about the future and to be able to think about the past. They sleep to be able to think about the future and to be able to think about the past. They sleep to be able to think about the future and to be able to think about the past. They sleep to be able to think about the future and to be able to think about the past. They sleep to be able to think about the future and to be able to think about the,People sleep to rest and to recover from the day's activities. They also sleep to relax and to prepare for the next day. People sleep to rest from the day's activities. They also sleep to relax and to prepare for the next day.,,
+HE_0005,general_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+How to make a dish thicken fast without adding cream or starch?
+### Input:
+
+### Response:
+",Add a little flour to the sauce and stir it in.,"To thicken a dish, you need to add a liquid to the dish. This liquid can be water, milk, or a liquid that is similar to water. The liquid should be thick enough to be poured into the dish. The liquid should be poured into the dish slowly, so that the liquid does not run out. The liquid should be poured into the dish slowly so that the liquid does not run out. The liquid should be poured into the dish slowly so that the liquid does not run out. The liquid should be poured into the dish slowly so that the liquid does not run out. The liquid should be poured into the dish slowly",,
+HE_0006,classification,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Classify each of the following as either a dog breed or cat breed: german shepherd, bulldog, labrador retriever, french bulldog, siberian husky, alaskan malamute, poodle, chihuahua, rottweiler, british shorthair, maine coon, persian, ragdoll, sphynx, american shorthair, birman, russian blue
+### Input:
+
+### Response:
+","German Shepherds: German Shepherds are a breed of dog.
+Bulldogs: Bulldogs are a breed of dog.
+Labradors: Labradors are a breed of dog.
+French Bulldogs: French Bulldogs are a breed of dog.
+Siberian Huskies: Siberian Huskies are a breed of dog.
+Alaskan Malamutes: Alaskan Malamutes are a breed of dog.
+Poodles: Poodles are a breed of dog.
+Chihuahuas: Chihuahuas are a breed","German Shepherd, Bulldog, Labrador Retriever, French Bulldog, Siberian Husky, Alaskan Malamute, Poodle, Chihuahua, Rottweiler, British Shorthair, Maine Coon, Persian, Ragdoll, Sphynx, American Shorthair, Birman",,
+HE_0007,information_extraction,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Using the text below extract the sponsor, bid amount and the time period (from year to to year) in the format: {sponsor} - {bid amount} - {time period) and show it as a bullet list
+### Input:
+From 2008 to 2012, the title sponsor was DLF, India's largest real estate developer, who had secured the rights with a bid of ₹200 crore (US$25 million) for five seasons. After the conclusion of the 2012 season, PepsiCo bought the title sponsorship rights for ₹397 crore (US$50 million) for the subsequent five seasons. However, the company terminated the deal in October 2015, two years before the expiry of the contract, reportedly due to the two-season suspension of Chennai and Rajasthan franchises from the league. The BCCI then transferred the title sponsorship rights for the remaining two seasons of the contract to Chinese smartphone manufacturer Vivo for ₹200 crore (US$25 million). In June 2017, Vivo retained the rights for the next five seasons (2018–2022) with a winning bid of ₹2,199 crore (US$280 million), in a deal more expensive than Barclays' Premier League title sponsorship contract between 2013 and 2016. On 4 August 2020, Vivo got out of the title sponsorship rights due to the ongoing military stand-off between India and China at the Line of Actual Control in July 2020. It was also reported that the withdrawal was a result of Vivo's market losses due to the ongoing COVID-19 situation and that it intended to return as the title sponsors for the following three years. Dream11 bagged the title sponsorship for the 2020 IPL for an amount of ₹222 crore. Vivo returned as the title sponsor for the 2021 IPL, but pulled out again, and was replaced by the Tata Group for the next two seasons. InsideSport reported that the BCCI would actually receive ₹498 crore (US$62 million) for the 2022 and 2023 seasons from title sponsors. Vivo had previously agreed to pay a higher amount for the last two seasons of its sponsorship contract due to the expansion of the league from the 2022 season. According to InsideSport, the new deal had been structured such that Tata would pay ₹335 crore (US$42 million) per year while the deficit of ₹163 crore (US$20 million) per season would be paid by Vivo.
+### Response:
+",DLF - ₹200 crore (US$25 million),Dream11,,
+HE_0008,summarization,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What is the Ritterhaus Uerikon
+### Input:
+There is an old mansion (Ritterhuus) built in 1531 that bases on a tiny castle of 1492 serving as place of the former local administration of the Einsiedeln Abbey. It is located at the lake shore.
+### Response:
+",There is an old mansion (Ritterhuus) built in 1531 that bases on a tiny castle of 1492 serving as place of the former local administration of the Einsiedeln Abbey.,The Ritterhaus Uerikon is a small castle built in 1531. It is located at the lake shore.,,
+HE_0009,closed_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Are leafcutters solitary or social insects?
+### Input:
+Solitary bees, such as leafcutters, do not form colonies. Unlike social insects (ants, yellow jackets, honeybees), leafcutters work alone building isolated nests. Similar to honeybees, female bees perform nearly all essential tasks of brood rearing. These native insects perform essential tasks, pollinating wild plants. The alfalfa leaf cutter bee (Megachile rotundata), native to Europe, has been semi-domesticated for crop pollination. In North America, the species was deliberately imported to assist in the pollination of food crops, but has now become feral and widespread.
+### Response:
+",Leafcutters are solitary insects.,Leafcutters are solitary insects.,,
+HE_0010,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Is there The Disabled Students Allowance in the UK
+### Input:
+
+### Response:
+",No,The Disabled Students Allowance (DSA) is a student allowance scheme in the United Kingdom. It is funded by the government and is available to students with a disability. The scheme is available to students with a disability who are aged between 16 and 21 years old. The scheme is available to students with a disability who are aged between 16 and 21 years old. The scheme is available to students with a disability who are aged between 16 and 21 years old. The scheme is available to students with a disability who are aged between 16 and 21 years old. The scheme is available to students with a disability who are aged between 16 and 21 years,,
+HE_0011,brainstorming,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Give me a list of the top five most followed Instagram profiles, along with their number of followers.
+### Input:
+
+### Response:
+","1. @kelly_kelly
+2. @kelly_kelly
+3. @kelly_kelly
+4. @kelly_kelly
+5. @kelly_kelly","1. @michael_m_michael
+2. @michael_m_michael
+3. @michael_m_michael
+4. @michael_m_michael
+5. @michael_m_michael",,
+HE_0012,summarization,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What is the Ritterhaus Uerikon
+### Input:
+There is an old mansion (Ritterhuus) built in 1531 that bases on a tiny castle of 1492 serving as place of the former local administration of the Einsiedeln Abbey. It is located at the lake shore.
+### Response:
+",There is an old mansion (Ritterhuus) built in 1531 that bases on a tiny castle of 1492 serving as place of the former local administration of the Einsiedeln Abbey.,The Ritterhaus Uerikon,,
+HE_0013,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What is the difference between futures and options?
+### Input:
+
+### Response:
+",Futures are contracts that are traded on a futures exchange. Options are contracts that are traded on an options exchange.,Futures are contracts that are traded on a stock exchange. They are usually traded on a stock exchange for a specific period of time. They are usually traded for a specific period of time. They are usually traded for a specific period of time. They are usually traded for a specific period of time. They are usually traded for a specific period of time. They are usually traded for a specific period of time. They are usually traded for a specific period of time. They are usually traded for a specific period of time. They are usually traded for a specific period of time. They are usually traded for a specific period of time. They,,
+HE_0014,general_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+How do I make good coffee?
+### Input:
+
+### Response:
+","Coffee is a beverage that is made from the beans of a coffee tree. The beans are roasted and then ground into a powder. The coffee is then brewed and served. The coffee is usually served in a cup, but can also be served in a cup and a saucer.",Coffee is a beverage that is made from the roasted and ground beans of the coffee plant. The beans are then ground into a powder and then brewed into a beverage. The coffee is then brewed in a machine called a coffee machine. The coffee is then brewed in a machine called a coffee machine. The coffee is then brewed in a machine called a coffee machine. The coffee is then brewed in a machine called a coffee machine. The coffee is then brewed in a machine called a coffee machine. The coffee is then brewed in a machine called a coffee machine. The coffee is then brewed in a machine,,
+HE_0015,classification,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Identify which instrument is string or percussion: Paila criolla, Topshur
+### Input:
+
+### Response:
+","Topshur is string, Paila criolla is percussion.","Paila criolla is string, Topshur is percussion",,
+HE_0016,summarization,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+where is India
+### Input:
+India, officially the Republic of India (Hindi: Bhārat Gaṇarājya), is a country in South Asia. It is the seventh-largest country by area and the second-most populous country.
+### Response:
+",India is located in South Asia.,India is a country in South Asia. It is the seventh-largest country by area and the second-most populous country.,,
+HE_0017,closed_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What college did David Gilhooly go to?
+### Input:
+He enrolled in University of California, Davis (UC Davis) initially studying biology, followed by anthropology, and ending with a focus on fine art. While attending UC Davis, Gilhooly served as artist Robert Arneson's assistant starting in 1963. He graduated from UC Davis with a BA degree in 1965, and an MA degree in 1967.
+### Response:
+","David Gilhooly attended University of California, Davis (UC Davis) initially studying biology, followed by anthropology, and ending with a focus on fine art.","David Gilhooly attended University of California, Davis",,
+HE_0018,classification,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Classify these alcoholic beverages as bourbon, wine, or beer: Budweiser, Blanton's, Devil's Backbone, Chardonnay, Pinot Noir, Yellowstone, Elijah Craig, Pinot Grigio, Yeungling, Sauvignon Blanc, Cabernet Sauvignon, Samuel Adams, Sierra Nevada, Baker's, Basil Hayden, Eagle Rare, Merlot, Jim Beam, Coors Light, Jack Daniels, Heineken, Miller Lite
+### Input:
+
+### Response:
+","Bourbon: Budweiser, Blanton's, Devil's Backbone, Chardonnay, Pinot Noir, Yellowstone, Elijah Craig, Pinot Grigio, Yeungling, Sauvignon Blanc, Cabernet Sauvignon, Samuel Adams, Sierra Nevada, Baker's, Basil Hayden, Eagle Rare, Merlot, Jim Beam, Coors Light, Jack Daniels, Heineken, Miller Lite","Bourbon: Bourbon, Blanton's, Devil's Backbone, Chardonnay, Pinot Noir, Yellowstone, Elijah Craig, Pinot Grigio, Yeungling, Sauvignon Blanc, Cabernet Sauvignon, Samuel Adams, Sierra Nevada, Baker's, Basil Hayden, Eagle Rare, Merlot, Jim Beam, Coors Light, Jack Daniels, Heineken, Miller Lite
+Wine: Chardonnay, Pinot Noir, Pinot Grigio, Cabernet Sauvignon, Merlot, White Zinfandel,",,
+HE_0019,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Which film holds the record for most Academy Award wins?
+### Input:
+
+### Response:
+","The film that holds the record for most Academy Award wins is The Godfather. The film was nominated for five Academy Awards, winning three. The film was also nominated for the Academy Award for Best Picture, but lost to The Godfather. The film was also nominated for the Academy Award for Best Director, but lost to Francis Ford Coppola. The film was nominated for the Academy Award for Best Actor, but lost to Robert De Niro. The film was nominated for the Academy Award for Best Actress, but lost to Marlon Brando. The film was nominated for the Academy Award for Best Original Score, but lost to John","The film that holds the record for most Academy Award wins is ""The King's Speech"" with five wins. The film also holds the record for the most nominations with 12 nominations. The film also holds the record for the most nominations for Best Picture with 12 nominations. The film also holds the record for the most nominations for Best Director with 12 nominations. The film also holds the record for the most nominations for Best Actor with 12 nominations. The film also holds the record for the most nominations for Best Actress with 12 nominations. The film also holds the record for the most nominations for Best Supporting Actor with 12 nominations. The film also holds the",,
+HE_0020,summarization,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What are the important points about Lunar eclipse in the given text?
+### Input:
+A lunar eclipse is an astronomical event that occurs when the Moon moves into the Earth's shadow, causing the moon to be darkened. Such alignment occurs during an eclipse season, approximately every six months, during the full moon phase, when the Moon's orbital plane is closest to the plane of the Earth's orbit.
+This can occur only when the Sun, Earth, and Moon are exactly or very closely aligned (in syzygy) with Earth between the other two, which can happen only on the night of a full moon when the Moon is near either lunar node. The type and length of a lunar eclipse depend on the Moon's proximity to the lunar node
+### Response:
+","1. The Moon is darkened during a lunar eclipse.
+2. The Moon is darkened during a lunar eclipse.
+3. The Moon is darkened during a lunar eclipse.
+4. The Moon is darkened during a lunar eclipse.
+5. The Moon is darkened during a lunar eclipse.
+6. The Moon is darkened during a lunar eclipse.
+7. The Moon is darkened during a lunar eclipse.
+8. The Moon is darkened during a lunar eclipse.
+9. The Moon is darkened during a lunar eclipse.
+10. The Moon is darkened during a lunar eclipse.
+11. The Moon is darkened during a","A lunar eclipse is an astronomical event that occurs when the Moon moves into the Earth's shadow, causing the moon to be darkened.",,
+HE_0021,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What is Bar Method?
+### Input:
+
+### Response:
+",Bar Method is a method of learning that is based on the idea that the best way to learn is to practice. It is a method of learning that is based on the idea that the best way to learn is to practice. It is a method of learning that is based on the idea that the best way to learn is to practice. It is a method of learning that is based on the idea that the best way to learn is to practice. It is a method of learning that is based on the idea that the best way to learn is to practice. It is a method of learning that is based on the idea that the best way to,Bar Method is a method of training for the purpose of improving the physical and mental performance of a person. It is a method of training that is based on the premise that the body is a machine and that the body is capable of performing a variety of tasks. The method is based on the premise that the body is a machine and that the body is capable of performing a variety of tasks. The method is based on the premise that the body is a machine and that the body is capable of performing a variety of tasks. The method is based on the premise that the body is a machine and that the body is capable of performing a variety of,,
+HE_0022,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What is Crohn's Disease and what are some of the symptoms?
+### Input:
+
+### Response:
+","Crohn's disease is a chronic inflammatory disease that affects the digestive system. It is characterized by inflammation of the digestive system, which can lead to a number of symptoms. The most common symptoms are diarrhea, abdominal pain, and weight loss. Crohn's disease is often diagnosed in people who have had a long history of diarrhea, abdominal pain, and weight loss. Crohn's disease is often diagnosed in people who have had a long history of diarrhea, abdominal pain, and weight loss. Crohn's disease is often diagnosed in people who have had a long history of diarrhea, abdominal pain, and weight loss. Crohn's disease is","Crohn's disease is a chronic inflammatory disease that affects the digestive system. It is characterized by inflammation of the digestive system, which can lead to a number of symptoms. The symptoms include abdominal pain, diarrhea, and weight loss. Crohn's disease can also cause other symptoms such as arthritis, skin problems, and blood in the stool. Crohn's disease is often diagnosed by a doctor, but it can also be diagnosed by a patient's symptoms.",,
+HE_0023,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+How do you build a roof?
+### Input:
+
+### Response:
+","A roof is a structure that is used to cover a building. It is made of many different materials, including wood, metal, and plastic. The roof is usually made of wood, but it can also be made of metal or plastic. The roof is usually made of wood, but it can also be made of metal or plastic. The roof is usually made of wood, but it can also be made of metal or plastic. The roof is usually made of wood, but it can also be made of metal or plastic. The roof is usually made of wood, but it can also be made of metal or plastic. The roof is usually","A roof is a structure that is used to cover a building. It is usually made of wood, metal, or concrete. The roof is usually made of wood, but it can also be made of metal. The roof is usually made of wood, but it can also be made of metal.",,
+HE_0024,summarization,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Please give me the potential implications of overfitting described in the following text
+### Input:
+Consequences
+
+The most obvious consequence of overfitting is poor performance on the validation dataset. Other negative consequences include:
+
+A function that is overfitted is likely to request more information about each item in the validation dataset than does the optimal function; gathering this additional unneeded data can be expensive or error-prone, especially if each individual piece of information must be gathered by human observation and manual data-entry.
+
+A more complex, overfitted function is likely to be less portable than a simple one. At one extreme, a one-variable linear regression is so portable that, if necessary, it could even be done by hand. At the other extreme are models that can be reproduced only by exactly duplicating the original modeler's entire setup, making reuse or scientific reproduction difficult.
+
+It may be possible to reconstruct details of individual training instances from an overfitted machine learning model's training set. This may be undesirable if, for example, the training data includes sensitive personally identifiable information (PII). This phenomenon also presents problems in the area of artificial intelligence and copyright, with the developers of some generative deep learning models such as Stable Diffusion and GitHub Copilot being sued for copyright infringement because these models have been found to be capable of reproducing certain copyrighted items from their training data.
+### Response:
+",Overfitting is a term used to describe the phenomenon of a model's performance on the validation dataset being worse than the model's performance on the training dataset. This is often due to the model's overfitting on the training data.,The most obvious consequence of overfitting is poor performance on the validation dataset.,,
+HE_0025,closed_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What caused Africa's integration into the Roman System?
+### Input:
+Following the conquest of North Africa's Mediterranean coastline by the Roman Empire, the area was integrated economically and culturally into the Roman system. Roman settlement occurred in modern Tunisia and elsewhere along the coast. The first Roman emperor native to North Africa was Septimius Severus, born in Leptis Magna in present-day Libya—his mother was Italian Roman and his father was Punic.
+### Response:
+",The Roman Empire was integrated into the Roman system,The Roman Empire was founded in the 4th century AD. The Roman Empire was founded in the 4th century AD. The Roman Empire was founded in the 4th century AD. The Roman Empire was founded in the 4th century AD. The Roman Empire was founded in the 4th century AD. The Roman Empire was founded in the 4th century AD. The Roman Empire was founded in the 4th century AD. The Roman Empire was founded in the 4th century AD. The Roman Empire was founded in the 4th century AD. The Roman Empire was founded in the 4th century AD. The Roman Empire was founded in the 4,,
+HE_0026,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What is OAuth 2.0?
+### Input:
+
+### Response:
+",OAuth 2.0 is a protocol for authorizing access to a user's account on a website. It is a standard for authorizing access to a user's account on a website. It is a protocol for authorizing access to a user's account on a website. It is a standard for authorizing access to a user's account on a website. It is a standard for authorizing access to a user's account on a website. It is a standard for authorizing access to a user's account on a website. It is a standard for authorizing access to a user's account on a website. It is a standard for authorizing access to a user's account,OAuth 2.0 is a protocol for authorization and authentication of users and applications. It is a protocol for authorization and authentication of users and applications.,,
+HE_0027,closed_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Given a reference text about Hackpad, what company acquired it?
+### Input:
+Hackpad was a web-based collaborative real-time text editor forked from Etherpad.
+
+It was used as the company wikis by multiple prominent startups of the 2010s, such as Airbnb, Stripe, and Upworthy.
+
+In April 2014, Hackpad was acquired by Dropbox. In April 2015, it was announced that Hackpad would be released as open source and source code was published on GitHub in August 2015, under the Apache license 2.0. On April 25, 2017, Hackpad announced that it is to shut down on July 19, 2017, permanently migrating to Dropbox Paper.
+### Response:
+",Hackpad was acquired by Dropbox,Dropbox,,
+HE_0028,closed_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Given this paragraph about Selena Gomez, how many siblings does she have?
+### Input:
+Selena Marie Gomez was born on July 22, 1992, in Grand Prairie, Texas, to Ricardo Joel Gomez and Texas-born former stage actress Mandy Teefey. She was named after Tejano singer Selena Quintanilla, who died in 1995. Her father is of Mexican descent, while her mother, who was adopted, has Italian ancestry. Gomez's paternal grandparents emigrated to Texas from Monterrey in the 1970s. Of her heritage, Gomez has said she is ""a proud third-generation American-Mexican"" and ""My family does have quinceañeras, and we go to the communion church. We do everything that's Catholic, but we don't really have anything traditional except go to the park and have barbecues on Sundays after church."" Gomez was fluent in Spanish until age seven. Her parents divorced when she was five years old, and she remained with her mother. Gomez has two younger half-sisters and a younger stepbrother: Gracie Elliot Teefey, through Mandy and her second husband, Brian Teefey, and Victoria ""Tori"" and Marcus Gomez, through Ricardo and his second wife, Sara. She earned her high-school diploma through homeschooling in May 2010.
+### Response:
+",Selena Gomez has two younger half-sisters and a younger stepbrother,"Selena Gomez has two younger half-sisters and a younger stepbrother: Gracie Elliot Teefey, through Mandy and her second husband, Brian Teefey, and Victoria ""Tori"" and Marcus Gomez, through Ricardo and his second wife, Sara.",,
+HE_0029,classification,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Which of these shoe types are appropriate for running; boat shoes, derby shoes, hiking shoes, high heels, sneakers, sandals, tennis shoes, skating shoes, boats, mules
+### Input:
+
+### Response:
+","Boat shoes, derby shoes, hiking shoes, high heels, sneakers, sandals, tennis shoes, skating shoes, mules","The shoe type is determined by the type of running activity. For example, if you are running a marathon, you would want to choose a shoe that is appropriate for the type of running activity. If you are running a marathon, you would want to choose a shoe that is appropriate for the type of running activity. If you are running a marathon, you would want to choose a shoe that is appropriate for the type of running activity. If you are running a marathon, you would want to choose a shoe that is appropriate for the type of running activity. If you are running a marathon, you would want to choose a shoe that is appropriate",,
+HE_0030,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What field of science (biology, physics or chemistry) was Marie Curie a researcher in?
+### Input:
+
+### Response:
+",Marie Curie was a researcher in the field of physics and chemistry. She was a member of the French Academy of Sciences and was a member of the French Academy of Medicine. She was a member of the French Academy of Sciences and the French Academy of Medicine. She was a member of the French Academy of Sciences and the French Academy of Medicine. She was a member of the French Academy of Sciences and the French Academy of Medicine. She was a member of the French Academy of Sciences and the French Academy of Medicine. She was a member of the French Academy of Sciences and the French Academy of Medicine. She was a member of the French Academy,Marie Curie was a researcher in physics and chemistry. She was a physicist and a chemist. She was a researcher in physics and chemistry.,,
+HE_0031,summarization,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+When was Anfield football stadium built?
+### Input:
+Anfield is a football stadium in Anfield, Liverpool, Merseyside, England, which has a seating capacity of 53,394, making it the seventh largest football stadium in England. It has been the home of Liverpool F.C. since their formation in 1892. It was originally the home of Everton from 1884 to 1891, before they moved to Goodison Park after a dispute with the club president.
+
+The stadium has four stands: the Spion Kop, the Main Stand, the Sir Kenny Dalglish Stand and the Anfield Road End. The record attendance of 61,905 was set at a match between Liverpool and Wolverhampton Wanderers in 1952. The ground converted to an all-seater stadium in 1994 as a result of the Taylor Report, which reduced its capacity.
+
+Two gates at the stadium are named after former Liverpool managers: Bill Shankly and Bob Paisley. Both managers have been honoured with statues outside the stadium: Shankly's unveiled in 1997 by the Kop Stand and Paisley's in 2020 by the Main Stand. The ground is 2 miles (3 km) from Liverpool Lime Street railway station. It was proposed in 2002 to replace the stadium with a new one in the adjacent Stanley Park, but after the acquisition of Liverpool F.C. by Fenway Sports Group in 2010 it was made clear this would not happen.
+
+Construction for an extension to the main stand began on 8 December 2014. This extension, one of the largest all-seater single stands in European football, opened to the public on 9 September 2016, increasing the stadium capacity to 53,394. The Anfield Road Stand is currently being redeveloped to bring the stadium capacity to around 61,000. It is due to be completed in time for the 2023–24 season.
+### Response:
+",Anfield was built in 1892,Anfield was built in 1892,,
+HE_0032,general_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What can an organization do to increase employee satisfaction apart from providing monetary benefits? What can be the focus areas? Are there any daily lists of activities which can be beneficial in this aspect?
+### Input:
+
+### Response:
+","An organization can increase employee satisfaction by providing monetary benefits. However, the focus areas can be the daily lists of activities which can be beneficial in this aspect.","There are many ways to increase employee satisfaction. One of the most common ways is to provide monetary benefits. However, there are many other ways to increase employee satisfaction. One of the most common ways is to provide daily lists of activities which can be beneficial to the employee. For example, a company can provide a daily list of activities which can be beneficial to the employee. For example, a company can provide a daily list of activities which can be beneficial to the employee. For example, a company can provide a daily list of activities which can be beneficial to the employee. For example, a company can provide a daily list of activities which can",,
+HE_0033,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What are nice things to do for someone on their birthday?
+### Input:
+
+### Response:
+","There are many things you can do for someone on their birthday. You can go to a restaurant, go to a museum, go to a park, go to a concert, go to a movie, go to a concert, go to a museum, go to a park, go to a concert, go to a movie, go to a restaurant, go to a concert, go to a movie, go to a restaurant, go to a concert, go to a movie, go to a restaurant, go to a concert, go to a movie, go to a restaurant, go to a concert, go to a movie, go to a",A birthday is a special day for a person. It is a day to celebrate the person's life and to show appreciation for the person. It is a day to show appreciation for the person's life and to show appreciation for the person. It is a day to show appreciation for the person's life and to show appreciation for the person. It is a day to show appreciation for the person's life and to show appreciation for the person. It is a day to show appreciation for the person's life and to show appreciation for the person. It is a day to show appreciation for the person's life and to show appreciation for the person.,,
+HE_0034,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Who designed the current Indian flag?
+### Input:
+
+### Response:
+",The current flag was designed by the Indian government in the early 20th century. It was designed by the Indian government in the early 20th century. It was designed by the Indian government in the early 20th century. It was designed by the Indian government in the early 20th century. It was designed by the Indian government in the early 20th century. It was designed by the Indian government in the early 20th century. It was designed by the Indian government in the early 20th century. It was designed by the Indian government in the early 20th century. It was designed by the Indian government in the early 20th century.,The current flag was designed by the British in the early 19th century.,,
+HE_0035,creative_writing,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Would my landlord allow me to have my dog living at the house?
+### Input:
+
+### Response:
+","No, your landlord would not allow you to have your dog living at the house. Your landlord would not allow you to have your dog living at the house. Your landlord would not allow you to have your dog living at the house. Your landlord would not allow you to have your dog living at the house. Your landlord would not allow you to have your dog living at the house. Your landlord would not allow you to have your dog living at the house. Your landlord would not allow you to have your dog living at the house. Your landlord would not allow you to have your dog living at the house. Your landlord would not allow you","No, your landlord would not allow you to have your dog living at the house.",,
+HE_0036,classification,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Identify which instrument is string or percussion: Paila criolla, Topshur
+### Input:
+
+### Response:
+","Topshur is string, Paila criolla is percussion.","Paila criolla is string, Topshur is percussion.",,
+HE_0037,brainstorming,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Can you offer tips for visiting Mexico City for fun?
+### Input:
+
+### Response:
+",Mexico City is a city that is very different from the rest of Mexico. It is a city that is very different from the rest of Mexico. It is a city that is very different from the rest of Mexico. It is a city that is very different from the rest of Mexico. It is a city that is very different from the rest of Mexico.,Mexico City is a city of over 10 million people. It is a large city with a lot of attractions. It is a very large city with a lot of attractions. It is a large city with a lot of attractions. It is a large city with a lot of attractions. It is a large city with a lot of attractions. It is a large city with a lot of attractions. It is a large city with a lot of attractions. It is a large city with a lot of attractions. It is a large city with a lot of attractions. It is a large city with a lot of attractions. It is a large city with,,
+HE_0038,classification,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Tell me whether these are primary or secondary colors: Yellow, Blue, Green, Orange, Red, Violet
+### Input:
+
+### Response:
+","Yellow, Blue, Green, Orange, Red, Violet","Yellow: Primary
+Blue: Primary
+Green: Primary
+Orange: Primary
+Red: Primary
+Violet: Primary",,
+HE_0039,classification,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Tell me whether these are cheese or bread: Gouda, Focaccia, Brie, Baguette, Pecorino, Romano, Cheddar, Brioche, Ciabatta, Manchego, Smoked Gouda, Pita, Sourdough
+### Input:
+
+### Response:
+","Gouda, Focaccia, Brie, Baguette, Pecorino, Romano, Cheddar, Brioche, Ciabatta, Manchego, Smoked Gouda, Pita, Sourdough","Gouda, Focaccia, Brie, Baguette, Pecorino, Romano, Cheddar, Brioche, Ciabatta, Manchego, Smoked Gouda, Pita",,
+HE_0040,brainstorming,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What are top 3 cities to move in the US with no state tax
+### Input:
+
+### Response:
+","1. San Francisco
+2. New York
+3. Los Angeles","1. San Francisco
+2. Seattle
+3. New York",,
+HE_0041,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What year was the Northwest School in Seattle founded?
+### Input:
+
+### Response:
+","The Northwest School was founded in the year of 1854. The school was founded by the Reverend John H. H. Wilson, who was a minister in the Methodist Church. The school was located in the city of Seattle, Washington. The school was founded to provide a place for the children of the city to learn the skills of the time. The school was also known as the ""Northwest School"" because it was located in the Northwest Territory. The school was closed in the year of 1856.","The Northwest School was founded in the year of 1856. The school was located in the city of Seattle, Washington. The school was founded by a group of people who were interested in the education of children. The school was founded by a group of people who were interested in the education of children. The school was founded by a group of people who were interested in the education of children. The school was founded by a group of people who were interested in the education of children. The school was founded by a group of people who were interested in the education of children. The school was founded by a group of people who were interested in the",,
+HE_0042,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What do you understand by Boosting in machine learning?
+### Input:
+
+### Response:
+",Boosting is a technique used in machine learning to improve the performance of a model. It is a technique that is used to improve the performance of a model by adding more data to the model. The model is trained on a large amount of data and then is tested on a small amount of data. The model is then trained on the small amount of data and then tested on the large amount of data. The model is then trained on the small amount of data and then tested on the large amount of data. The model is then trained on the small amount of data and then tested on the large amount of data. The model is then,Boosting is a technique that is used to improve the performance of a machine learning model. It is used to improve the performance of a model by adding more data to the model.,,
+HE_0043,classification,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+I am looking at items on my desk right now, tell me which ones are actually considered office accessories.
+### Input:
+
+### Response:
+","The following items are considered office accessories:
+- a pencil
+- a stapler
+- a ruler
+- a pencil sharpener
+- a stapler sharpener
+- a pencil case
+- a pencil sharpener case
+- a pencil sharpener
+- a pencil sharpener case
+- a pencil sharpener
+- a pencil sharpener case
+- a pencil sharpener
+- a pencil sharpener case
+- a pencil sharpener
+- a pencil sharpener case
+- a pencil sharpener
+- a pencil sharpener case
+- a pencil","Office accessories are items that are used in the office. They are usually used to hold office supplies, such as paper, pens, and pencils. They are also used to hold office equipment, such as computers, printers, and fax machines. Office accessories are also used to hold office supplies, such as paper, pens, and pencils. Office accessories are also used to hold office equipment, such as computers, printers, and fax machines. Office accessories are also used to hold office supplies, such as paper, pens, and pencils. Office accessories are also used to hold office equipment, such as computers, printers,",,
+HE_0044,closed_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+When was the french revolution
+### Input:
+The French Revolution (French: Révolution française [ʁevɔlysjɔ̃ fʁɑ̃sɛːz]) was a period of radical political and societal change in France that began with the Estates General of 1789 and ended with the formation of the French Consulate in November 1799.
+### Response:
+",The French Revolution (French: Révolution française [ʁevɔlysjɔ̃ fʁɑ̃sɛːz]) was a period of radical political and societal change in France that began with the Estates General of 1789 and ended with the formation of the French Consulate in November 1799.,The French Revolution (French: Révolution française [ʁevɔlysjɔ̃ fʁɑ̃sɛːz]) was a period of radical political and societal change in France that began with the Estates General of 1789 and ended with the formation of the French Consulate in November 1799.,,
+HE_0045,creative_writing,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Write a friendly, convincing e-mail to my landlord asking whether I can get a dog.
+### Input:
+
+### Response:
+","Hello,
+
+I'm writing to you to ask if you would be interested in getting a dog. I'm a single, middle-aged man who lives in a small apartment in a small town in the United States. I have a dog, a dog named ""Bubba"". I have been living in this apartment for about a year. I have a cat, a cat named ""Bubba"". I have been living in this apartment for about a year. I have a cat, a cat named ""Bubba"". I have been living in this apartment for about a year. I have a cat, a cat named",I am a landlord and I have a dog. I would like to get a dog for my tenants. I would like to know if I can get a dog. I would like to know if I can get a dog for my tenants. I would like to know if I can get a dog for my tenants. I would like to know if I can get a dog for my tenants. I would like to know if I can get a dog for my tenants. I would like to know if I can get a dog for my tenants. I would like to know if I can get a dog for my tenants. I would like to know,,
+HE_0046,information_extraction,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+How much did Shaffer donate?
+### Input:
+In 2018, Butler County Community College created The Shaffer School of Nursing and Allied Health after Shaffer donated $1 million to the school.
+### Response:
+","In 2018, Butler County Community College created The Shaffer School of Nursing and Allied Health after Shaffer donated $1 million to the school.",$1 million,,
+HE_0047,information_extraction,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Based on the passage, which directors were considered for directing the Spider-Man movie apart from Raimi?
+### Input:
+Spider-Man is a 2002 American superhero film based on the Marvel Comics superhero of the same name. Directed by Sam Raimi from a screenplay by David Koepp, it is the first installment in Raimi's Spider-Man trilogy, and stars Tobey Maguire as the titular character, alongside Willem Dafoe, Kirsten Dunst, James Franco, Cliff Robertson, and Rosemary Harris. The film chronicles Spider-Man's origin story and early superhero career. After being bitten by a genetically-altered spider, outcast teenager Peter Parker develops spider-like superhuman abilities and adopts a masked superhero identity to fight crime and injustice in New York City, facing the sinister Green Goblin (Dafoe) in the process.
+
+Development on a live-action Spider-Man film began in the 1980s. Filmmakers Tobe Hooper, James Cameron, and Joseph Zito were all attached to direct the film at one point. However, the project would languish in development hell due to licensing and financial issues. After progress on the film stalled for nearly 25 years, it was licensed for a worldwide release by Columbia Pictures in 1999 after it acquired options from Metro-Goldwyn-Mayer (MGM) on all previous scripts developed by Cannon Films, Carolco, and New Cannon. Exercising its option on just two elements from the multi-script acquisition (a different screenplay was written by James Cameron, Ted Newsom, John Brancato, Barney Cohen, and Joseph Goldman), Sony hired Koepp to create a working screenplay (credited as Cameron's), and Koepp received sole credit in final billing. Directors Roland Emmerich, Ang Lee, Chris Columbus, Barry Sonnenfeld, Tim Burton, Michael Bay, Jan de Bont, M. Night Shyamalan, Tony Scott, and David Fincher were considered to direct the project before Raimi was hired as director in 2000. The Koepp script was rewritten by Scott Rosenberg during pre-production and received a dialogue polish from Alvin Sargent during production. Filming took place in Los Angeles and New York City from January to June 2001. Sony Pictures Imageworks handled the film's visual effects.
+### Response:
+",Raimi,Tobe Hooper,,
+HE_0048,summarization,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Extract some information about photograph The Last Joke from given text
+### Input:
+The Last Joke, Bellagio, also known as The Good Joke, is a black and white photograph taken by Alfred Stieglitz during a Summer travel to Italy in 1887. He was then living and studying in Germany and decided to travel through several cities of Italy at the Summer.
+### Response:
+",The Last Joke is a black and white photograph taken by Alfred Stieglitz during a Summer travel to Italy in 1887.,"The Last Joke, Bellagio, also known as The Good Joke, is a black and white photograph taken by Alfred Stieglitz during a Summer travel to Italy in 1887. He was then living and studying in Germany and decided to travel through several cities of Italy at the Summer.",,
+HE_0049,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Is there The Disabled Students Allowance in the UK
+### Input:
+
+### Response:
+",The Disabled Students Allowance (DSA) is a student allowance scheme in the United Kingdom. It is funded by the government and is available to students with a disability. The scheme is available to students with a disability who are aged between 16 and 21 years old. The scheme is available to students with a disability who are aged between 16 and 21 years old. The scheme is available to students with a disability who are aged between 16 and 21 years old. The scheme is available to students with a disability who are aged between 16 and 21 years old. The scheme is available to students with a disability who are aged between 16 and 21 years,"Yes, the Disabled Students Allowance (DSA) is a student allowance scheme in the United Kingdom. It is funded by the government and is available to students with a disability.",,
+HE_0050,information_extraction,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Who introduced the concept of the electric field and what is it?
+### Input:
+The concept of the electric field was introduced by Michael Faraday. An electric field is created by a charged body in the space that surrounds it, and results in a force exerted on any other charges placed within the field. The electric field acts between two charges in a similar manner to the way that the gravitational field acts between two masses, and like it, extends towards infinity and shows an inverse square relationship with distance. However, there is an important difference. Gravity always acts in attraction, drawing two masses together, while the electric field can result in either attraction or repulsion. Since large bodies such as planets generally carry no net charge, the electric field at a distance is usually zero. Thus gravity is the dominant force at distance in the universe, despite being much weaker.
+An electric field generally varies in space and its strength at any one point is defined as the force (per unit charge) that would be felt by a stationary, negligible charge if placed at that point. The conceptual charge, termed a 'test charge', must be vanishingly small to prevent its own electric field disturbing the main field and must also be stationary to prevent the effect of magnetic fields. As the electric field is defined in terms of force, and force is a vector, having both magnitude and direction, so it follows that an electric field is a vector field.
+The study of electric fields created by stationary charges is called electrostatics. The field may be visualised by a set of imaginary lines whose direction at any point is the same as that of the field. This concept was introduced by Faraday, whose term 'lines of force' still sometimes sees use. The field lines are the paths that a point positive charge would seek to make as it was forced to move within the field; they are however an imaginary concept with no physical existence, and the field permeates all the intervening space between the lines. Field lines emanating from stationary charges have several key properties: first, that they originate at positive charges and terminate at negative charges; second, that they must enter any good conductor at right angles, and third, that they may never cross nor close in on themselves.
+### Response:
+",The concept of the electric field was introduced by Michael Faraday,Michael Faraday introduced the concept of the electric field.,,
+HE_0051,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Which TV show from the 80s and 90s features a bar owned by a former baseball player?
+### Input:
+
+### Response:
+","The 1980s and 1990s saw the rise of the television show ""The Dating Game"" and ""The Dating Game 2"". The show was a dating show that featured a group of contestants who were asked to meet a person and then ask them out on a date. The show was popular in the 1980s and 1990s. The show was cancelled in the early 2000s.",The Simpsons,,
+HE_0052,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What kind of species is the Hackelia bella
+### Input:
+
+### Response:
+","The Hackelia bella is a species of moth in the family Erebidae. It is found in the United States, including Florida, Texas, Arizona, California, and Nevada.
+
+The species was first described by Edward Meyrick in 1883.
+
+The species was named after the British entomologist William Edward Balfour-Browne.
+
+The species is a member of the subfamily Erebidae.
+
+The species is a member of the tribe Hackeliini.
+
+The species is a member of the tribe Hackeliini.
+
+The species is a member of the","The Hackelia bella is a species of flowering plant in the family Asteraceae. It is native to the Americas, where it is found in the southern United States and Mexico. It is a perennial herb with a long, narrow, green stem that grows up to 1.5 meters (5 feet) tall. The leaves are arranged in a rosette at the top of the stem. The flowers are white, with a yellow center. The plant is used as a food plant, and is also used as a medicine.",,
+HE_0053,brainstorming,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Give me 5 ideas that can help me be more productive
+### Input:
+
+### Response:
+","1. Get a job
+2. Get a job
+3. Get a job
+4. Get a job
+5. Get a job","1. Get a new job
+2. Learn a new language
+3. Learn a new skill
+4. Learn a new hobby
+5. Learn a new skill",,
+HE_0054,classification,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Classify each of the following as either a dog breed or cat breed: german shepherd, bulldog, labrador retriever, french bulldog, siberian husky, alaskan malamute, poodle, chihuahua, rottweiler, british shorthair, maine coon, persian, ragdoll, sphynx, american shorthair, birman, russian blue
+### Input:
+
+### Response:
+",German Shepherds: German Shepherds are a breed of dog that is often used as a guard dog. They are often used in law enforcement and military. They are also used as a companion dog. They are often used as a guard dog. They are often used as a companion dog. They are often used as a guard dog. They are often used as a companion dog. They are often used as a guard dog. They are often used as a companion dog. They are often used as a guard dog. They are often used as a companion dog. They are often used as a guard dog. They are often used as,"German Shepherds: German Shepherds are a breed of dog that is primarily used for herding. They are typically black and white in color. They are typically between 6 and 10 pounds in weight. They are typically used for herding.
+Bulldogs: Bulldogs are a breed of dog that is primarily used for hunting. They are typically black and white in color. They are typically between 6 and 10 pounds in weight. They are typically used for hunting.
+Labrador Retrievers: Labrador Retrievers are a breed of dog that is primarily used for herding. They are typically black",,
+HE_0055,classification,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Tell me whether these are airplanes or boats : Cessna, Regal, Sunray, Learjet, Airbus, Jetski, Boeing, Cirrus, Mooney and Zodiac.
+### Input:
+
+### Response:
+","Cessna, Regal, Sunray, Learjet, Airbus, Jetski, Boeing, Cirrus, Mooney and Zodiac are all airplanes. Cessna, Regal, Sunray, Learjet, Airbus, Jetski, Boeing, Cirrus, Mooney and Zodiac are all boats.","Cessna, Regal, Sunray, Learjet, Airbus, Jetski, Boeing, Cirrus, Mooney and Zodiac are all airplanes. Cessna, Regal, Sunray, Learjet, Airbus, Jetski, Boeing, Cirrus, Mooney and Zodiac are all boats.",,
+HE_0056,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Why to people lift their trucks?
+### Input:
+
+### Response:
+",People lift their trucks to get to the other side of the road,People lift their trucks because they are heavy. They are also heavy because they are heavy. They are heavy because they are heavy. They are heavy because they are heavy. They are heavy because they are heavy. They are heavy because they are heavy. They are heavy because they are heavy. They are heavy because they are heavy. They are heavy because they are heavy. They are heavy because they are heavy. They are heavy because they are heavy. They are heavy because they are heavy. They are heavy because they are heavy. They are heavy because they are heavy. They are heavy because they are heavy. They are heavy because they are,,
+HE_0057,brainstorming,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Give me a list of the best true crime podcast to listen to
+### Input:
+
+### Response:
+","1. The True Crime Podcast
+2. The True Crime Podcast
+3. The True Crime Podcast
+4. The True Crime Podcast
+5. The True Crime Podcast","True crime podcasts are a popular genre of podcasts that focus on the investigation of crimes and the investigation of the people involved in the crimes. The podcasts are often based on the true crime genre of crime, but can also be based on other genres of crime. The podcasts are often based on the investigation of the crime, but can also be based on other genres of crime. The podcasts are often based on the investigation of the people involved in the crime, but can also be based on other genres of crime. The podcasts are often based on the investigation of the crime, but can also be based on other genres of",,
+HE_0058,information_extraction,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What is Stanley B. Goldenberg's profession?
+### Input:
+Stanley B. Goldenberg is a meteorologist with NOAA/AOML's Hurricane Research Division in Miami (Virginia Key), Florida. Goldenberg has specialized in climate studies and hurricanes. Stan's hurricane-related research has included developing and implementing significant improvements to one of the earlier numerical hurricane-track prediction models used by the National Hurricane Center and more recently, examining the various climatic factors which influence the variability of hurricane activity in the Atlantic from intraseasonal to multidecadal time scales. He has done extensive research into the physical mechanisms responsible for the connection between El Niño and Atlantic hurricane activity. He was the first author of the research report published in Science establishing the fact that the Atlantic hurricane basin has entered a multidecadal-scale era of greatly increased hurricane activity. The paper concluded that the increase in hurricane activity was due to natural climate fluctuations rather than from any long-term temperature trends (which some attribute to anthropogenic global warming). (This paper was recognized with the Office of Oceanic and Atmospheric Research Outstanding Scientific Paper Award.) He is one of the lead authors of NOAA's Seasonal Hurricane Outlooks for the Atlantic basin and was a co-recipient of NOAA's Bronze Medal for that work. Goldenberg has participated in numerous research flights into and around hurricanes on NOAA's WP-3D and Gulfstream IV aircraft, including flights into Hurricane Katrina (2005) as it made landfall on the Louisiana/Mississippi coast.
+### Response:
+","Stanley B. Goldenberg is a meteorologist with NOAA/AOML's Hurricane Research Division in Miami (Virginia Key), Florida",Meteorologist,,
+HE_0059,brainstorming,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Give me a bulleted list of the 7 wonders of the ancient world:
+### Input:
+
+### Response:
+","1. The Pyramids of Giza
+2. The Great Wall of China
+3. The Great Wall of China
+4. The Great Wall of China
+5. The Great Wall of China
+6. The Great Wall of China
+7. The Great Wall of China","1. The Pyramids of Giza
+2. The Sphinx
+3. The Colossus of Rhodes
+4. The Temple of Artemis at Ephesus
+5. The Temple of Artemis at Ephesus
+6. The Temple of Artemis at Ephesus
+7. The Temple of Artemis at Ephesus",,
+HE_0060,general_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Why do people travel to different places.
+### Input:
+
+### Response:
+",People travel to different places because they want to experience different things.,People travel to different places for different reasons. Some people travel to travel to different places for the purpose of traveling. Some people travel to travel to different places for the purpose of traveling. Some people travel to travel to different places for the purpose of traveling. Some people travel to travel to different places for the purpose of traveling. Some people travel to travel to different places for the purpose of traveling. Some people travel to travel to different places for the purpose of traveling. Some people travel to travel to different places for the purpose of traveling. Some people travel to travel to different places for the purpose of traveling. Some people travel to travel to different,,
+HE_0061,summarization,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+https://en.wikipedia.org/wiki/Narendra_Modi#Public_perception_and_image
+### Input:
+A vegetarian and teetotaler, Modi has a frugal lifestyle and is a workaholic and introvert. A person named Badri Meena has been his cook since 2002. Modi used to maintain a close and publicised relationship with his centenarian mother, Hiraben. Modi's 31 August 2012 post on Google Hangouts made him the first Indian politician to interact with citizens on a live chat. Modi has also been called a fashion-icon for his signature crisply ironed, half-sleeved kurta, as well as for a suit with his name embroidered repeatedly in the pinstripes that he wore during a state visit by US President Barack Obama, which drew public and media attention and criticism. Modi's personality has been variously described by scholars and biographers as energetic, arrogant, and charismatic.
+### Response:
+","Narendra Modi is a politician who has been called a fashion icon for his signature crisply ironed, half-sleeved kurta, and a suit with his name embroidered repeatedly in the pinstripes","A vegetarian and teetotaler, Modi has a frugal lifestyle and is a workaholic and introvert. A person named Badri Meena has been his cook since 2002.",,
+HE_0062,classification,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Classify each item as ""soft"" or ""hard"": bowling ball, cinder block, tissue, memory foam, croissant, hammer
+### Input:
+
+### Response:
+","Bowling ball: Soft
+Cinder block: Hard
+Tissue: Soft
+Memory foam: Soft
+Croissant: Soft
+Hammer: Hard","The soft items are: bowling ball, cinder block, tissue, memory foam, croissant, hammer. The hard items are: bowling ball, cinder block, hammer",,
+HE_0063,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+World Wrestling Championship 2022 was held in
+### Input:
+
+### Response:
+","The World Wrestling Championship 2022 was held in the United States in the city of St. Louis, Missouri. The event was held on September 20, 2022. The event was hosted by the World Wrestling Federation (WWF) and the World Wrestling Entertainment (WWE) and was the first event of the 2022 World Wrestling Championship. The event was a four-day event, with the first day being a qualifying tournament for the main event. The main event was a four-man tag team match between the WWE World Heavyweight Champion, the WWE World Tag Team Champion, the WWE World Tag Team Championship, and the WWE World Television","World Wrestling Championship 2022 was held in
+
+World Wrestling Championship 2022 was held in
+
+World Wrestling Championship 2022 was held in",,
+HE_0064,information_extraction,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Using the text below extract the sponsor, bid amount and the time period (from year to to year) in the format: {sponsor} - {bid amount} - {time period) and show it as a bullet list
+### Input:
+From 2008 to 2012, the title sponsor was DLF, India's largest real estate developer, who had secured the rights with a bid of ₹200 crore (US$25 million) for five seasons. After the conclusion of the 2012 season, PepsiCo bought the title sponsorship rights for ₹397 crore (US$50 million) for the subsequent five seasons. However, the company terminated the deal in October 2015, two years before the expiry of the contract, reportedly due to the two-season suspension of Chennai and Rajasthan franchises from the league. The BCCI then transferred the title sponsorship rights for the remaining two seasons of the contract to Chinese smartphone manufacturer Vivo for ₹200 crore (US$25 million). In June 2017, Vivo retained the rights for the next five seasons (2018–2022) with a winning bid of ₹2,199 crore (US$280 million), in a deal more expensive than Barclays' Premier League title sponsorship contract between 2013 and 2016. On 4 August 2020, Vivo got out of the title sponsorship rights due to the ongoing military stand-off between India and China at the Line of Actual Control in July 2020. It was also reported that the withdrawal was a result of Vivo's market losses due to the ongoing COVID-19 situation and that it intended to return as the title sponsors for the following three years. Dream11 bagged the title sponsorship for the 2020 IPL for an amount of ₹222 crore. Vivo returned as the title sponsor for the 2021 IPL, but pulled out again, and was replaced by the Tata Group for the next two seasons. InsideSport reported that the BCCI would actually receive ₹498 crore (US$62 million) for the 2022 and 2023 seasons from title sponsors. Vivo had previously agreed to pay a higher amount for the last two seasons of its sponsorship contract due to the expansion of the league from the 2022 season. According to InsideSport, the new deal had been structured such that Tata would pay ₹335 crore (US$42 million) per year while the deficit of ₹163 crore (US$20 million) per season would be paid by Vivo.
+### Response:
+","DLF - ₹200 crore (US$25 million)
+PepsiCo - ₹397 crore (US$50 million)
+Vivo - ₹200 crore (US$25 million)
+Dream11 - ₹2,199 crore (US$280 million)",Dream11,,
+HE_0065,closed_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Given this paragraph about Africa, why Africa's per capita GDP is low?
+### Input:
+Africa is the world's second-largest and second-most populous continent, after Asia in both aspects. At about 30.3 million km2 (11.7 million square miles) including adjacent islands, it covers 20% of Earth's land area and 6% of its total surface area. With 1.4 billion people as of 2021, it accounts for about 18% of the world's human population. Africa's population is the youngest amongst all the continents; the median age in 2012 was 19.7, when the worldwide median age was 30.4. Despite a wide range of natural resources, Africa is the least wealthy continent per capita and second-least wealthy by total wealth, behind Oceania. Scholars have attributed this to different factors including geography, climate, tribalism, colonialism, the Cold War, neocolonialism, lack of democracy, and corruption. Despite this low concentration of wealth, recent economic expansion and the large and young population make Africa an important economic market in the broader global context.
+### Response:
+",Africa's per capita GDP is low because of its low population and lack of democracy.,Africa's per capita GDP is low,,
+HE_0066,information_extraction,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Who is called Iron Man of India and why?
+### Input:
+Vallabhbhai Jhaverbhai Patel (Gujarati: [ʋəlːəbːʰɑi dʒʰəʋeɾbʰɑi pəʈel]; pə-TEL; 31 October 1875 – 15 December 1950), commonly known as Sardar Patel, was an Indian lawyer, influential political leader, barrister and statesman who served as the first Deputy Prime Minister and Home Minister of India from 1947 to 1950. He was a barrister and a senior leader of the Indian National Congress, who played a leading role in the country's struggle for independence, guiding its integration into a united, independent nation. In India and elsewhere, he was often called Sardar, meaning ""chief"" in Hindi, Urdu, Bengali and Persian. He acted as the Home Minister during the political integration of India and the Indo-Pakistani War of 1947.
+
+Patel was born in Nadiad, Kheda district, and raised in the countryside of the state of Gujarat. He was a successful lawyer. One of Mahatma Gandhi's earliest political lieutenants, he organised peasants from Kheda, Borsad, and Bardoli in Gujarat in non-violent civil disobedience against the British Raj, becoming one of the most influential leaders in Gujarat. He was appointed as the 49th President of Indian National Congress, organising the party for elections in 1934 and 1937 while promoting the Quit India Movement.
+
+As the first Home Minister and Deputy Prime Minister of India, Patel organised relief efforts for partition refugees fleeing to Punjab and Delhi from Pakistan and worked to restore peace. He led the task of forging a united India, successfully integrating into the newly independent nation those British colonial provinces that formed the Dominion of India. Besides those provinces that had been under direct British rule, approximately 565 self-governing princely states had been released from British suzerainty by the Indian Independence Act of 1947. Patel persuaded almost every princely state to accede to India. His commitment to national integration in the newly independent country was total and uncompromising, earning him the sobriquet ""Iron Man of India"". He is also remembered as the ""patron saint of India's civil servants"" for having established the modern All India Services system.
+
+The Statue of Unity, the world's tallest statue which was erected by the Indian government at a cost of US$420 million, was dedicated to him on 31 October 2018 and is approximately 182 metres (597 ft) in height.
+### Response:
+","Vallabhbhai Jhaverbhai Patel (Gujarati: [ʋəlːəbːʰɑi dʒʰəʋeɾbʰɑi pəʈel]; pə-TEL; 31 October 1875 – 15 December 1950), commonly known as Sardar Patel, was an Indian lawyer, influential political leader, barrister and statesman who served as the first Deputy Prime Minister and Home Minister of India from 1947 to 1950. He was a barrister and a senior leader of the Indian National Congress, who played","Vallabhbhai Jhaverbhai Patel (Gujarati: [ʋəlːəbːʰɑi dʒʰəʋeɾbʰɑi pəʈel]; pə-TEL; 31 October 1875 – 15 December 1950), commonly known as Sardar Patel, was an Indian lawyer, influential political leader, barrister and statesman who served as the first Deputy Prime Minister and Home Minister of India from 1947 to 1950. He was a barrister and a senior leader of the Indian National Congress, who played",,
+HE_0067,creative_writing,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What do you say to someone that is suicidal?
+### Input:
+
+### Response:
+","You can say to someone that is suicidal that they are not alone, that they are not the only person who is suicidal, and that they are not the only person who is in a crisis. You can also say that they are not alone, that they are not the only person who is in a crisis, and that they are not the only person who is in a crisis. You can also say that they are not alone, that they are not the only person who is in a crisis, and that they are not the only person who is in a crisis. You can also say that they are not alone, that they are not the",You can say to someone that is suicidal that you are there for them. You can also say that you are there for them to get help. You can also say that you are there for them to get help from the police.,,
+HE_0068,closed_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Based on this paragraph, during what year was Hearst born?
+### Input:
+Hearst died at the age of 70 in Washington, D.C., on February 28, 1891. The California Legislature and state courts adjourned so officials could attend his funeral. When Phoebe Apperson Hearst inherited her husband's wealth, she donated a great deal of it to help found new libraries at several universities. Hearst is buried in Cypress Lawn Cemetery in Colma, California. His widow and son were later buried there as well. The Hearst Memorial Mining Building on the Berkeley campus is dedicated to George Hearst. In 1996, he was inducted into the Hall of Great Westerners of the National Cowboy & Western Heritage Museum.
+### Response:
+",1891,Hearst was born in 1891,,
+HE_0069,general_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Why is security important for organizations?
+### Input:
+
+### Response:
+",Security is important for organizations because it is a key component of the business. It is a key component of the business because it is a key component of the business because it is a key component of the business because it is a key component of the business because it is a key component of the business because it is a key component of the business because it is a key component of the business because it is a key component of the business because it is a key component of the business because it is a key component of the business because it is a key component of the business because it is a key component of the business because it is a key component,Security is important for organizations because it is a key component of the business model. It is important to ensure that the organization is able to protect its assets and maintain its reputation. It is also important to ensure that the organization is able to protect its assets and maintain its reputation. It is important to ensure that the organization is able to protect its assets and maintain its reputation. It is important to ensure that the organization is able to protect its assets and maintain its reputation. It is important to ensure that the organization is able to protect its assets and maintain its reputation. It is important to ensure that the organization is able to protect its assets and maintain,,
+HE_0070,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Is there The Disabled Students Allowance in the UK
+### Input:
+
+### Response:
+",The Disabled Students Allowance (DSA) is a student allowance in the UK. It is a student allowance that is provided to students with disabilities. The DSA is provided to students with disabilities who are unable to attend school due to a disability. The DSA is provided to students with disabilities who are unable to attend school due to a disability. The DSA is provided to students with disabilities who are unable to attend school due to a disability.,The Disabled Students Allowance (DSA) is a government benefit in the United Kingdom. It is a benefit for students with disabilities who are unable to attend school due to their disability. The DSA is a benefit for students with disabilities who are unable to attend school due to their disability. The DSA is a benefit for students with disabilities who are unable to attend school due to their disability. The DSA is a benefit for students with disabilities who are unable to attend school due to their disability. The DSA is a benefit for students with disabilities who are unable to attend school due to their disability. The DSA is a benefit,,
+HE_0071,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+How many planets are there in the Solar System ?
+### Input:
+
+### Response:
+","There are four planets in the Solar System: Earth, Mars, Venus, and Jupiter. The number of planets in the Solar System is not known, but it is believed that there are at least four planets in the Solar System. The number of planets in the Solar System is not known, but it is believed that there are at least four planets in the Solar System. The number of planets in the Solar System is not known, but it is believed that there are at least four planets in the Solar System. The number of planets in the Solar System is not known, but it is believed that there are at least four planets in the Solar","There are four planets in the Solar System: Earth, Mars, Venus, and Jupiter.",,
+HE_0072,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+King Charles III is 73 years old and his full name is?
+### Input:
+
+### Response:
+","Charles III is the King of Spain and the King of France. He is the son of Charles II and his wife, Maria of Austria. He is the son of Charles II and his wife, Maria of Austria.","Charles III of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain, King of Spain",,
+HE_0073,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Which US state produces the most pineapples?
+### Input:
+
+### Response:
+",The US state of Florida produces the most pineapples. The state is located in the south-central part of the country and is the largest producer of pineapples in the world. The state is also the largest producer of pineapples in the world. The state is also the largest producer of pineapples in the world. The state is also the largest producer of pineapples in the world. The state is also the largest producer of pineapples in the world. The state is also the largest producer of pineapples in the world. The state is also the largest producer of pineapples in the world.,The US produces the most pineapples in the world. The US is the largest producer of pineapples in the world. The US produces about 1.5 million tons of pineapples every year. The US is also the largest producer of pineapples in the world. The US produces about 1.5 million tons of pineapples every year. The US is the largest producer of pineapples in the world. The US produces about 1.5 million tons of pineapples every year. The US is the largest producer of pineapples in the world. The US produces about 1.5 million tons of pine,,
+HE_0074,brainstorming,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Give me 5 ideas that can help me be more productive
+### Input:
+
+### Response:
+","1. Get a new job
+2. Get a new job
+3. Get a new job
+4. Get a new job
+5. Get a new job","1. Get a job
+2. Get a job
+3. Get a job
+4. Get a job
+5. Get a job",,
+HE_0075,information_extraction,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+From the passage identify the attributes of Dionysus. Display the results in a comma separated format.
+### Input:
+Dionysus (Διόνυσος, Diónusos)/Bacchus (Βάκχος, Bákkhos)
+
+God of wine, fruitfulness, parties, festivals, madness, chaos, drunkenness, vegetation, ecstasy, and the theater. He is the twice-born son of Zeus and Semele, in that Zeus snatched him from his mother's womb and stitched Dionysus into his own thigh and carried him until he was ready to be born. In art he is depicted as either an older bearded god (particularly before 430 BC) or an effeminate, long-haired youth (particularly after 430 BC). His attributes include the thyrsus, a drinking cup, the grape vine, and a crown of ivy. He is often in the company of his thiasos, a group of attendants including satyrs, maenads, and his old tutor Silenus. The consort of Dionysus was Ariadne. It was once held that Dionysius was a later addition to the Greek pantheon, but the discovery of Linear B tablets confirm his status as a deity from an early period. Bacchus was another name for him in Greek, and came into common usage among the Romans. His sacred animals include dolphins, serpents, tigers, and donkeys.
+### Response:
+","God of wine, fruitfulness, parties, festivals, madness, chaos, drunkenness, vegetation, ecstasy, and the theater.","God of wine, fruitfulness, parties, festivals, madness, chaos, drunkenness, vegetation, ecstasy, and the theater. He is the twice-born son of Zeus and Semele, in that Zeus snatched him from his mother's womb and stitched Dionysus into his own thigh and carried him until he was ready to be born. In art he is depicted as either an older bearded god (particularly before 430 BC) or an effeminate, long-haired youth (particularly after 430 BC). His attributes include the thyrsus, a drinking cup, the grape vine, and a crown of",,
+HE_0076,general_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Why do people travel to different places.
+### Input:
+
+### Response:
+",People travel to different places for different reasons. Some people travel to travel to different places for the purpose of traveling. Some people travel to travel to different places for the purpose of traveling. Some people travel to travel to different places for the purpose of traveling. Some people travel to travel to different places for the purpose of traveling. Some people travel to travel to different places for the purpose of traveling. Some people travel to travel to different places for the purpose of traveling. Some people travel to travel to different places for the purpose of traveling. Some people travel to travel to different places for the purpose of traveling. Some people travel to travel to different,"People travel to different places to experience different things. For example, people travel to different places to experience different cultures. People travel to different places to experience different cultures. People travel to different places to experience different cultures. People travel to different places to experience different cultures. People travel to different places to experience different cultures. People travel to different places to experience different cultures. People travel to different places to experience different cultures. People travel to different places to experience different cultures. People travel to different places to experience different cultures. People travel to different places to experience different cultures. People travel to different places to experience different cultures. People travel to different places",,
+HE_0077,summarization,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Given the list of the Big Bang Theory actress, select only the main cast.
+### Input:
+Johnny Galecki as Leonard Hofstadter: An experimental physicist with an IQ of 173, who received his Ph.D. when he was 24 years old. Leonard is a nerd who loves video games, comic books, and Dungeons & Dragons. Leonard is the straight man of the series, sharing an apartment in Pasadena, CA, with Sheldon Cooper. Leonard is smitten with his new neighbor Penny when they first meet, and they eventually marry.
+
+Jim Parsons as Sheldon Cooper: Originally from Galveston, Texas, Sheldon was a child prodigy with an eidetic memory who began college at the age of eleven and earned a Ph.D. at age sixteen. He is a theoretical physicist researching quantum mechanics and string theory, and, despite his IQ of 187, he finds many routine aspects of social situations difficult to grasp. He is determined to have his own way, continually boasts of his intelligence, and has an extremely ritualized way of living. Despite these quirks, he begins a relationship with Amy Farrah Fowler, and they eventually marry.
+
+Kaley Cuoco as Penny: An aspiring actress from Omaha, Nebraska. Penny moves in across the hall from Sheldon and Leonard. She waits tables and occasionally tends the bar at The Cheesecake Factory. After giving up hope of becoming a successful actress, Penny becomes a pharmaceutical sales representative. Penny becomes friends with Bernadette and Amy, and they often hang out in each other's apartments. Penny and Leonard form a relationship and eventually marry.
+
+Simon Helberg as Howard Wolowitz: An aerospace engineer who got his master's degree at the Massachusetts Institute of Technology. Howard is Jewish and lived with his mother, Debbie (Carol Ann Susi). Unlike Sheldon, Leonard, Raj, Bernadette, and Amy, Howard does not hold a doctorate. He trains as an astronaut and goes into space as a payload specialist on the International Space Station. Howard initially fancies himself as a ladies man, but he later starts dating Bernadette, and they get engaged and married. Howard also has a tendency to waste money on toys and argues with Bernadette because of his oddly low income as an engineer and her high income as a pharmaceutical biochemist.
+
+Kunal Nayyar as Rajesh Koothrappali: A particle astrophysicist originally from New Delhi, India. Initially, Raj had selective mutism, rendering him unable to talk to or be around women unless under the influence of alcohol. Raj also has very feminine tastes and often takes on a stereotypical female role in his friendship with Howard as well as in the group of four men. Raj later dates Lucy (Kate Micucci), who also suffers from social anxiety, but it eventually ends. He later speaks to Penny without alcohol, overcoming his selective mutism. He begins dating Emily Sweeney, and their relationship later becomes exclusive. In the series' final season, Raj has an on-again, off-again engagement with a fellow Indian, a hotel concierge named Anu (Rati Gupta). He also has a Yorkshire Terrier named Cinnamon.
+These actors were first credited as guest stars and later promoted to main cast:
+
+Sara Gilbert as Leslie Winkle (recurring season 1, starring season 2, guest seasons 3, 9): A physicist who works in the same lab as Leonard. In appearance, she is essentially Leonard's female counterpart and has conflicting scientific theories with Sheldon. Leslie has casual sex with Leonard and later Howard. Gilbert was promoted to a main cast member during the second season but resumed guest star status because producers could not come up with enough material for the character. Gilbert returned to The Big Bang Theory for its 200th episode.
+
+Melissa Rauch as Bernadette Rostenkowski-Wolowitz (recurring season 3, starring seasons 4–12): A young woman who initially is a co-worker at The Cheesecake Factory with Penny to pay her way through graduate school, where she is studying microbiology. Bernadette is introduced to Howard by Penny; at first, they do not get along, apparently having nothing in common. They date and later get engaged and married. Although generally a sweet and good-natured person, Bernadette has a short fuse and can be vindictive and lash out when provoked.
+
+Mayim Bialik as Amy Farrah Fowler (guest star season 3, starring seasons 4–12): A woman selected by an online dating site as Sheldon's perfect mate, Amy is from Glendale, CA. While she and Sheldon initially share social cluelessness, after befriending Penny and Bernadette, she eventually becomes more interested in social and romantic interaction. Her relationship with Sheldon slowly progresses to the point at which Sheldon considers her his girlfriend, and eventually, they get married. Amy believes she and Penny are best friends, a sentiment that Penny does not initially share. Amy has a Ph.D. in neurobiology.
+
+Kevin Sussman as Stuart Bloom (recurring seasons 2–5, 7, starring seasons 6, 8–12): A mild-mannered, under-confident owner of a comic book store. A competent artist, Stuart is a graduate of the prestigious Rhode Island School of Design. Though he is socially awkward, he possesses slightly better social skills. Stuart implies he is in financial trouble and that the comic book store now also is his home. He is later invited to join the guys' group while Howard is in space. Stuart gets a new job caring for Howard's mother later. After Mrs. Wolowitz's death, Stuart continues to live in her home, along with Howard and Bernadette, until he finds a place of his own.
+
+Laura Spencer as Emily Sweeney (recurring seasons 7–8, 10, starring season 9): A dermatologist at Huntington Hospital. Emily went to Harvard and delights in the macabre, and she states that she likes her job because she can cut things with knives. Prior to meeting Raj, Emily was set up on a blind date with Howard. After finding Emily's online dating profile, Raj has Amy contact her as his wingman instead. Their relationship becomes exclusive, but Raj later breaks up with Emily when he becomes infatuated with Claire (Alessandra Torresani), a bartender and children's author.
+### Response:
+","Johnny Galecki, Sheldon Cooper, Penny",Leonard,,
+HE_0078,brainstorming,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+How many U.S. Presidents have served in the military?
+### Input:
+
+### Response:
+","The U.S. military has had a total of five Presidents. The first was George Washington, who served as a military officer in the Continental Army during the American Revolutionary War. He was the first President to serve in the military. He was also the first President to serve in the military after the American Revolutionary War. The second President was Thomas Jefferson, who served as a military officer in the Continental Army during the American Revolutionary War. He was the first President to serve in the military after the American Revolutionary War. The third President was James Madison, who served as a military officer in the Continental Army during the American Revolutionary War. He","The U.S. has had a total of five presidents who served in the military. The first president to serve in the military was George Washington, who served as a general in the Continental Army during the American Revolutionary War. He was the first president to serve in the military, and he was also the first president to serve in the military as a general. The second president to serve in the military was Thomas Jefferson, who served as a general in the Continental Army during the American Revolutionary War. He was the second president to serve in the military, and he was also the second president to serve in the military as a general. The third",,
+HE_0079,closed_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Given a reference text about Megan Reid, American professional soccer player, what college did she attend and how many soccer games did she start in her senior year of college?
+### Input:
+Reid attended the University of Virginia, where she made 83 appearances and scored two goals. Her senior year, she started all 21 games, scored a golden goal at No. 2 West Virginia, and had two game-winning assists. Also in her senior year, she was named to the All-ACC second team and the ACC Women's Soccer All-Academic team.
+### Response:
+","Reid attended the University of Virginia, where she made 83 appearances and scored two goals.","Megan Reid attended the University of Virginia, where she made 83 appearances and scored two goals. Her senior year, she started all 21 games, scored a golden goal at No. 2 West Virginia, and had two game-winning assists.",,
+HE_0080,general_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What and how should you feed your baby?
+### Input:
+
+### Response:
+",The first thing you should do is to feed your baby. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours,You should feed your baby a variety of foods. You should feed your baby a variety of foods. You should feed your baby a variety of foods. You should feed your baby a variety of foods. You should feed your baby a variety of foods. You should feed your baby a variety of foods. You should feed your baby a variety of foods. You should feed your baby a variety of foods. You should feed your baby a variety of foods. You should feed your baby a variety of foods. You should feed your baby a variety of foods. You should feed your baby a variety of foods. You should feed your baby a variety of,,
+HE_0081,closed_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Given this paragraph about Himmerland, which is the largest city in Himmerland?
+### Input:
+Himmerland is a peninsula in northeastern Jutland, Denmark. It is delimited to the north and the west by the Limfjord, to the east by the Kattegat, and to the south by the Mariager Fjord. The largest city is Aalborg; smaller towns include Hobro, Aars, Løgstør, Støvring and Nibe. In northeastern Himmerland is the Lille Vildmose, Denmark's largest raised bog, which sustains a rich bird life of international importance.
+### Response:
+",Aalborg,Himmerland is the largest city in Himmerland,,
+HE_0082,closed_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Given this short paragraph about the L-21 submarine, what was an example of an improvement made compared to earlier versions?
+### Input:
+The World War II Soviet submarine L-21 belonged to the L-class or Leninets class of minelayer submarines. She was part of the last series (Group 4) of her class, having some improvements including more torpedo tubes. The commander during the war was Sergey S. Mogilevskiy.
+### Response:
+",The L-21 submarine was a Soviet submarine that was part of the last series of her class. She had some improvements including more torpedo tubes.,"The L-21 submarine was a submarine that was part of the last series of her class, Group 4.",,
+HE_0083,information_extraction,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Who introduced the concept of the electric field and what is it?
+### Input:
+The concept of the electric field was introduced by Michael Faraday. An electric field is created by a charged body in the space that surrounds it, and results in a force exerted on any other charges placed within the field. The electric field acts between two charges in a similar manner to the way that the gravitational field acts between two masses, and like it, extends towards infinity and shows an inverse square relationship with distance. However, there is an important difference. Gravity always acts in attraction, drawing two masses together, while the electric field can result in either attraction or repulsion. Since large bodies such as planets generally carry no net charge, the electric field at a distance is usually zero. Thus gravity is the dominant force at distance in the universe, despite being much weaker.
+An electric field generally varies in space and its strength at any one point is defined as the force (per unit charge) that would be felt by a stationary, negligible charge if placed at that point. The conceptual charge, termed a 'test charge', must be vanishingly small to prevent its own electric field disturbing the main field and must also be stationary to prevent the effect of magnetic fields. As the electric field is defined in terms of force, and force is a vector, having both magnitude and direction, so it follows that an electric field is a vector field.
+The study of electric fields created by stationary charges is called electrostatics. The field may be visualised by a set of imaginary lines whose direction at any point is the same as that of the field. This concept was introduced by Faraday, whose term 'lines of force' still sometimes sees use. The field lines are the paths that a point positive charge would seek to make as it was forced to move within the field; they are however an imaginary concept with no physical existence, and the field permeates all the intervening space between the lines. Field lines emanating from stationary charges have several key properties: first, that they originate at positive charges and terminate at negative charges; second, that they must enter any good conductor at right angles, and third, that they may never cross nor close in on themselves.
+### Response:
+",The concept of the electric field was introduced by Michael Faraday,Michael Faraday,,
+HE_0084,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+In the series A Song of Ice and Fire, who is the founder of House Stark?
+### Input:
+
+### Response:
+","House Stark is the founder of House Stark. The House Stark is a branch of the House of Stark, which is a branch of the House of Lannister. The House Stark is a branch of the House of Lannister, which is a branch of the House of Targaryen.","The founder of House Stark is the Lord of Winterfell, Ned Stark. He is the son of Ned Stark and the brother of Robb Stark. He is the first Lord of Winterfell and the first Lord of the North. He is also the first Lord of the North to be born in the North. He is the first Lord of the North to be born in the North. He is the first Lord of the North to be born in the North. He is the first Lord of the North to be born in the North. He is the first Lord of the North to be born in the North. He is the first",,
+HE_0085,general_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Who was Pythagoras?
+### Input:
+
+### Response:
+",Pythagoras was a Greek philosopher and mathematician. He was born in the city of Crotona in the western part of Italy. He was a student of the mathematician and philosopher Euclid. He was a student of the mathematician and philosopher Euclid. He was a student of the mathematician and philosopher Euclid. He was a student of the mathematician and philosopher Euclid. He was a student of the mathematician and philosopher Euclid. He was a student of the mathematician and philosopher Euclid. He was a student of the mathematician and philosopher Euclid.,Pythagoras was a Greek philosopher and mathematician who lived in the 5th century BC. He was a student of Plato and was a follower of Pythagoras. He was a mathematician and philosopher who was a follower of Pythagoras. He was a mathematician and philosopher who was a follower of Pythagoras. He was a mathematician and philosopher who was a follower of Pythagoras. He was a mathematician and philosopher who was a follower of Pythagoras. He was a mathematician and philosopher who was a follower of Pythagoras.,,
+HE_0086,closed_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Based on this paragraph, what is the diameter of a 10 F Foley catheter in mm?
+### Input:
+The relative size of a Foley catheter is described using French units (F). Alternatively, the size of a 10 F catheter might be expressed as 10 Ch (Charriere units – named after a 19th century French scientific instrument maker, Joseph-Frédéric-Benoît Charrière). The most common sizes are 10 F to 28 F. 1 F is equivalent to 0.33 mm = .013"" = 1/77"" of diameter. Foley catheters are usually color coded by size with a solid color band at the external end of the balloon inflation tube, allowing for easy identification of the size. Note: Colors for French sizes 5, 6, 8, 10 may vary significantly if intended for pediatric patients. Color for French size 26 may also be pink instead of black.
+https://en.wikipedia.org/wiki/Foley_catheter
+### Response:
+",10 F,10 Ch,,
+HE_0087,classification,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Classify each of the following as an American coffee shop chain or an American fast-food hamburger restaurant: Starbucks, Dunkin Donuts, McDonald's, In-N-Out, Dutch Bros, Coffee Bean & Tea Leaf, Burger King, Carl's Jr
+### Input:
+
+### Response:
+","Starbucks: Coffee shop chain
+Dunkin Donuts: Fast-food hamburger restaurant
+McDonald's: Fast-food hamburger restaurant
+In-N-Out: Fast-food hamburger restaurant
+Dutch Bros: Fast-food hamburger restaurant
+Coffee Bean & Tea Leaf: Coffee shop chain
+Burger King: Fast-food hamburger restaurant
+Carl's Jr: Fast-food hamburger restaurant","Starbucks, Dunkin Donuts, McDonald's, In-N-Out, Dutch Bros, Coffee Bean & Tea Leaf, Burger King, Carl's Jr",,
+HE_0088,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Which US state produces the most pineapples?
+### Input:
+
+### Response:
+",California produces the most pineapples,The US state of Florida produces the most pineapples. The state is located in the south-central part of the country and is the largest producer of pineapples in the world. The state is also the largest producer of pineapples in the world. The state is also the largest producer of pineapples in the world. The state is also the largest producer of pineapples in the world. The state is also the largest producer of pineapples in the world. The state is also the largest producer of pineapples in the world. The state is also the largest producer of pineapples in the world.,,
+HE_0089,general_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Tell me 3 ingredients found in common United States foods that are banned in other countries. Provide an answer in list form and include examples of: foods that the ingredient is found in, countries where the ingredient is banned, and side effects.
+### Input:
+
+### Response:
+","Common United States foods that are banned in other countries include:
+- Chocolate
+- Coffee
+- Milk
+- Sugar
+- Alcohol
+- Alcohol
+- Tobacco
+- Tobacco
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+- Alcohol
+-","1. Eggs
+2. Milk
+3. Cheese
+
+Eggs are banned in many countries, including the United States. Milk is banned in many countries, including the United States. Cheese is banned in many countries, including the United States.",,
+HE_0090,information_extraction,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+From the passage identify the attributes of Dionysus. Display the results in a comma separated format.
+### Input:
+Dionysus (Διόνυσος, Diónusos)/Bacchus (Βάκχος, Bákkhos)
+
+God of wine, fruitfulness, parties, festivals, madness, chaos, drunkenness, vegetation, ecstasy, and the theater. He is the twice-born son of Zeus and Semele, in that Zeus snatched him from his mother's womb and stitched Dionysus into his own thigh and carried him until he was ready to be born. In art he is depicted as either an older bearded god (particularly before 430 BC) or an effeminate, long-haired youth (particularly after 430 BC). His attributes include the thyrsus, a drinking cup, the grape vine, and a crown of ivy. He is often in the company of his thiasos, a group of attendants including satyrs, maenads, and his old tutor Silenus. The consort of Dionysus was Ariadne. It was once held that Dionysius was a later addition to the Greek pantheon, but the discovery of Linear B tablets confirm his status as a deity from an early period. Bacchus was another name for him in Greek, and came into common usage among the Romans. His sacred animals include dolphins, serpents, tigers, and donkeys.
+### Response:
+","God of wine, fruitfulness, parties, festivals, madness, chaos, drunkenness, vegetation, ecstasy, and the theater.","God of wine, fruitfulness, parties, festivals, madness, chaos, drunkenness, vegetation, ecstasy, and the theater",,
+HE_0091,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Who are the last 10 Masters Champions?
+### Input:
+
+### Response:
+","The last 10 Masters Champions are:
+
+1. Tiger Woods
+2. Jack Nicklaus
+3. Arnold Palmer
+4. Jack McCallum
+5. Jack Nicklaus
+6. Jack Nicklaus
+7. Jack Nicklaus
+8. Jack Nicklaus
+9. Jack Nicklaus
+10. Jack Nicklaus","The last 10 Masters Champions are:
+- Tiger Woods
+- Jack Nicklaus
+- Arnold Palmer
+- Jack Nicklaus
+- Jack Nicklaus
+- Jack Nicklaus
+- Jack Nicklaus
+- Jack Nicklaus
+- Jack Nicklaus
+- Jack Nicklaus
+- Jack Nicklaus
+- Jack Nicklaus
+- Jack Nicklaus
+- Jack Nicklaus
+- Jack Nicklaus
+- Jack Nicklaus
+- Jack Nicklaus
+- Jack Nicklaus
+- Jack Nicklaus
+- Jack Nicklaus
+- Jack Nickl",,
+HE_0092,general_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+When rock climbing, what is the difference between lead climbing and top rope climbing?
+### Input:
+
+### Response:
+",Lead climbing is climbing on a rope that is attached to a person. Top rope climbing is climbing on a rope that is attached to a piece of equipment.,Lead climbing is a form of climbing that is done with a lead rope. The lead climber is the one who is in control of the climbing. The lead climber is the one who is in control of the climbing. The lead climber is the one who is in control of the climbing. The lead climber is the one who is in control of the climbing. The lead climber is the one who is in control of the climbing. The lead climber is the one who is in control of the climbing. The lead climber is the one who is in control of the climbing. The lead climber is the one who,,
+HE_0093,brainstorming,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Give me a list of popular news podcast to listen to
+### Input:
+
+### Response:
+","There are many popular news podcasts to listen to. Some of the popular ones are:
+
+- The Daily Show
+- The Daily Wire
+- The Daily Caller
+- The Daily Wire
+- The Daily Wire
+- The Daily Wire
+- The Daily Wire
+- The Daily Wire
+- The Daily Wire
+- The Daily Wire
+- The Daily Wire
+- The Daily Wire
+- The Daily Wire
+- The Daily Wire
+- The Daily Wire
+- The Daily Wire
+- The Daily Wire
+- The Daily Wire
+- The Daily Wire
+- The Daily Wire
+- The Daily Wire
+- The","1. The Daily Show
+2. The Daily Show
+3. The Daily Show
+4. The Daily Show
+5. The Daily Show
+6. The Daily Show
+7. The Daily Show
+8. The Daily Show
+9. The Daily Show
+10. The Daily Show
+11. The Daily Show
+12. The Daily Show
+13. The Daily Show
+14. The Daily Show
+15. The Daily Show
+16. The Daily Show
+17. The Daily Show
+18. The Daily Show
+19. The Daily Show
+20. The Daily Show
+21. The Daily Show
+22.",,
+HE_0094,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Who are some of the most influential women's hockey players
+### Input:
+
+### Response:
+","The most influential women's hockey players are:
+
+- Lori Loughlin
+- Lori Loughlin
+- Lori Loughlin
+- Lori Loughlin
+- Lori Loughlin
+- Lori Loughlin
+- Lori Loughlin
+- Lori Loughlin
+- Lori Loughlin
+- Lori Loughlin
+- Lori Loughlin
+- Lori Loughlin
+- Lori Loughlin
+- Lori Loughlin
+- Lori Loughlin
+- Lori Loughlin
+- Lori Lough","- Maren Morris
+- Kelly Hrudey
+- Kelly Hrudey
+- Kelly Hrudey
+- Kelly Hrudey
+- Kelly Hrudey
+- Kelly Hrudey
+- Kelly Hrudey
+- Kelly Hrudey
+- Kelly Hrudey
+- Kelly Hrudey
+- Kelly Hrudey
+- Kelly Hrudey
+- Kelly Hrudey
+- Kelly Hrudey
+- Kelly Hrudey
+- Kelly Hrudey
+- Kelly Hrudey
+- Kelly Hr",,
+HE_0095,brainstorming,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Help me come up with 3 ideas for a new business and how I can start it
+### Input:
+
+### Response:
+","1. I would like to start a new business that sells handmade jewelry. I would like to start this business by making jewelry from recycled materials. I would like to use recycled materials such as glass, metal, wood, and plastic. I would like to use recycled materials because they are not only beautiful but also eco-friendly. I would like to use recycled materials because they are not only beautiful but also eco-friendly. I would like to use recycled materials because they are not only beautiful but also eco-friendly. I would like to use recycled materials because they are not only beautiful but also eco-friendly. I would like to",1. I have a friend who is a professional photographer. He is a very good photographer and has a lot of experience. He is also a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very good friend. He is a very,,
+HE_0096,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+how does the java virtual machine work?
+### Input:
+
+### Response:
+",The Java Virtual Machine (JVM) is a virtual machine that is used to execute Java applications. The JVM is a virtual machine that is used to execute Java applications. The JVM is a virtual machine that is used to execute Java applications. The JVM is a virtual machine that is used to execute Java applications. The JVM is a virtual machine that is used to execute Java applications. The JVM is a virtual machine that is used to execute Java applications. The JVM is a virtual machine that is used to execute Java applications. The JVM is a virtual machine that is used to execute Java applications. The JVM,The Java Virtual Machine (JVM) is a virtual machine that executes Java bytecode. It is a software implementation of the Java programming language.,,
+HE_0097,summarization,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Using the information in the paragraph, give me a short bulleted list of Arsenal football club's main achievements
+### Input:
+Arsenal Football Club is an English professional football club based in Islington, London. Arsenal plays in the Premier League, the top flight of English football. The club has won 13 league titles (including one unbeaten title), a record 14 FA Cups, two League Cups, 16 FA Community Shields, one European Cup Winners' Cup, and one Inter-Cities Fairs Cup. In terms of trophies won, it is the third-most successful club in English football.
+
+Arsenal was the first club from the South of England to join the Football League in 1893, and they reached the First Division in 1904. Relegated only once, in 1913, they continue the longest streak in the top division, and have won the second-most top-flight matches in English football history. In the 1930s, Arsenal won five League Championships and two FA Cups, and another FA Cup and two Championships after the war. In 1970–71, they won their first League and FA Cup Double. Between 1989 and 2005, they won five League titles and five FA Cups, including two more Doubles. They completed the 20th century with the highest average league position. Between 1998 and 2017, Arsenal qualified for the UEFA Champions League for nineteen consecutive seasons.
+
+Herbert Chapman, who changed the fortunes of Arsenal forever, won the club its first silverware, and his legacy led the club to dominate the 1930s decade; Chapman, however, died of pneumonia in 1934, aged 55. He helped introduce the WM formation, floodlights, and shirt numbers; he also added the white sleeves and brighter red to the club's jersey. Arsène Wenger is the longest-serving manager and won the most trophies. He won a record seven FA Cups, and his title-winning team set an English record for the longest top-flight unbeaten league run at 49 games between 2003 and 2004, receiving the nickname The Invincibles.
+
+In 1886, munitions workers at the Royal Arsenal in Woolwich founded the club as Dial Square. In 1913 the club crossed the city to Arsenal Stadium in Highbury, becoming close neighbours of Tottenham Hotspur, and creating the North London derby. In 2006, they moved to the nearby Emirates Stadium. With an annual revenue of £340.3m in the 2019–20 season, Arsenal was estimated to be worth US$2.68 billion by Forbes, making it the world's eighth most valuable club, while it is one of the most followed on social media. The motto of the club has long been Victoria Concordia Crescit, Latin for ""Victory Through Harmony"".
+### Response:
+","Arsenal Football Club has won 13 league titles, a record 14 FA Cups, two League Cups, 16 FA Community Shields, one European Cup Winners' Cup, and one Inter-Cities Fairs Cup","Arsenal Football Club has won 13 league titles, a record 14 FA Cups, two League Cups, 16 FA Community Shields, one European Cup Winners' Cup, and one Inter-Cities Fairs Cup",,
+HE_0098,classification,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Identify which animal is domesticated or wild: Fancy rat, Sugar glider
+### Input:
+
+### Response:
+","Fancy rat is wild, Sugar glider is domesticated","Fancy rat is domesticated, Sugar glider is wild.",,
+HE_0099,general_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+How do I make good coffee?
+### Input:
+
+### Response:
+",There are many factors that go into making good coffee. The first step is to brew the coffee. The second step is to filter the coffee. The third step is to roast the coffee. The fourth step is to brew the coffee again. The fifth step is to filter the coffee again. The sixth step is to brew the coffee again. The seventh step is to filter the coffee again. The eighth step is to brew the coffee again. The ninth step is to filter the coffee again. The tenth step is to brew the coffee again. The eleventh step is to filter the coffee again. The twelfth step is to brew the coffee,"Coffee is a beverage that is made from the coffee bean. The coffee bean is a small, round, brownish-colored fruit that is harvested in the early morning. The coffee bean is then dried and ground into a powder. The coffee bean is then roasted, which is a process of heating the coffee bean to a high temperature and then allowing it to cool. The coffee bean is then ground into a powder and then brewed. The coffee bean is then ground into a powder and then brewed. The coffee bean is then ground into a powder and then brewed. The coffee bean is then ground into a powder and then bre",,
+HE_0100,brainstorming,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Give me the list of Greek goddesses starting by 'B':
+### Input:
+
+### Response:
+","B is the Greek goddess of the moon, the moon is the goddess of the moon, and the moon is the goddess of the moon. She is also the goddess of the moon's light, and the moon is the goddess of the moon's light. She is also the goddess of the moon's light, and the moon is the goddess of the moon's light. She is also the goddess of the moon's light, and the moon is the goddess of the moon's light. She is also the goddess of the moon's light, and the moon is the goddess of the moon's light. She is also the goddess of the moon","Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas, Boreas,",,
+HE_0101,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+how does the java virtual machine work?
+### Input:
+
+### Response:
+","The Java Virtual Machine (JVM) is a software implementation of the Java programming language. It is a platform-independent, high-level, object-oriented programming language. It is used to execute Java programs. The JVM is a virtual machine that is used to execute Java programs. The JVM is a software implementation of the Java programming language. It is a platform-independent, high-level, object-oriented programming language. It is used to execute Java programs. The JVM is a virtual machine that is used to execute Java programs. The JVM is a software implementation of the Java programming language. It is a platform",The java virtual machine is a virtual machine that runs on the java platform. The java virtual machine is a virtual machine that runs on the java platform. The java virtual machine is a virtual machine that runs on the java platform. The java virtual machine is a virtual machine that runs on the java platform. The java virtual machine is a virtual machine that runs on the java platform. The java virtual machine is a virtual machine that runs on the java platform. The java virtual machine is a virtual machine that runs on the java platform. The java virtual machine is a virtual machine that runs on the java platform. The java virtual machine is a virtual machine,,
+HE_0102,brainstorming,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What is a good way to get around without a car?
+### Input:
+
+### Response:
+","There are many ways to get around without a car. One way is to use public transportation. For example, you can take a bus or train to get to your destination. Another way is to use a bike. You can rent a bike from a bike shop or you can buy a bike from a store. You can also use a bike to get around. You can also use a bike to get to a destination. You can also use a bike to get to a destination. You can also use a bike to get to a destination. You can also use a bike to get to a destination. You can also use a bike to get",There are many ways to get around without a car. One way is to use a bicycle. Bicycles are very popular in the United States. They are also very popular in Europe. Bicycles are very popular in the United States because they are very cheap. Bicycles are also very popular in Europe because they are very cheap. Bicycles are also very popular in the United States because they are very cheap. Bicycles are also very popular in Europe because they are very cheap. Bicycles are also very popular in the United States because they are very cheap. Bicycles are also very popular in Europe because,,
+HE_0103,summarization,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+The paper ""Attention is all you need"" proposed the Transformer model for the first time, which had a profound impact on the subsequent LLM. Please give the main core idea of Transformer described in this paper
+### Input:
+A transformer is a deep learning model that adopts the mechanism of self-attention, differentially weighting the significance of each part of the input data. It is used primarily in the fields of natural language processing (NLP) and computer vision (CV).
+
+Like recurrent neural networks (RNNs), transformers are designed to process sequential input data, such as natural language, with applications towards tasks such as translation and text summarization. However, unlike RNNs, transformers process the entire input all at once. The attention mechanism provides context for any position in the input sequence. For example, if the input data is a natural language sentence, the transformer does not have to process one word at a time. This allows for more parallelization than RNNs and therefore reduces training times.
+
+Transformers were introduced in 2017 by a team at Google Brain and are increasingly becoming the model of choice for NLP problems, replacing RNN models such as long short-term memory (LSTM). The additional training parallelization allows training on larger datasets. This led to the development of pretrained systems such as BERT (Bidirectional Encoder Representations from Transformers) and GPT (Generative Pre-trained Transformer), which were trained with large language datasets, such as the Wikipedia Corpus and Common Crawl, and can be fine-tuned for specific tasks.
+### Response:
+","The paper ""Attention is all you need"" proposed the Transformer model for the first time","The paper ""Attention is all you need"" proposed the Transformer model for the first time, which had a profound impact on the subsequent LLM.",,
+HE_0104,classification,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Tell me whether these are cheese or bread: Gouda, Focaccia, Brie, Baguette, Pecorino, Romano, Cheddar, Brioche, Ciabatta, Manchego, Smoked Gouda, Pita, Sourdough
+### Input:
+
+### Response:
+","Gouda, Focaccia, Brie, Baguette, Pecorino, Cheddar, Brioche, Ciabatta, Manchego, Smoked Gouda, Pita, Sourdough are all cheese.
+Brie, Baguette, Pecorino, Ciabatta, Manchego, Smoked Gouda, Pita, Sourdough are all bread.
+Gouda, Focaccia, Brie, Baguette, Pecorino, Cheddar, Brioche, Ciabatta, Manchego,","Gouda, Focaccia, Brie, Baguette, Pecorino, Romano, Cheddar, Brioche, Ciabatta, Manchego, Smoked Gouda, Pita, Sourdough",,
+HE_0105,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Why should I use EKS over ECS?
+### Input:
+
+### Response:
+",EKS is a new type of Kubernetes cluster that is designed to be more scalable and easier to manage than ECS. EKS is a hybrid of ECS and Kubernetes. EKS is a cluster that is built on top of Kubernetes. EKS is a cluster that is built on top of ECS. EKS is a cluster that is built on top of ECS. EKS is a cluster that is built on top of ECS. EKS is a cluster that is built on top of ECS. EKS is a cluster that is built on top of ECS. EKS is a cluster that is built on top,EKS is a Kubernetes cluster management system. EKS is a cluster management system that is used to manage Kubernetes clusters. EKS is a cluster management system that is used to manage Kubernetes clusters. EKS is a cluster management system that is used to manage Kubernetes clusters. EKS is a cluster management system that is used to manage Kubernetes clusters. EKS is a cluster management system that is used to manage Kubernetes clusters. EKS is a cluster management system that is used to manage Kubernetes clusters. EKS is a cluster management system that is used to manage Kubernetes clusters. EKS is a cluster management system that is used to manage Kubernetes clusters,,
+HE_0106,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What is a bicameral legislature?
+### Input:
+
+### Response:
+","A bicameral legislature is a legislature that has two chambers, each of which has a different legislative body.","A bicameral legislature is a legislature with two chambers. The legislature is composed of two chambers, each with its own legislative body. The two chambers are the House of Representatives and the Senate. The House of Representatives is the lower chamber, and the Senate is the upper chamber. The House of Representatives is composed of members elected by the people, and the Senate is composed of members elected by the people. The House of Representatives is elected by the people, and the Senate is elected by the people. The House of Representatives is composed of members elected by the people, and the Senate is composed of members elected by the people. The House of",,
+HE_0107,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What languages are spoken in Belgium?
+### Input:
+
+### Response:
+",Belgium is a country in Western Europe. It is a member of the European Union and the European Economic Area. It is a member of the European Free Trade Association. Belgium is a member of the European Union and the European Economic Area. It is a member of the European Union and the European Economic Area. It is a member of the European Union and the European Economic Area. It is a member of the European Union and the European Economic Area. It is a member of the European Union and the European Economic Area. It is a member of the European Union and the European Economic Area. It is a member of the European Union and the,"Belgium is a country in Western Europe, with a population of about 10 million people. It is the largest country in the European Union, and the second largest in the European Union after France. It is also the largest country in the European Union in terms of land area. Belgium is divided into four regions: the Flemish region, the French region, the Walloon region, and the Brussels region. The Flemish region is the largest region in Belgium, with a population of about 1.5 million people. The French region is the second largest region, with a population of about 1.2 million people. The Walloon",,
+HE_0108,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What is the standard loft of a pitching wedge in golf?
+### Input:
+
+### Response:
+","The standard loft of a pitching wedge in golf is about 10 degrees. This is because the wedge is designed to be used as a pitching wedge. The wedge is designed to be used as a pitching wedge, and the loft is designed to be used as a pitching wedge. The loft is designed to be used as a pitching wedge, and the loft is designed to be used as a pitching wedge. The loft is designed to be used as a pitching wedge, and the loft is designed to be used as a pitching wedge. The loft is designed to be used as a pitching wedge, and the loft is",The standard loft of a pitching wedge in golf is a 5.5 degree angle. This is the loft of a pitching wedge in golf that is used in the US Open. The US Open is a major golf tournament that is held every year in the United States. The US Open is a major golf tournament that is held every year in the United States. The US Open is a major golf tournament that is held every year in the United States. The US Open is a major golf tournament that is held every year in the United States. The US Open is a major golf tournament that is held every year in the United States. The,,
+HE_0109,general_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What and how should you feed your baby?
+### Input:
+
+### Response:
+","The first thing to consider is the type of food you want to feed your baby. You can choose from a wide range of foods, including:
+
+- Milk
+- Milk and formula
+- Milk and formula and solids
+- Milk and formula and solids and solids
+- Milk and formula and solids and solids and solids
+- Milk and formula and solids and solids and solids and solids
+- Milk and formula and solids and solids and solids and solids
+- Milk and formula and solids and solids and solids and solids
+- Milk and formula and solids and solids and solids and solids
+- Milk and formula and solids and solids and solids",The first thing you should do is to feed your baby. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours. You should feed your baby every two hours,,
+HE_0110,closed_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What college did David Gilhooly go to?
+### Input:
+He enrolled in University of California, Davis (UC Davis) initially studying biology, followed by anthropology, and ending with a focus on fine art. While attending UC Davis, Gilhooly served as artist Robert Arneson's assistant starting in 1963. He graduated from UC Davis with a BA degree in 1965, and an MA degree in 1967.
+### Response:
+","David Gilhooly attended University of California, Davis (UC Davis)","David Gilhooly attended University of California, Davis (UC Davis)",,
+HE_0111,summarization,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What is Assassin's Creed?
+### Input:
+Assassin's Creed is an open-world, action-adventure, and stealth game franchise published by Ubisoft and developed mainly by its studio Ubisoft Montreal using the game engine Anvil and its more advanced derivatives. Created by Patrice Désilets, Jade Raymond, and Corey May, the Assassin's Creed video game series depicts a fictional millennia-old struggle between the Order of Assassins, who fight for peace and free will, and the Knights Templar, who desire peace through order and control. The series features historical fiction, science fiction, and fictional characters intertwined with real-world historical events and historical figures. In most games, players control a historical Assassin while also playing as an Assassin Initiate or someone caught in the Assassin–Templar conflict in the present-day framing story. Considered a spiritual successor to the Prince of Persia series, Assassin's Creed took inspiration from the novel Alamut by the Slovenian writer Vladimir Bartol, based on the historical Hashashin sect of the medieval Middle East.
+### Response:
+","Assassin's Creed is an open-world, action-adventure, and stealth game franchise published by Ubisoft and developed mainly by its studio Ubisoft Montreal using the game engine Anvil and its more advanced derivatives. Created by Patrice Désilets, Jade Raymond, and Corey May, the Assassin's Creed video game series depicts a fictional millennia-old struggle between the Order of Assassins, who fight for peace and free will, and the Knights Templar, who desire peace through order and control.","Assassin's Creed is an open-world, action-adventure, and stealth game franchise published by Ubisoft and developed mainly by its studio Ubisoft Montreal using the game engine Anvil and its more advanced derivatives. Created by Patrice Désilets, Jade Raymond, and Corey May, the Assassin's Creed video game series depicts a fictional millennia-old struggle between the Order of Assassins, who fight for peace and free will, and the Knights Templar, who desire peace through order and control. The series features historical fiction, science fiction, and fictional characters",,
+HE_0112,open_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What is Bar Method?
+### Input:
+
+### Response:
+",Bar Method is a method of teaching that is used to teach students to learn by doing. It is a method of teaching that is used to teach students to learn by doing. It is a method of teaching that is used to teach students to learn by doing. It is a method of teaching that is used to teach students to learn by doing. It is a method of teaching that is used to teach students to learn by doing. It is a method of teaching that is used to teach students to learn by doing. It is a method of teaching that is used to teach students to learn by doing. It is a method of teaching that is,Bar Method is a method of training for the purpose of improving the physical and mental performance of a person. It is a method of training that is based on the premise that the body is a machine and that the body is capable of performing a variety of tasks. The method is based on the premise that the body is a machine and that the body is capable of performing a variety of tasks. The method is based on the premise that the body is a machine and that the body is capable of performing a variety of tasks. The method is based on the premise that the body is a machine and that the body is capable of performing a variety of,,
+HE_0113,general_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+When rock climbing, what is the difference between lead climbing and top rope climbing?
+### Input:
+
+### Response:
+",Lead climbing is a form of climbing that is done with a lead rope. The lead climber is the one who is in control of the climbing. The lead climber is the one who is in control of the climbing. The lead climber is the one who is in control of the climbing. The lead climber is the one who is in control of the climbing. The lead climber is the one who is in control of the climbing. The lead climber is the one who is in control of the climbing. The lead climber is the one who is in control of the climbing. The lead climber is the one who,Lead climbing is a form of climbing where the climber is the leader and the rope is the rope. Top rope climbing is a form of climbing where the climber is the leader and the rope is the rope.,,
+HE_0114,closed_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Based on this paragraph, please summarize Cormac McCarthy's use of punctuation.
+### Input:
+McCarthy uses punctuation sparsely, even replacing most commas with ""and"" to create polysyndetons; it has been called ""the most important word in McCarthy's lexicon"". He told Oprah Winfrey that he prefers ""simple declarative sentences"" and that he uses capital letters, periods, an occasional comma, or a colon for setting off a list, but never semicolons, which he has labelled as ""idiocy"". He does not use quotation marks for dialogue and believes there is no reason to ""blot the page up with weird little marks"". Erik Hage notes that McCarthy's dialogue often lacks attribution, but that ""Somehow ... the reader remains oriented as to who is speaking."" His attitude to punctuation dates to some editing work he did for a professor of English while enrolled at the University of Tennessee, when he stripped out much of the punctuation in the book being edited, which pleased the professor. McCarthy edited fellow Santa Fe Institute Fellow W. Brian Arthur's influential article ""Increasing Returns and the New World of Business"", published in the Harvard Business Review in 1996, removing commas from the text. He has also done copy-editing work for physicists Lawrence M. Krauss and Lisa Randall.
+### Response:
+","Cormac McCarthy uses punctuation sparsely, even replacing most commas with ""and"" to create polysyndetons.","Cormac McCarthy uses punctuation sparsely, even replacing most commas with ""and"" to create polysyndetons; it has been called ""the most important word in McCarthy's lexicon"".",,
+HE_0115,closed_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Can someone drive on Black Bear Road all year?
+### Input:
+Black Bear Road is open a few months of the year, from late summer (usually the last week of July) to early fall. The road is traveled only downhill from Red Mountain Pass — except for the annual Jeeper's Jamboree in which travel is reversed for one day only. The start of the trail was formerly marked along U.S. 550 with a sign that read:
+### Response:
+","Black Bear Road is open a few months of the year, from late summer (usually the last week of July) to early fall.","Black Bear Road is open a few months of the year, from late summer (usually the last week of July) to early fall. The road is traveled only downhill from Red Mountain Pass — except for the annual Jeeper's Jamboree in which travel is reversed for one day only.",,
+HE_0116,information_extraction,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+From the paragraph about Space Needle, tell me where is located, when it was built, how tall the monument is and one more tourist fact about it.
+### Input:
+The Space Needle is an observation tower in Seattle, Washington, United States. Considered to be an icon of the city, it has been designated a Seattle landmark. Located in the Lower Queen Anne neighborhood, it was built in the Seattle Center for the 1962 World's Fair, which drew over 2.3 million visitors.
+
+The Space Needle was once the tallest structure west of the Mississippi River, standing at 605 ft (184 m). The tower is 138 ft (42 m) wide, weighs 9,550 short tons (8,660 metric tons), and is built to withstand winds of up to 200 mph (320 km/h) and earthquakes of up to 9.0 magnitude, as strong as the 1700 Cascadia earthquake.
+
+The Space Needle features an observation deck 520 ft (160 m) above ground, providing views of the downtown Seattle skyline, the Olympic and Cascade Mountains, Mount Rainier, Mount Baker, Elliott Bay, and various islands in Puget Sound. Visitors can reach the top of the Space Needle by elevators, which take 41 seconds. On April 19, 1999, the city's Landmarks Preservation Board designated the tower a historic landmark.
+### Response:
+","The Space Needle is located in Seattle, Washington, United States. It was built in the Seattle Center for the 1962 World's Fair, which drew over 2.3 million visitors.","The Space Needle is located in Seattle, Washington, United States. It was built in 1962 and is 138 feet (42 meters) tall.",,
+HE_0117,general_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+What are the benefits of ranked voting?
+### Input:
+
+### Response:
+","Ranked voting is a voting system that allows voters to rank candidates in order of preference. This allows voters to express their preferences for candidates in a way that is more meaningful than a simple majority vote. Ranked voting is often used in elections, where voters rank candidates in order of preference.","Ranked voting is a voting system that allows voters to vote for candidates based on their preferences. This is a form of democracy, where voters can vote for candidates based on their preferences. This is a form of democracy, where voters can vote for candidates based on their preferences. This is a form of democracy, where voters can vote for candidates based on their preferences. This is a form of democracy, where voters can vote for candidates based on their preferences. This is a form of democracy, where voters can vote for candidates based on their preferences. This is a form of democracy, where voters can vote for candidates based on their preferences. This",,
+HE_0118,closed_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+from this blob of text about gosberton clough, to which city does the river flow to?
+### Input:
+Gosberton Clough is a village in the civil parish of Gosberton and the South Holland district of Lincolnshire, England. It is 30 miles (50 km) south-east from the city and county town of Lincoln, 5 miles (8 km) north from the nearest large town of Spalding, and 3 miles (5 km) west-southwest from parish village of Gosberton.
+
+Gosberton Clough and the village Risegate to the east are conjoined as a 2 miles (3 km) linear settlement on the east to west B1397 road which runs along the south side of Risegate Eau (drain). Within Gosberton Clough the B1397 is named 'Clough Road', and in Risegate, 'Risegate Road', the villages separated at a bridge over the Risegate Eau at the junction with Chesboule Lane, running north, and Beach Lane, running south. The B1397 and the village is mirrored at the north of Risegate Eau by the parallel 'Siltside' (road). The Risegate Eau starts 2 miles (3 km) west at the South Forty-Foot Drain, then flows through the village, and reaches the River Welland at the Risegate Outfall sluice in Algarkirk Marsh, 7 miles (11 km) to the east. The north to south Hammond Beck intersects Risegate Eau at the west of the village, alongside of which is Beck Bank (road).
+### Response:
+",The river flows to the River Welland,Risegate,,
+HE_0119,general_qa,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Why is Citizen Kane considered the Best Film?
+### Input:
+
+### Response:
+",The film is considered the best film in the history of cinema. It is considered the best film in the history of cinema because it is the first film to be released in the United States. It is also considered the best film in the history of cinema because it is the first film to be released in the United States. It is also considered the best film in the history of cinema because it is the first film to be released in the United States. It is also considered the best film in the history of cinema because it is the first film to be released in the United States. It is also considered the best film in the history of cinema,Citizen Kane is considered the Best Film because it is a film that is a masterpiece of cinema. It is a film that is a masterpiece of cinema. It is a film that is a masterpiece of cinema. It is a film that is a masterpiece of cinema.,,
+HE_0120,classification,"Below is an instruction that describes a task. Write a response that appropriately completes the request.
+### Instruction:
+Tell me if these are body parts or places: nose, beach, supermarket, feet, eyes, hand, mall, school, restaurant, heart
+### Input:
+
+### Response:
+","Nose: nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose, nose","Nose: nose
+Beach: beach
+Supermarket: supermarket
+Feet: feet
+Eyes: eyes
+Hand: hand
+Mall: mall
+School: school
+Restaurant: restaurant
+Heart: heart",,

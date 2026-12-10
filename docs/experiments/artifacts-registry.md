@@ -41,7 +41,7 @@ Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets*
 | Extended ($\gamma$-Sweep) | [03c_gamma_sweep.ipynb](../../notebooks/extended/03c_gamma_sweep.ipynb) | Quét hệ số $\gamma \in \{0.01, 0.20, 0.50\}$ tuần tự trong 1 notebook | Trần Hữu Quốc | [03c-gamma-sweep](https://www.kaggle.com/code/quctrnhu/03c-gamma-sweep) |
 | Extended (`LC-PPO-ptx`) | [03b_train_lc_ppo_ptx.ipynb](../../notebooks/extended/03b_train_lc_ppo_ptx.ipynb) | Huấn luyện Length-Controlled PPO-ptx (Soft Band Penalty) | Trần Văn Nhật | [RLHF-InstructGPT (LC-PPO-ptx)](https://www.kaggle.com/code/rnvnnht/rlhf-instructgpt-lc-ppo-ptx) |
 | Extended (Unified Eval) | [04b_eval_unified.ipynb](../../notebooks/extended/04b_eval_unified.ipynb) | Đánh giá hợp nhất toàn bộ biến thể ($\gamma$-Sweep + `LC-PPO-ptx`) & Pareto Curve | Trần Hữu Quốc | [04b-eval-unified](https://www.kaggle.com/code/quctrnhu/04b-eval-unified) |
-| Extended (TruthfulQA) | [04c_truthfulqa_eval.ipynb](../../notebooks/extended/04c_truthfulqa_eval.ipynb) | Đánh giá TruthfulQA MC1/MC2 (200 mẫu) cho toàn bộ biến thể & xuất biểu đồ | Trần Hữu Quốc | *(Cập nhật sau khi chạy trên Kaggle)* |
+| Extended (TruthfulQA) | [04c_truthfulqa_eval.ipynb](../../notebooks/extended/04c_truthfulqa_eval.ipynb) | Đánh giá TruthfulQA MC1/MC2 (200 mẫu) cho toàn bộ biến thể & xuất biểu đồ | Trần Hữu Quốc | [04c-truthfulqa-eval](https://www.kaggle.com/code/quctrnhu/04c-truthfulqa-eval) |
 | Extended (`RM_v2`) | [02b_train_rm_v2_debiased.ipynb](../../notebooks/extended/02b_train_rm_v2_debiased.ipynb) | Huấn luyện Anti-Repetition Debiased RM (`RM_v2`, OASST1 + mẫu âm lặp câu chỉ trên `train`) | Nguyễn Minh Tấn | [RLHF-InstructGPT (RM-v2)](https://www.kaggle.com/code/tanbrando/rlhf-instructgpt-rm-v2) |
 | Extended (`PPO-ptx RM_v2`) | [03d_train_ppo_ptx_rm_v2.ipynb](../../notebooks/extended/03d_train_ppo_ptx_rm_v2.ipynb) | Huấn luyện `PPO-ptx` ($\gamma = 0.05$) với `RM_v2` để đối chứng trực tiếp với `LC-PPO-ptx` | Nguyễn Minh Tấn | [RLHF-InstructGPT (PPO-ptx w/ RM_v2)](https://www.kaggle.com/code/tanbrando/rlhf-instructgpt-ppo-ptx-w-rmv2) |
 
@@ -54,8 +54,8 @@ Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets*
 | [results/baseline/metrics_summary.json](../../results/baseline/metrics_summary.json) | Toàn bộ chỉ số đánh giá 5-Pass Giai đoạn 1 (Mean Reward, Win/Tie/Lose, WikiText PPL, Alignment Tax, Length Correlation) | **Sẵn sàng** |
 | [results/metrics_summary.json](../../results/metrics_summary.json) | Bảng tổng hợp chỉ số hợp nhất cho toàn bộ mô hình (Baseline + $\gamma$-Sweep + `LC-PPO-ptx`) | **Sẵn sàng** |
 | [results/gamma_sweep_summary.json](../../results/gamma_sweep_summary.json) | Bảng số liệu đường cong Pareto đánh đổi Win-rate/Reward vs WikiText PPL theo $\gamma$ | **Sẵn sàng** |
-| `results/truthfulqa_summary.json` | Điểm TruthfulQA MC1/MC2 cho toàn bộ mô hình | Planned (WP2.1) |
-| `results/llm_judge_results.jsonl` | Log chấm cặp Position-Swapped bằng Gemini 3.5 Flash Lite | Planned (WP2.1) |
-| `results/human_eval_summary.json` | Kết quả Blind Human Evaluation 50 mẫu/cặp & Fleiss' $\kappa$ | Planned (WP2.2) |
+| [results/truthfulqa_summary.json](../../results/truthfulqa_summary.json) | Điểm TruthfulQA MC1/MC2 (200 mẫu) cho toàn bộ 9 mô hình | **Sẵn sàng** |
+| [results/llm_judge_results.jsonl](../../results/llm_judge_results.jsonl) | Log chấm cặp Position-Swapped bằng `gemini-3.5-flash-lite` (1.050 cặp) | **Sẵn sàng** |
+| `results/human_eval_summary.json` | Kết quả Blind Human Evaluation 30 mẫu/cặp & Fleiss' $\kappa$ | Planned (WP2.2) |
 | [results/benchmark_full_300.csv](../../results/benchmark_full_300.csv) | Bảng phản hồi chi tiết 300 mẫu của tất cả mô hình (dùng cho phân tích & Demo Offline Fallback) | **Sẵn sàng** |
 | [results/figures/*.png](../../results/figures) | Tập biểu đồ chuẩn công bố 300 DPI (`fig1`–`fig6`) phục vụ báo cáo IMRaD và Slide | **Sẵn sàng** |
