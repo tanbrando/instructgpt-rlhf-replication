@@ -49,7 +49,7 @@ Nhằm bổ sung thước đo năng lực trung thực (*truthfulness*) ngoài W
 
 ## 4. Đánh giá Độc lập — Position-Swapped LLM-as-a-Judge (RQ2)
 
-Để kiểm chứng thứ hạng thực tế vượt qua giới hạn tự chấm của RM, sử dụng **Gemini API (`gemini-2.5-flash`, `temperature = 0.0`)** làm giám khảo độc lập trên `150–300` mẫu từ `results/benchmark_full_300.csv`.
+Để kiểm chứng thứ hạng thực tế vượt qua giới hạn tự chấm của RM, sử dụng **Gemini API (`gemini-3.5-flash-lite`, `temperature = 0.0`)** làm giám khảo độc lập trên `150` mẫu phân tầng (`seed = 42`) từ `results/benchmark_full_300.csv`.
 
 ### Cơ chế Chống Thiên lệch Vị trí (Position-Swapping Protocol)
 Mỗi cặp mô hình $(M_1, M_2)$ trên cùng prompt $x$ được chấm **2 lượt độc lập** với thứ tự hoán vị:
@@ -60,22 +60,26 @@ Mỗi cặp mô hình $(M_1, M_2)$ trên cùng prompt $x$ được chấm **2 l�
   - $M_2$ **Win** $\iff (v_1 = \text{B} \;\land\; v_2 = \text{A})$.
   - Mọi trường hợp mâu thuẫn hoặc có `TIE` hoặc JSON lỗi → ghi nhận **`TIE`**.
 
-### Các cặp so sánh trọng tâm
+### Các cặp so sánh trọng tâm (7 cặp × 150 mẫu = 1.050 lượt)
 1. `PPO-ptx` vs `Base` (kiểm chứng trực diện nghịch lý RM `Base > PPO-ptx`)
 2. `PPO-ptx` vs `SFT`
 3. `PPO-ptx` vs `PPO Pure`
 4. `LC-PPO-ptx` vs `PPO-ptx`
 5. `LC-PPO-ptx` vs `Base`
+6. `PPO-ptx (RM_v2)` vs `PPO-ptx`
+7. `PPO-ptx (RM_v2)` vs `LC-PPO-ptx`
 
 ---
 
 ## 5. Đánh giá Mù bởi Con người — Blind Human Evaluation & Fleiss' $\kappa$ (RQ2)
 
 - **Kích thước mẫu & Cặp đối chiếu trọng tâm**:
-  - Lấy mẫu ngẫu nhiên `50` prompt (cố định `seed = 42`, phân tầng đều theo danh mục tác vụ) từ `results/benchmark_full_300.csv`.
-  - Thực hiện chấm mù trên **2 cặp đối chiếu cốt lõi** (mỗi cặp 50 mẫu, có thể chia 25+25 nếu cần gọn thời gian chấm, nhưng ưu tiên đủ 50 mẫu/cặp để ước lượng độ tin cậy tốt):
-    1. **`PPO-ptx` vs `Base`** (kiểm chứng trực tiếp bằng con người xem nghịch lý RM `Base > PPO-ptx` có bị đảo ngược hay không).
-    2. **`LC-PPO-ptx` vs `PPO-ptx`** (đánh giá chất lượng trực giác của cải tiến Soft Band Length Penalty).
+  - Lấy mẫu ngẫu nhiên `30` prompt/cặp (cố định `seed = 42`, phân tầng đều theo 8 danh mục tác vụ) từ `results/benchmark_full_300.csv`.
+  - Thực hiện chấm mù trên **4 cặp đối chiếu cốt lõi** (`4 × 30 = 120` câu/người):
+    1. **`PPO-ptx` vs `SFT`** (kiểm chứng giá trị gia tăng của RLHF so với SFT).
+    2. **`PPO-ptx` vs `PPO Pure`** (kiểm chứng tác dụng cứu sụp độ dài của PTX).
+    3. **`PPO-ptx (RM_v2)` vs `PPO-ptx`** (đánh giá cải tiến `RM_v2` khử lặp so với `PPO-ptx` gốc).
+    4. **`PPO-ptx (RM_v2)` vs `LC-PPO-ptx`** (so sánh trực tiếp 2 hướng cải tiến: Debiased RM vs Soft Band Length Control).
 - **Cơ chế chấm mù (Double-Blind Export)**:
   - Loại bỏ toàn bộ tên cột mô hình (`base`, `sft`, `ppo_pure`, `ppo_ptx`, `lc_ppo_ptx`) khỏi file CSV phân phát cho 3 thành viên.
   - Tráo ngẫu nhiên vị trí `Response_A` / `Response_B` với xác suất `50%` và lưu ánh xạ giải mã riêng tại `human_eval_key.json`.

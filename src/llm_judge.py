@@ -419,7 +419,8 @@ def plot_llm_judge_win_rates(summary: Dict[str, Any], output_path: Path) -> Opti
     ax.invert_yaxis()
     ax.set_xlim(0, 100)
     ax.set_xlabel("Percentage (%)", fontsize=11, fontweight="bold")
-    ax.set_title("Position-Swapped LLM-as-a-Judge (Gemini 2.5 Flash) — Pairwise Win / Tie / Lose", fontsize=12.5, fontweight="bold")
+    judge_model = summary.get("judge_model", DEFAULT_MODEL)
+    ax.set_title(f"Position-Swapped LLM-as-a-Judge ({judge_model}) — Pairwise Win / Tie / Lose", fontsize=12.5, fontweight="bold")
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.24), ncol=4, frameon=True)
 
     fig.tight_layout()
