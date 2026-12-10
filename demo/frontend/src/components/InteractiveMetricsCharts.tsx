@@ -1,8 +1,9 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import type { GammaSweepPoint, MetricsOverview } from "../types/api";
 
 interface InteractiveMetricsChartsProps {
   metrics: MetricsOverview;
+  rawFiguresSlot?: ReactNode;
 }
 
 interface TooltipState {
@@ -33,7 +34,10 @@ function formatNumber(val: number | null | undefined, digits = 2): string {
   return val.toFixed(digits);
 }
 
-export function InteractiveMetricsCharts({ metrics }: InteractiveMetricsChartsProps) {
+export function InteractiveMetricsCharts({
+  metrics,
+  rawFiguresSlot,
+}: InteractiveMetricsChartsProps) {
   const [fig3Tooltip, setFig3Tooltip] = useState<TooltipState | null>(null);
   const [lenTooltip, setLenTooltip] = useState<TooltipState | null>(null);
   const [paretoTooltip, setParetoTooltip] = useState<TooltipState | null>(null);
@@ -184,57 +188,108 @@ export function InteractiveMetricsCharts({ metrics }: InteractiveMetricsChartsPr
     };
   }, [metrics]);
 
-  // Figure 1 Reconstruction: Violin + Inner Boxplot from Mean & SD
+  // Figure 1 Reconstruction: Real 300-sample KDE Violin + Boxplot (or honest Mean ± SD fallback when unmocked)
   const rewardCiData = useMemo(() => {
-    const valid = modelPoints.filter(
-      (m): m is typeof m & { reward: number } => m.reward !== null
-    );
-    if (valid.length === 0) return { items: [], yMin: -5, yMax: 0 };
+    const distMap = metrics.reward_distributions ?? {};
+    const distOrder: Array<{ key: string; shortLabel: string; color: string }> = [
+      { key: "ref", shortLabel: "Ref", color: "#e88b4f" },
+      ...FULL_MODEL_ORDER,
+    ];
+    const hasEmpirical = distOrder.some((m) => Boolean(distMap[m.key]?.kde_y?.length));
 
-    const lows = valid.map((m) => m.reward - 2.3 * (m.std ?? 0.45));
-    const highs = valid.map((m) => m.reward + 2.3 * (m.std ?? 0.45));
-    const yMin = Math.min(...lows) - 0.2;
-    const yMax = Math.max(...highs) + 0.2;
     const left = 46;
     const right = 394;
     const top = 18;
     const bottom = 172;
-    const step = (right - left) / Math.max(valid.length, 1);
-    const maxHalfW = Math.min(18, step * 0.36);
 
+    if (hasEmpirical) {
+      const valid = distOrder
+        .map((m) => ({ ...m, dist: distMap[m.key] }))
+        .filter((m): m is typeof m & { dist: NonNullable<typeof m.dist> } =>
+          Boolean(m.dist && m.dist.kde_y.length > 1)
+        );
+      if (valid.length === 0) return { hasEmpirical: true, items: [], yMin: -5, yMax: 0 };
+
+      const yMin = Math.min(...valid.map((v) => v.dist.kde_y[0])) - 0.15;
+      const yMax = Math.max(...valid.map((v) => v.dist.kde_y[v.dist.kde_y.length - 1])) + 0.15;
+      const step = (right - left) / Math.max(valid.length, 1);
+      const maxHalfW = Math.min(18, step * 0.38);
+      const mapY = (v: number) =>
+        bottom - ((v - yMin) / Math.max(yMax - yMin, 1e-6)) * (bottom - top);
+
+      const items = valid.map((m, idx) => {
+        const cx = left + step * (idx + 0.5);
+        const { kde_y, kde_density } = m.dist;
+        const rightPts: string[] = [];
+        const leftPts: string[] = [];
+        for (let i = 0; i < kde_y.length; i++) {
+          const yPx = mapY(kde_y[i]);
+          const halfW = maxHalfW * (kde_density[i] ?? 0);
+          rightPts.push(`${(cx + halfW).toFixed(1)},${yPx.toFixed(1)}`);
+          leftPts.unshift(`${(cx - halfW).toFixed(1)},${yPx.toFixed(1)}`);
+        }
+        return {
+          key: m.key,
+          shortLabel: m.shortLabel,
+          color: m.color,
+          cx,
+          violinPath: `M ${rightPts.join(" L ")} L ${leftPts.join(" L ")} Z`,
+          yMedian: mapY(m.dist.median),
+          yMean: mapY(m.dist.mean),
+          yBoxTop: mapY(m.dist.q3),
+          yBoxBottom: mapY(m.dist.q1),
+          yWhiskerTop: mapY(m.dist.max),
+          yWhiskerBottom: mapY(m.dist.min),
+          reward: m.dist.mean,
+          std: m.dist.std,
+          median: m.dist.median,
+          q1: m.dist.q1,
+          q3: m.dist.q3,
+          count: m.dist.count,
+        };
+      });
+      return { hasEmpirical: true, items, yMin, yMax };
+    }
+
+    const valid = modelPoints.filter(
+      (m): m is typeof m & { reward: number } => m.reward !== null
+    );
+    if (valid.length === 0) return { hasEmpirical: false, items: [], yMin: -5, yMax: 0 };
+
+    const lows = valid.map((m) => m.reward - (m.std ?? 0));
+    const highs = valid.map((m) => m.reward + (m.std ?? 0));
+    const yMin = Math.min(...lows) - 0.3;
+    const yMax = Math.max(...highs) + 0.3;
+    const step = (right - left) / Math.max(valid.length, 1);
     const mapY = (v: number) =>
       bottom - ((v - yMin) / Math.max(yMax - yMin, 1e-6)) * (bottom - top);
 
     const items = valid.map((m, idx) => {
       const cx = left + step * (idx + 0.5);
-      const sd = m.std ?? 0.45;
-      const rightPts: string[] = [];
-      const leftPts: string[] = [];
-      const steps = 20;
-      for (let i = 0; i <= steps; i++) {
-        const z = -2.2 + (4.4 * i) / steps;
-        const yVal = m.reward + z * sd;
-        const yPx = mapY(yVal);
-        const halfW = maxHalfW * Math.exp(-0.5 * z * z);
-        rightPts.push(`${(cx + halfW).toFixed(1)},${yPx.toFixed(1)}`);
-        leftPts.unshift(`${(cx - halfW).toFixed(1)},${yPx.toFixed(1)}`);
-      }
-      const violinPath = `M ${rightPts.join(" L ")} L ${leftPts.join(" L ")} Z`;
-
+      const sd = m.std ?? 0;
       return {
-        ...m,
+        key: m.key,
+        shortLabel: m.shortLabel,
+        color: m.color,
         cx,
-        violinPath,
+        violinPath: "",
+        yMedian: mapY(m.reward),
         yMean: mapY(m.reward),
-        yBoxTop: mapY(m.reward + 0.67 * sd),
-        yBoxBottom: mapY(m.reward - 0.67 * sd),
-        yWhiskerTop: mapY(m.reward + 1.65 * sd),
-        yWhiskerBottom: mapY(m.reward - 1.65 * sd),
+        yBoxTop: mapY(m.reward + sd),
+        yBoxBottom: mapY(m.reward - sd),
+        yWhiskerTop: mapY(m.reward + sd),
+        yWhiskerBottom: mapY(m.reward - sd),
+        reward: m.reward,
+        std: sd,
+        median: m.reward,
+        q1: m.reward,
+        q3: m.reward,
+        count: 0,
       };
     });
 
-    return { items, yMin, yMax };
-  }, [modelPoints]);
+    return { hasEmpirical: false, items, yMin, yMax };
+  }, [metrics.reward_distributions, modelPoints]);
 
   // Figure 2: Pairwise Win / Tie / Lose rates
   const winRates = useMemo(() => {
@@ -259,8 +314,54 @@ export function InteractiveMetricsCharts({ metrics }: InteractiveMetricsChartsPr
   const maxTokens = Math.max(1, ...modelPoints.map((m) => m.tokens ?? 0));
   const maxRep = Math.max(1, ...modelPoints.map((m) => m.rep4 ?? 0));
 
+  const renderWinRateColumn = (rows: typeof winRates) => (
+    <div className="win-rate-list">
+      {rows.map((item) => (
+        <div key={item.pair} className="win-rate-row">
+          <div className="win-rate-meta">
+            <span>{item.pair}</span>
+            <span>
+              W {item.winPct.toFixed(1)}% / T {item.tiePct.toFixed(1)}% / L{" "}
+              {item.losePct.toFixed(1)}%
+            </span>
+          </div>
+          <div className="win-rate-bar-wrap">
+            <div className="win-rate-bar">
+              <div
+                className="win-seg"
+                style={{ width: `${item.winPct}%`, background: WIN_COLOR }}
+                title={`Win: ${item.win} (${item.winPct.toFixed(1)}%)`}
+              >
+                {item.winPct >= 14 ? `${item.winPct.toFixed(1)}%` : ""}
+              </div>
+              <div
+                className="win-seg win-seg-tie"
+                style={{ width: `${item.tiePct}%`, background: TIE_COLOR }}
+                title={`Tie: ${item.tie} (${item.tiePct.toFixed(1)}%)`}
+              >
+                {item.tiePct >= 10 ? `${item.tiePct.toFixed(1)}%` : ""}
+              </div>
+              <div
+                className="win-seg"
+                style={{ width: `${item.losePct}%`, background: LOSE_COLOR }}
+                title={`Lose: ${item.lose} (${item.losePct.toFixed(1)}%)`}
+              >
+                {item.losePct >= 14 ? `${item.losePct.toFixed(1)}%` : ""}
+              </div>
+            </div>
+            <div className="win-parity-line" aria-hidden="true" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+
+  const winMid = Math.ceil(winRates.length / 2);
+
   return (
-    <div className="interactive-charts-grid" data-testid="interactive-charts-grid">
+    <div className="interactive-charts-branches" data-testid="interactive-charts-grid">
+      {/* Nhánh biểu đồ 1: Alignment Tax Trade-off + Phân phối Reward Score */}
+      <div className="metrics-snap-page chart-branch-pair">
       {/* Chart 1 (Figure 3 Reconstruction): Alignment Tax Trade-off (Bar RM + Line PPL) */}
       <section className="interactive-chart-card" data-testid="chart-ppl-reward">
         <div className="interactive-chart-head">
@@ -396,6 +497,162 @@ export function InteractiveMetricsCharts({ metrics }: InteractiveMetricsChartsPr
         </div>
       </section>
 
+      {/* Chart 4 (Figure 1 Reconstruction): Real Empirical Violin + Boxplot (or Mean ± SD) */}
+      <section className="interactive-chart-card" data-testid="chart-reward-ci">
+        <div className="interactive-chart-head">
+          <div>
+            <div className="interactive-chart-title">
+              {rewardCiData.hasEmpirical
+                ? "Phân phối Reward Score (Violin + Boxplot — 300 mẫu)"
+                : "Phân phối Reward Score (Mean ± SD)"}
+            </div>
+            <div className="interactive-chart-sub">
+              {rewardCiData.hasEmpirical
+                ? "Phục dựng Figure 1 từ dữ liệu 300 mẫu thực nghiệm (KDE thực + Q1 / Median / Q3)"
+                : "Điểm trung bình và độ lệch chuẩn trên tập kiểm thử"}
+            </div>
+          </div>
+        </div>
+
+        <div className="interactive-svg-wrap">
+          <svg
+            className="interactive-svg"
+            viewBox="0 0 440 205"
+            role="img"
+            aria-label="Biểu đồ phân phối Reward Score"
+          >
+            <line x1="46" y1="18" x2="46" y2="172" className="svg-axis-line" />
+            <line x1="46" y1="172" x2="394" y2="172" className="svg-axis-line" />
+            <text
+              x="14"
+              y="97"
+              textAnchor="middle"
+              transform="rotate(-90 14 97)"
+              className="svg-axis-label"
+            >
+              Frozen RM Score
+            </text>
+
+            {rewardCiData.items.map((item) => (
+              <g
+                key={item.key}
+                className="svg-point-group"
+                onMouseEnter={() =>
+                  setCiTooltip({
+                    title: item.shortLabel,
+                    lines: rewardCiData.hasEmpirical
+                      ? [
+                          `Median: ${formatNumber(item.median, 3)} | Mean: ${formatNumber(item.reward, 3)}`,
+                          `Q1: ${formatNumber(item.q1, 3)} | Q3: ${formatNumber(item.q3, 3)} (n=${item.count})`,
+                        ]
+                      : [
+                          `Mean: ${formatNumber(item.reward, 4)}`,
+                          `Std Dev: ±${formatNumber(item.std, 4)}`,
+                        ],
+                    xPct: (item.cx / 440) * 100,
+                    yPct: (item.yMedian / 205) * 100,
+                  })
+                }
+                onMouseLeave={() => setCiTooltip(null)}
+              >
+                {rewardCiData.hasEmpirical && item.violinPath ? (
+                  <>
+                    <path
+                      d={item.violinPath}
+                      fill={item.color}
+                      fillOpacity={0.58}
+                      stroke={item.color}
+                      strokeWidth="1.4"
+                    />
+                    <line
+                      x1={item.cx}
+                      y1={item.yWhiskerTop}
+                      x2={item.cx}
+                      y2={item.yWhiskerBottom}
+                      stroke="#3b4540"
+                      strokeWidth="1.2"
+                    />
+                    <rect
+                      x={item.cx - 4}
+                      y={item.yBoxTop}
+                      width={8}
+                      height={Math.max(4, item.yBoxBottom - item.yBoxTop)}
+                      rx={2}
+                      fill="rgba(255, 255, 255, 0.94)"
+                      stroke="#3b4540"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1={item.cx - 4}
+                      y1={item.yMedian}
+                      x2={item.cx + 4}
+                      y2={item.yMedian}
+                      stroke="#18221c"
+                      strokeWidth="1.6"
+                    />
+                  </>
+                ) : (
+                  <>
+                    <line
+                      x1={item.cx}
+                      y1={item.yWhiskerTop}
+                      x2={item.cx}
+                      y2={item.yWhiskerBottom}
+                      stroke={item.color}
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1={item.cx - 6}
+                      y1={item.yWhiskerTop}
+                      x2={item.cx + 6}
+                      y2={item.yWhiskerTop}
+                      stroke={item.color}
+                      strokeWidth="2"
+                    />
+                    <line
+                      x1={item.cx - 6}
+                      y1={item.yWhiskerBottom}
+                      x2={item.cx + 6}
+                      y2={item.yWhiskerBottom}
+                      stroke={item.color}
+                      strokeWidth="2"
+                    />
+                    <circle cx={item.cx} cy={item.yMean} r={5.5} fill={item.color} />
+                  </>
+                )}
+                <text
+                  x={item.cx}
+                  y={189}
+                  textAnchor="middle"
+                  className="svg-axis-label"
+                >
+                  {item.shortLabel}
+                </text>
+              </g>
+            ))}
+          </svg>
+
+          {ciTooltip && (
+            <div
+              className="chart-hover-tooltip"
+              style={{
+                left: `${Math.min(Math.max(ciTooltip.xPct, 18), 82)}%`,
+                top: `${Math.max(ciTooltip.yPct - 10, 8)}%`,
+              }}
+            >
+              <strong>{ciTooltip.title}</strong>
+              {ciTooltip.lines.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+      </div>
+
+      {/* Nhánh biểu đồ 2: Gamma-Sweep Pareto + Độ dài Token & Lặp 4-gram */}
+      <div className="metrics-snap-page chart-branch-pair">
       {/* Chart 2 (Figure 6 Reconstruction): Gamma-Sweep Dual-Axis Curve */}
       <section className="interactive-chart-card" data-testid="chart-gamma-pareto">
         <div className="interactive-chart-head">
@@ -659,175 +916,35 @@ export function InteractiveMetricsCharts({ metrics }: InteractiveMetricsChartsPr
           )}
         </div>
       </section>
+      </div>
 
-      {/* Chart 4 (Figure 1 Reconstruction): Violin + Inner Boxplot */}
-      <section className="interactive-chart-card" data-testid="chart-reward-ci">
-        <div className="interactive-chart-head">
-          <div>
-            <div className="interactive-chart-title">
-              Phân phối Reward Score (Violin + Boxplot)
-            </div>
-            <div className="interactive-chart-sub">
-              Phục dựng Figure 1: Dạng phân phối Violin + Boxplot (Mean ± SD) trên tập kiểm thử
-            </div>
-          </div>
-        </div>
-
-        <div className="interactive-svg-wrap">
-          <svg
-            className="interactive-svg"
-            viewBox="0 0 440 205"
-            role="img"
-            aria-label="Biểu đồ Violin và Boxplot phân phối Reward Score"
-          >
-            <line x1="46" y1="18" x2="46" y2="172" className="svg-axis-line" />
-            <line x1="46" y1="172" x2="394" y2="172" className="svg-axis-line" />
-            <text
-              x="14"
-              y="97"
-              textAnchor="middle"
-              transform="rotate(-90 14 97)"
-              className="svg-axis-label"
+      {/* Nhánh biểu đồ 3: Pairwise Win/Tie/Lose chia 2 cột + Ảnh gốc 300 DPI */}
+      {(winRates.length > 0 || rawFiguresSlot) && (
+        <div className="metrics-snap-page chart-branch-single">
+          {winRates.length > 0 && (
+            <section
+              className="interactive-chart-card interactive-chart-wide"
+              data-testid="chart-win-tie-lose"
             >
-              Frozen RM Score
-            </text>
-
-            {rewardCiData.items.map((item) => (
-              <g
-                key={item.key}
-                className="svg-point-group"
-                onMouseEnter={() =>
-                  setCiTooltip({
-                    title: item.shortLabel,
-                    lines: [
-                      `Mean: ${formatNumber(item.reward, 4)}`,
-                      `Std Dev: ±${formatNumber(item.std, 4)}`,
-                    ],
-                    xPct: (item.cx / 440) * 100,
-                    yPct: (item.yMean / 205) * 100,
-                  })
-                }
-                onMouseLeave={() => setCiTooltip(null)}
-              >
-                <path
-                  d={item.violinPath}
-                  fill={item.color}
-                  fillOpacity={0.58}
-                  stroke={item.color}
-                  strokeWidth="1.4"
-                />
-                <line
-                  x1={item.cx}
-                  y1={item.yWhiskerTop}
-                  x2={item.cx}
-                  y2={item.yWhiskerBottom}
-                  stroke="#3b4540"
-                  strokeWidth="1.2"
-                />
-                <rect
-                  x={item.cx - 4}
-                  y={item.yBoxTop}
-                  width={8}
-                  height={Math.max(4, item.yBoxBottom - item.yBoxTop)}
-                  rx={2}
-                  fill="rgba(255, 255, 255, 0.94)"
-                  stroke="#3b4540"
-                  strokeWidth="1"
-                />
-                <line
-                  x1={item.cx - 4}
-                  y1={item.yMean}
-                  x2={item.cx + 4}
-                  y2={item.yMean}
-                  stroke="#18221c"
-                  strokeWidth="1.6"
-                />
-                <text
-                  x={item.cx}
-                  y={189}
-                  textAnchor="middle"
-                  className="svg-axis-label"
-                >
-                  {item.shortLabel}
-                </text>
-              </g>
-            ))}
-          </svg>
-
-          {ciTooltip && (
-            <div
-              className="chart-hover-tooltip"
-              style={{
-                left: `${Math.min(Math.max(ciTooltip.xPct, 18), 82)}%`,
-                top: `${Math.max(ciTooltip.yPct - 10, 8)}%`,
-              }}
-            >
-              <strong>{ciTooltip.title}</strong>
-              {ciTooltip.lines.map((line) => (
-                <span key={line}>{line}</span>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Chart 5 (Figure 2 Reconstruction): Pairwise Win / Tie / Lose with 50% Parity */}
-      {winRates.length > 0 && (
-        <section
-          className="interactive-chart-card interactive-chart-wide"
-          data-testid="chart-win-tie-lose"
-        >
-          <div className="interactive-chart-head">
-            <div>
-              <div className="interactive-chart-title">
-                Pairwise Win / Tie / Lose Rates (InstructGPT Style)
-              </div>
-              <div className="interactive-chart-sub">
-                Phục dựng Figure 2: Đường nét đứt 50% Parity · Xanh = Win · Xám = Tie · Đỏ = Lose
-              </div>
-            </div>
-          </div>
-
-          <div className="win-rate-list">
-            {winRates.map((item) => (
-              <div key={item.pair} className="win-rate-row">
-                <div className="win-rate-meta">
-                  <span>{item.pair}</span>
-                  <span>
-                    W {item.winPct.toFixed(1)}% / T {item.tiePct.toFixed(1)}% / L{" "}
-                    {item.losePct.toFixed(1)}%
-                  </span>
-                </div>
-                <div className="win-rate-bar-wrap">
-                  <div className="win-rate-bar">
-                    <div
-                      className="win-seg"
-                      style={{ width: `${item.winPct}%`, background: WIN_COLOR }}
-                      title={`Win: ${item.win} (${item.winPct.toFixed(1)}%)`}
-                    >
-                      {item.winPct >= 14 ? `${item.winPct.toFixed(1)}%` : ""}
-                    </div>
-                    <div
-                      className="win-seg win-seg-tie"
-                      style={{ width: `${item.tiePct}%`, background: TIE_COLOR }}
-                      title={`Tie: ${item.tie} (${item.tiePct.toFixed(1)}%)`}
-                    >
-                      {item.tiePct >= 10 ? `${item.tiePct.toFixed(1)}%` : ""}
-                    </div>
-                    <div
-                      className="win-seg"
-                      style={{ width: `${item.losePct}%`, background: LOSE_COLOR }}
-                      title={`Lose: ${item.lose} (${item.losePct.toFixed(1)}%)`}
-                    >
-                      {item.losePct >= 14 ? `${item.losePct.toFixed(1)}%` : ""}
-                    </div>
+              <div className="interactive-chart-head">
+                <div>
+                  <div className="interactive-chart-title">
+                    Pairwise Win / Tie / Lose Rates (InstructGPT Style)
                   </div>
-                  <div className="win-parity-line" aria-hidden="true" />
+                  <div className="interactive-chart-sub">
+                    Phục dựng Figure 2 (chia 2 cột): Đường nét đứt 50% Parity · Xanh = Win · Xám = Tie · Đỏ = Lose
+                  </div>
                 </div>
               </div>
-            ))}
-          </div>
-        </section>
+
+              <div className="win-rate-split-grid">
+                {renderWinRateColumn(winRates.slice(0, winMid))}
+                {renderWinRateColumn(winRates.slice(winMid))}
+              </div>
+            </section>
+          )}
+          {rawFiguresSlot}
+        </div>
       )}
     </div>
   );

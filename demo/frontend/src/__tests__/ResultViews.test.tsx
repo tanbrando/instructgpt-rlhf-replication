@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ArcSpotlightView } from "../components/ArcSpotlightView";
 import { ThreeColumnView } from "../components/ThreeColumnView";
@@ -151,7 +151,10 @@ describe("ArcSpotlightView & ThreeColumnView (MOSS / KIT)", () => {
     await user.click(screen.getByRole("button", { name: /Ẩn Reference/i }));
     fireEvent.keyDown(shell, { key: "ArrowDown" });
     expect(sec2).toHaveAttribute("data-section-state", "active");
-    expect(screen.queryByText("Human reference answer.")).not.toBeInTheDocument();
+    await waitFor(
+      () => expect(screen.queryByText("Human reference answer.")).not.toBeInTheDocument(),
+      { timeout: 1000 }
+    );
 
     await user.click(screen.getByRole("button", { name: /Hiện thêm 3 mốc γ-Sweep/i }));
     expect(onEnableGamma).toHaveBeenCalledTimes(1);

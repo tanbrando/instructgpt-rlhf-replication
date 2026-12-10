@@ -125,6 +125,19 @@ export interface OptionalEvalStatus {
   data: Record<string, unknown> | null;
 }
 
+export interface RewardDistributionSummary {
+  count: number;
+  min: number;
+  q1: number;
+  median: number;
+  q3: number;
+  max: number;
+  mean: number;
+  std: number;
+  kde_y: number[];
+  kde_density: number[];
+}
+
 export interface MetricsOverview {
   num_samples: number;
   mean_reward: Record<string, number | null>;
@@ -132,6 +145,7 @@ export interface MetricsOverview {
   wikitext_perplexity: Record<string, number | null>;
   mean_token_length: Record<string, number | null>;
   repetition_4gram_pct: Record<string, number | null>;
+  reward_distributions?: Record<string, RewardDistributionSummary>;
   alignment_tax_analysis: Record<string, number | null>;
   win_tie_lose: Record<string, Record<string, number>>;
   gamma_sweep_points: GammaSweepPoint[];

@@ -1111,7 +1111,14 @@ body {
   max-height: 30vh;
   min-height: 0;
   transform-origin: bottom center;
+}
+
+.reference-box-wide.is-opening-ref {
   animation: refExpandFromBottomCenter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reference-box-wide.is-closing-ref {
+  animation: refCollapseToBottomCenter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .reference-box-wide.is-returning-focus {
@@ -1132,6 +1139,23 @@ body {
     padding-top: 12px;
     padding-bottom: 12px;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes refCollapseToBottomCenter {
+  from {
+    opacity: 1;
+    height: 26vh;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    transform: translateY(16px) scale(0.92);
   }
 }
 
@@ -2049,4 +2073,75 @@ code {
   display: flex;
   justify-content: flex-start;
   margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   MetricsDashboard Snap-Page Layout (100vh per section)
+   ========================================================================== */
+.metrics-snap-container {
+  height: calc(100vh - 54px);
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.metrics-snap-container::-webkit-scrollbar {
+  display: none;
+}
+
+.metrics-snap-page {
+  min-height: calc(100vh - 54px);
+  height: calc(100vh - 54px);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow-y: auto;
+  padding: 6px 4px 52px;
+  scrollbar-width: none;
+}
+
+.metrics-snap-page::-webkit-scrollbar {
+  display: none;
+}
+
+.interactive-charts-branches {
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-branch-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-content: center;
+}
+
+.chart-branch-single {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: flex-start;
+}
+
+.win-rate-split-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 1040px) {
+  .metrics-snap-container,
+  .metrics-snap-page {
+    height: auto;
+    min-height: 0;
+    scroll-snap-type: none;
+    overflow: visible;
+  }
+  .chart-branch-pair,
+  .win-rate-split-grid {
+    grid-template-columns: 1fr;
+  }
 }

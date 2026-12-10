@@ -133,6 +133,19 @@ class OptionalEvalStatus(BaseModel):
     data: Optional[Dict[str, Any]] = None
 
 
+class RewardDistributionSummary(BaseModel):
+    count: int
+    min: float
+    q1: float
+    median: float
+    q3: float
+    max: float
+    mean: float
+    std: float
+    kde_y: List[float] = Field(default_factory=list)
+    kde_density: List[float] = Field(default_factory=list)
+
+
 class MetricsOverviewResponse(BaseModel):
     num_samples: int = 0
     mean_reward: Dict[str, Optional[float]] = Field(default_factory=dict)
@@ -140,6 +153,7 @@ class MetricsOverviewResponse(BaseModel):
     wikitext_perplexity: Dict[str, Optional[float]] = Field(default_factory=dict)
     mean_token_length: Dict[str, Optional[float]] = Field(default_factory=dict)
     repetition_4gram_pct: Dict[str, Optional[float]] = Field(default_factory=dict)
+    reward_distributions: Dict[str, RewardDistributionSummary] = Field(default_factory=dict)
     alignment_tax_analysis: Dict[str, Any] = Field(default_factory=dict)
     win_tie_lose: Dict[str, Any] = Field(default_factory=dict)
     gamma_sweep_points: List[GammaSweepPoint] = Field(default_factory=list)

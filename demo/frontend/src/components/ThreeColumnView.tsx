@@ -36,11 +36,14 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
 }) => {
   const [activeSection, setActiveSection] = useState(0);
   const [showRefPanel, setShowRefPanel] = useState(false);
+  const [openingRef, setOpeningRef] = useState(false);
+  const [closingRef, setClosingRef] = useState(false);
   const [focusedModelKey, setFocusedModelKey] = useState<string | null>(null);
   const [returningFromFocus, setReturningFromFocus] = useState(false);
   const shellRef = useRef<HTMLElement | null>(null);
   const lastWheelTsRef = useRef(0);
   const returnTimerRef = useRef<number | null>(null);
+  const refAnimTimerRef = useRef<number | null>(null);
 
   const baselineModels = models.filter((m) => m.group === "baseline");
   const featuredModels = models.filter((m) => m.group === "featured");
@@ -51,6 +54,8 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
   useEffect(() => {
     setFocusedModelKey(null);
     setReturningFromFocus(false);
+    setOpeningRef(false);
+    setClosingRef(false);
   }, [activeSection, result.matched_prompt]);
 
   useEffect(() => {
@@ -58,8 +63,35 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
       if (returnTimerRef.current !== null) {
         window.clearTimeout(returnTimerRef.current);
       }
+      if (refAnimTimerRef.current !== null) {
+        window.clearTimeout(refAnimTimerRef.current);
+      }
     };
   }, []);
+
+  const toggleRefPanel = () => {
+    if (refAnimTimerRef.current !== null) {
+      window.clearTimeout(refAnimTimerRef.current);
+    }
+    if (showRefPanel) {
+      setFocusedModelKey(null);
+      setOpeningRef(false);
+      setClosingRef(true);
+      setShowRefPanel(false);
+      refAnimTimerRef.current = window.setTimeout(() => {
+        setClosingRef(false);
+        refAnimTimerRef.current = null;
+      }, 360);
+    } else {
+      setClosingRef(false);
+      setOpeningRef(true);
+      setShowRefPanel(true);
+      refAnimTimerRef.current = window.setTimeout(() => {
+        setOpeningRef(false);
+        refAnimTimerRef.current = null;
+      }, 420);
+    }
+  };
 
   const triggerReturnFromFocus = () => {
     setReturningFromFocus(true);
@@ -144,12 +176,19 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
 
   const renderReferencePanel = (isSideBySide: boolean) => {
     if (!result.reference_output) return null;
+    const wideAnimClass = returningFromFocus
+      ? "is-returning-focus"
+      : closingRef
+        ? "is-closing-ref"
+        : openingRef
+          ? "is-opening-ref"
+          : "";
     return (
       <div
         className={`reference-box ${
           isSideBySide
             ? "reference-box-col focus-right-ref"
-            : `reference-box-wide ${returningFromFocus ? "is-returning-focus" : ""}`
+            : `reference-box-wide ${wideAnimClass}`
         }`}
       >
         <div className="reference-head">
@@ -206,7 +245,12 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
                 showRefPanel && hasRef
                   ? {
                       isFocused: false,
-                      onToggleFocus: () => setFocusedModelKey(m.key),
+                      onToggleFocus: () => {
+                        setOpeningRef(false);
+                        setClosingRef(false);
+                        setReturningFromFocus(false);
+                        setFocusedModelKey(m.key);
+                      },
                     }
                   : undefined
               }
@@ -214,7 +258,7 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
           ))}
         </div>
 
-        {hasRef && showRefPanel && renderReferencePanel(false)}
+        {hasRef && (showRefPanel || closingRef) && renderReferencePanel(false)}
       </>
     );
   };
@@ -287,12 +331,7 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
         <button
           type="button"
           className={`ref-float-btn ${showRefPanel ? "is-active-ref" : ""}`}
-          onClick={() => {
-            setShowRefPanel((prev) => {
-              if (prev) setFocusedModelKey(null);
-              return !prev;
-            });
-          }}
+          onClick={toggleRefPanel}
         >
           {showRefPanel ? "Ẩn Reference" : "Hiện Reference"}
         </button>

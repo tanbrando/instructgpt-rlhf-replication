@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -14,6 +15,7 @@ from demo.backend.schemas import (
     GammaSweepPoint,
     MetricsOverviewResponse,
     OptionalEvalStatus,
+    RewardDistributionSummary,
 )
 from demo.backend.services.benchmark_store import BenchmarkStore
 
@@ -109,6 +111,78 @@ class MetricsService:
                 result[key] = round(sum(vals) / len(vals), 2)
         return result
 
+    def _compute_reward_distributions(self) -> Dict[str, RewardDistributionSummary]:
+        if self.store is None:
+            return {}
+        records = self.store.load()
+        if not records:
+            return {}
+
+        def _quantile(sorted_vals: List[float], q: float) -> float:
+            idx = (len(sorted_vals) - 1) * q
+            lo = int(math.floor(idx))
+            hi = int(math.ceil(idx))
+            if lo == hi:
+                return sorted_vals[lo]
+            return sorted_vals[lo] + (sorted_vals[hi] - sorted_vals[lo]) * (idx - lo)
+
+        def _summarize(vals: List[float]) -> Optional[RewardDistributionSummary]:
+            if len(vals) < 3:
+                return None
+            s = sorted(vals)
+            n = len(s)
+            mean_v = sum(s) / n
+            var_v = sum((x - mean_v) ** 2 for x in s) / max(n - 1, 1)
+            std_v = math.sqrt(var_v)
+            bw = max(1.06 * max(std_v, 1e-4) * (n ** -0.2), 0.12)
+            lo_y = s[0] - 0.35 * bw
+            hi_y = s[-1] + 0.35 * bw
+            grid_n = 28
+            kde_y: List[float] = []
+            raw_dens: List[float] = []
+            inv_norm = 1.0 / (n * bw * math.sqrt(2.0 * math.pi))
+            for i in range(grid_n):
+                y = lo_y + (hi_y - lo_y) * i / (grid_n - 1)
+                dens = sum(math.exp(-0.5 * ((y - x) / bw) ** 2) for x in s) * inv_norm
+                kde_y.append(round(y, 4))
+                raw_dens.append(dens)
+            peak = max(raw_dens) if raw_dens else 1.0
+            kde_density = [round(d / max(peak, 1e-9), 4) for d in raw_dens]
+            return RewardDistributionSummary(
+                count=n,
+                min=round(s[0], 4),
+                q1=round(_quantile(s, 0.25), 4),
+                median=round(_quantile(s, 0.50), 4),
+                q3=round(_quantile(s, 0.75), 4),
+                max=round(s[-1], 4),
+                mean=round(mean_v, 4),
+                std=round(std_v, 4),
+                kde_y=kde_y,
+                kde_density=kde_density,
+            )
+
+        out: Dict[str, RewardDistributionSummary] = {}
+        ref_vals = [
+            float(rec["reference"]["rm_score"])
+            for rec in records
+            if isinstance(rec.get("reference"), dict) and rec["reference"].get("rm_score") is not None
+        ]
+        ref_summary = _summarize(ref_vals)
+        if ref_summary is not None:
+            out["ref"] = ref_summary
+
+        for key in ALL_MODEL_ORDER:
+            vals = [
+                float(rec["rm_scores"][key])
+                for rec in records
+                if rec.get("available", {}).get(key, False)
+                and rec.get("rm_scores", {}).get(key) is not None
+            ]
+            summary = _summarize(vals)
+            if summary is not None:
+                out[key] = summary
+        return out
+
     def _discover_figures(self, url_prefix: str) -> List[FigureItem]:
         fig_dir = self.settings.figures_dir
         if not fig_dir.exists():
@@ -153,6 +227,7 @@ class MetricsService:
             wikitext_perplexity=raw.get("wikitext_perplexity") or {},
             mean_token_length=raw.get("mean_token_length") or {},
             repetition_4gram_pct=self._compute_repetition_summary(raw),
+            reward_distributions=self._compute_reward_distributions(),
             alignment_tax_analysis=raw.get("alignment_tax_analysis") or {},
             win_tie_lose=raw.get("win_tie_lose") or {},
             gamma_sweep_points=gamma_points,

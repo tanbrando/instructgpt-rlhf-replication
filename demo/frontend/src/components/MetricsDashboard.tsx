@@ -94,8 +94,51 @@ export const MetricsDashboard: React.FC = () => {
       key in metrics.mean_token_length
   );
 
+  const rawFiguresNode =
+    metrics.figures.length > 0 ? (
+      <div className="raw-figures-section">
+        <div className="raw-figures-toggle-row">
+          <button
+            type="button"
+            className="secondary-btn"
+            onClick={() => setShowRawFigures((prev) => !prev)}
+          >
+            {showRawFigures
+              ? `Ẩn ảnh gốc 300 DPI (${metrics.figures.length})`
+              : `Xem ảnh gốc 300 DPI (${metrics.figures.length})`}
+          </button>
+        </div>
+        {showRawFigures && (
+          <>
+            <div className="group-heading">
+              Thư viện Biểu đồ Thực nghiệm (300 DPI — bấm vào hình để phóng to)
+            </div>
+            <div className="figure-grid">
+              {metrics.figures.map((fig) => (
+                <figure key={fig.filename} className="figure-card" style={{ margin: 0 }}>
+                  <button
+                    type="button"
+                    className="figure-zoom-btn"
+                    onClick={() => setLightboxFigure(fig)}
+                  >
+                    <img src={fig.url} alt={fig.title} loading="lazy" />
+                  </button>
+                  <figcaption>
+                    <div className="figure-title">{fig.title}</div>
+                    <p className="figure-caption">{fig.caption}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    ) : null;
+
   return (
-    <section>
+    <section className="metrics-snap-container" data-testid="metrics-snap-container">
+      {/* Vùng 1: 3 ô KPI + Bảng tổng hợp chỉ số (cố định 1 window) */}
+      <div className="metrics-snap-page">
       <div className="editorial-hero-stamp">
         <span className="editorial-num">02</span>
         <h1 className="editorial-hero-title">Tổng hợp Chỉ số Thực nghiệm &amp; Biểu đồ</h1>
@@ -157,7 +200,10 @@ export const MetricsDashboard: React.FC = () => {
           </tbody>
         </table>
       </div>
+      </div>
 
+      {/* Vùng 2: Đường cong Pareto γ-Sweep + Đánh giá mở rộng (cố định 1 window) */}
+      <div className="metrics-snap-page">
       {metrics.gamma_sweep_points.length > 0 && (
         <>
           <div className="group-heading">
@@ -206,49 +252,10 @@ export const MetricsDashboard: React.FC = () => {
         <OptionalEvalCard title="Position-Swapped LLM-as-a-Judge" status={metrics.llm_judge} />
         <OptionalEvalCard title="Blind Human Evaluation (Fleiss' κ)" status={metrics.human_eval} />
       </div>
+      </div>
 
-      <div className="group-heading">Biểu đồ Tương tác (Tổng hợp từ dữ liệu thực nghiệm)</div>
-      <InteractiveMetricsCharts metrics={metrics} />
-
-      {metrics.figures.length > 0 && (
-        <div className="raw-figures-section">
-          <div className="raw-figures-toggle-row">
-            <button
-              type="button"
-              className="secondary-btn"
-              onClick={() => setShowRawFigures((prev) => !prev)}
-            >
-              {showRawFigures
-                ? `Ẩn ảnh gốc 300 DPI (${metrics.figures.length})`
-                : `Xem ảnh gốc 300 DPI (${metrics.figures.length})`}
-            </button>
-          </div>
-          {showRawFigures && (
-            <>
-              <div className="group-heading">
-                Thư viện Biểu đồ Thực nghiệm (300 DPI — bấm vào hình để phóng to)
-              </div>
-              <div className="figure-grid">
-                {metrics.figures.map((fig) => (
-                  <figure key={fig.filename} className="figure-card" style={{ margin: 0 }}>
-                    <button
-                      type="button"
-                      className="figure-zoom-btn"
-                      onClick={() => setLightboxFigure(fig)}
-                    >
-                      <img src={fig.url} alt={fig.title} loading="lazy" />
-                    </button>
-                    <figcaption>
-                      <div className="figure-title">{fig.title}</div>
-                      <p className="figure-caption">{fig.caption}</p>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-      )}
+      {/* Vùng 3, 4, 5: 3 nhánh biểu đồ tương tác (mỗi nhánh 1 window) */}
+      <InteractiveMetricsCharts metrics={metrics} rawFiguresSlot={rawFiguresNode} />
 
       {lightboxFigure && (
         <div
