@@ -60,6 +60,7 @@ Tài liệu này là nguồn tham chiếu tập trung cho toàn bộ **Datasets*
 | [results/llm_judge_results.jsonl](../../results/llm_judge_results.jsonl) | Log chấm cặp Position-Swapped bằng `gemini-3.5-flash-lite` (1.050 cặp) | **Sẵn sàng** |
 | `results/human_eval_summary.json` | Kết quả Blind Human Evaluation 30 mẫu/cặp & Fleiss' $\kappa$ | Planned (WP2.2) |
 | [results/cross_rm2_summary.json](../../results/cross_rm2_summary.json) & [results/cross_rm2_report.md](../../results/cross_rm2_report.md) | Bảng đối chứng chéo `RM1 × RM_v2` (thứ hạng, win-rate, tương quan lặp 4-gram) | **Sẵn sàng** |
+| [results/category_breakdown.json](../../results/category_breakdown.json) & [results/category_breakdown_report.md](../../results/category_breakdown_report.md) | Thống kê theo 8 tác vụ Dolly-15k (`RM1`, `RM_v2`, lặp 4-gram, win-rate) kèm đối chiếu TruthfulQA, LLM-as-a-Judge & placeholder Human Eval | **Sẵn sàng** |
 | [results/benchmark_cross_rm2_300.csv](../../results/benchmark_cross_rm2_300.csv) | Bảng benchmark đầy đủ 300 mẫu × 43 cột gồm cả điểm `RM1` và `RM_v2` cho toàn bộ 10 mốc/mô hình | **Sẵn sàng** |
 | [results/benchmark_full_300.csv](../../results/benchmark_full_300.csv) | Bảng phản hồi chi tiết 300 mẫu của tất cả mô hình (dùng cho phân tích & Demo Offline Fallback) | **Sẵn sàng** |
 | [results/figures/*.png](../../results/figures) | Tập biểu đồ chuẩn công bố 300 DPI (`fig1`–`fig8`, TruthfulQA) phục vụ báo cáo IMRaD và Slide | **Sẵn sàng** |
