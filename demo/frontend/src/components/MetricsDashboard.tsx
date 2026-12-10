@@ -147,16 +147,31 @@ export const MetricsDashboard: React.FC = () => {
 
   const handleSnapScroll = () => {
     const el = snapRef.current;
-    if (!el || el.clientHeight <= 0) return;
-    const idx = Math.round(el.scrollTop / el.clientHeight);
-    setActivePage(Math.max(0, Math.min(PAGE_LABELS.length - 1, idx)));
+    if (!el) return;
+    const pages = Array.from(el.querySelectorAll<HTMLElement>(".metrics-snap-page"));
+    if (pages.length === 0) return;
+    const anchor = el.scrollTop + el.clientHeight * 0.28;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    pages.forEach((p, idx) => {
+      const dist = Math.abs(p.offsetTop - anchor);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
+      }
+    });
+    setActivePage(bestIdx);
   };
 
   const jumpToPage = (idx: number) => {
     const el = snapRef.current;
     if (!el) return;
+    const pages = Array.from(el.querySelectorAll<HTMLElement>(".metrics-snap-page"));
+    const target = pages[idx];
     setActivePage(idx);
-    el.scrollTo({ top: idx * el.clientHeight, behavior: "smooth" });
+    if (target) {
+      el.scrollTo({ top: target.offsetTop, behavior: "smooth" });
+    }
   };
 
   return (
