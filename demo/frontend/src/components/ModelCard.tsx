@@ -1,16 +1,22 @@
 import React, { useEffect, useRef, useState } from "react";
 import type { ModelMetadata, ModelOutput } from "../types/api";
+import { HighlightedResponse } from "./HighlightedResponse";
 
 interface ModelCardProps {
   metadata: ModelMetadata;
   output?: ModelOutput;
   repetitionWarnPct: number;
+  focusAction?: {
+    isFocused: boolean;
+    onToggleFocus: () => void;
+  };
 }
 
 export const ModelCard: React.FC<ModelCardProps> = ({
   metadata,
   output,
   repetitionWarnPct,
+  focusAction,
 }) => {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | null>(null);
@@ -77,11 +83,33 @@ export const ModelCard: React.FC<ModelCardProps> = ({
             </div>
           </div>
 
-          {isAvailable && (
-            <button type="button" className="copy-btn" onClick={handleCopy}>
-              {copied ? "Đã chép" : "Chép"}
-            </button>
-          )}
+          <div className="card-header-actions">
+            {focusAction && isAvailable && (
+              <button
+                type="button"
+                className={`copy-btn ${focusAction.isFocused ? "is-reverse" : ""}`}
+                onClick={focusAction.onToggleFocus}
+                aria-label={
+                  focusAction.isFocused
+                    ? "Hiện lại cả 3 mô hình"
+                    : "So sánh với Reference"
+                }
+                title={
+                  focusAction.isFocused
+                    ? "Hiện lại cả 3 mô hình"
+                    : "Thu gọn để so sánh 2 cột với Reference"
+                }
+              >
+                {focusAction.isFocused ? "↩ 3 mô hình" : "⇄ So với Ref"}
+              </button>
+            )}
+
+            {isAvailable && (
+              <button type="button" className="copy-btn" onClick={handleCopy}>
+                {copied ? "Đã chép" : "Chép"}
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="resp-metrics">
@@ -100,9 +128,11 @@ export const ModelCard: React.FC<ModelCardProps> = ({
       </header>
 
       <div className="resp-body">
-        {isAvailable
-          ? output?.response
-          : "Mô hình này chưa có phản hồi trong nguồn dữ liệu hiện tại (sẽ tự hiển thị khi cập nhật CSV hoặc Modal Live)."}
+        {isAvailable && output ? (
+          <HighlightedResponse text={output.response} />
+        ) : (
+          "Mô hình này chưa có phản hồi trong nguồn dữ liệu hiện tại (sẽ tự hiển thị khi cập nhật CSV hoặc Modal Live)."
+        )}
       </div>
     </article>
   );

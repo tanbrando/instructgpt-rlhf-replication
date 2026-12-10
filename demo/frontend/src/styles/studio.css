@@ -908,14 +908,21 @@ body {
 }
 
 .resp-title {
-  font-size: 0.9rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--moss-ink);
 }
 
 .resp-sub {
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   color: var(--moss-ink-secondary);
+}
+
+.card-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .copy-btn {
@@ -927,6 +934,11 @@ body {
   font-weight: 600;
   padding: 4px 10px;
   cursor: pointer;
+}
+
+.copy-btn.is-reverse {
+  background: var(--calm-forest);
+  color: var(--calm-ivory);
 }
 
 .copy-btn:hover {
@@ -965,14 +977,54 @@ body {
 }
 
 .resp-body {
-  font-size: 0.9rem;
-  line-height: 1.6;
+  font-size: 0.98rem;
+  line-height: 1.62;
   color: var(--moss-ink);
   white-space: pre-wrap;
   word-break: break-word;
   overflow-y: auto;
   min-height: 0;
   flex: 1;
+}
+
+.rep-highlight {
+  background: rgba(246, 213, 122, 0.58);
+  color: var(--moss-ink);
+  border-radius: 4px;
+  padding: 0 3px;
+}
+
+.ref-bottom-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ref-toggle-row {
+  display: flex;
+  justify-content: center;
+}
+
+.secondary-btn.is-active-ref {
+  background: var(--calm-forest);
+  color: var(--calm-ivory);
+}
+
+.two-col-focus-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.reference-box-col {
+  max-height: none;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .reference-box {

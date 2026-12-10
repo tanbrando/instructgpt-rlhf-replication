@@ -91,6 +91,12 @@ describe("ComparisonFlow (MOSS / KIT Borderless)", () => {
     await user.click(screen.getByRole("button", { name: "Xem chung 3 ngăn" }));
     expect(screen.getByTestId("h-section-0")).toHaveAttribute("data-section-state", "active");
 
+    // Open per-prompt metric comparison table via icon button
+    await user.click(screen.getByRole("button", { name: "Bảng so sánh chỉ số" }));
+    expect(screen.getByRole("dialog", { name: /Bảng so sánh chỉ số/i })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Đóng" }));
+    expect(screen.queryByRole("dialog", { name: /Bảng so sánh chỉ số/i })).not.toBeInTheDocument();
+
     // Click prompt-again icon button -> returns smoothly to fullscreen prompt with return button
     await user.click(screen.getByRole("button", { name: "Nhập lại prompt" }));
     expect(promptLayer).toHaveAttribute("data-stage-active", "true");

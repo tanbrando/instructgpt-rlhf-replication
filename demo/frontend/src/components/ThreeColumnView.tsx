@@ -17,7 +17,7 @@ function isInsideScrollableBody(target: EventTarget | null): boolean {
   let node = target as HTMLElement | null;
   while (node) {
     if (
-      node.classList?.contains("resp-body") &&
+      (node.classList?.contains("resp-body") || node.classList?.contains("reference-box")) &&
       node.scrollHeight > node.clientHeight + 2
     ) {
       return true;
@@ -35,6 +35,8 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
   onEnableGammaSweep,
 }) => {
   const [activeSection, setActiveSection] = useState(0);
+  const [showRefPanel, setShowRefPanel] = useState(false);
+  const [focusedModelKey, setFocusedModelKey] = useState<string | null>(null);
   const shellRef = useRef<HTMLElement | null>(null);
   const lastWheelTsRef = useRef(0);
 
@@ -42,6 +44,11 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
   const featuredModels = models.filter((m) => m.group === "featured");
   const gammaModels = models.filter((m) => m.group === "gamma_sweep");
   const hasGammaInResult = gammaModels.some((m) => m.key in result.outputs);
+  const hasRef = Boolean(result.reference_output);
+
+  useEffect(() => {
+    setFocusedModelKey(null);
+  }, [activeSection, result.matched_prompt]);
 
   const stepSection = (delta: number) => {
     setActiveSection((prev) => {
@@ -112,6 +119,89 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
     </header>
   );
 
+  const renderReferencePanel = (isSideBySide: boolean) => {
+    if (!result.reference_output) return null;
+    return (
+      <div className={`reference-box ${isSideBySide ? "reference-box-col" : ""}`}>
+        <div className="reference-head">
+          <span>Reference (Dolly-15k)</span>
+          <span className="metric-pill pill-ok">
+            {result.reference_output.token_length} tokens
+          </span>
+        </div>
+        <div className="resp-body">{result.reference_output.response}</div>
+      </div>
+    );
+  };
+
+  const renderSectionCards = (sectionModels: ModelMetadata[]) => {
+    const focusedModel =
+      showRefPanel && hasRef && focusedModelKey
+        ? sectionModels.find((m) => m.key === focusedModelKey)
+        : undefined;
+
+    if (focusedModel) {
+      return (
+        <div className="two-col-focus-row">
+          <ModelCard
+            key={focusedModel.key}
+            metadata={focusedModel}
+            output={result.outputs[focusedModel.key]}
+            repetitionWarnPct={repetitionWarnPct}
+            focusAction={{
+              isFocused: true,
+              onToggleFocus: () => setFocusedModelKey(null),
+            }}
+          />
+          {renderReferencePanel(true)}
+        </div>
+      );
+    }
+
+    return (
+      <>
+        <div className="h-section-cards-row">
+          {sectionModels.map((m) => (
+            <ModelCard
+              key={m.key}
+              metadata={m}
+              output={result.outputs[m.key]}
+              repetitionWarnPct={repetitionWarnPct}
+              focusAction={
+                showRefPanel && hasRef
+                  ? {
+                      isFocused: false,
+                      onToggleFocus: () => setFocusedModelKey(m.key),
+                    }
+                  : undefined
+              }
+            />
+          ))}
+        </div>
+
+        {hasRef && (
+          <div className="ref-bottom-area">
+            <div className="ref-toggle-row">
+              <button
+                type="button"
+                className={`secondary-btn ${showRefPanel ? "is-active-ref" : ""}`}
+                onClick={() => {
+                  setShowRefPanel((prev) => {
+                    if (prev) setFocusedModelKey(null);
+                    return !prev;
+                  });
+                }}
+              >
+                {showRefPanel ? "Ẩn Reference" : "Hiện Reference"}
+              </button>
+            </div>
+            {showRefPanel && renderReferencePanel(false)}
+          </div>
+        )}
+      </>
+    );
+  };
+
   return (
     <section
       ref={shellRef}
@@ -129,16 +219,7 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
         aria-hidden={activeSection !== 0}
       >
         {renderSectionHeader("01", "Đối chứng (Baseline)")}
-        <div className="h-section-cards-row">
-          {baselineModels.map((m) => (
-            <ModelCard
-              key={m.key}
-              metadata={m}
-              output={result.outputs[m.key]}
-              repetitionWarnPct={repetitionWarnPct}
-            />
-          ))}
-        </div>
+        {renderSectionCards(baselineModels)}
       </div>
 
       {/* Horizontal Section 02: Core Improvements */}
@@ -149,19 +230,10 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
         aria-hidden={activeSection !== 1}
       >
         {renderSectionHeader("02", "Cải tiến Chính (PPO-ptx / LC / RM_v2)")}
-        <div className="h-section-cards-row">
-          {featuredModels.map((m) => (
-            <ModelCard
-              key={m.key}
-              metadata={m}
-              output={result.outputs[m.key]}
-              repetitionWarnPct={repetitionWarnPct}
-            />
-          ))}
-        </div>
+        {renderSectionCards(featuredModels)}
       </div>
 
-      {/* Horizontal Section 03: Extended Gamma Sweep & Reference */}
+      {/* Horizontal Section 03: Extended Gamma Sweep */}
       <div
         className="h-section-slide"
         data-testid="h-section-2"
@@ -170,45 +242,27 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
       >
         {renderSectionHeader("03", "Mở rộng & Tham chiếu")}
 
-        {result.reference_output && (
-          <div className="reference-box">
-            <div className="reference-head">
-              <span>Reference (Dolly-15k)</span>
-              <span className="metric-pill pill-ok">
-                {result.reference_output.token_length} tokens
-              </span>
-            </div>
-            <div className="resp-body">{result.reference_output.response}</div>
-          </div>
-        )}
-
         {showGammaSweep && hasGammaInResult ? (
-          <div className="h-section-cards-row">
-            {gammaModels.map((m) => (
-              <ModelCard
-                key={m.key}
-                metadata={m}
-                output={result.outputs[m.key]}
-                repetitionWarnPct={repetitionWarnPct}
-              />
-            ))}
-          </div>
+          renderSectionCards(gammaModels)
         ) : (
-          <div className="resp-card">
-            <div className="resp-title">Nhóm γ-Sweep (0.01 / 0.20 / 0.50)</div>
-            <div className="resp-sub">
-              Bật để tải thêm 3 mốc khảo sát hệ số trộn tiền huấn luyện PTX trên tập 300 mẫu.
+          <>
+            {renderReferencePanel(false)}
+            <div className="resp-card">
+              <div className="resp-title">Nhóm γ-Sweep (0.01 / 0.20 / 0.50)</div>
+              <div className="resp-sub">
+                Bật để tải thêm 3 mốc khảo sát hệ số trộn tiền huấn luyện PTX trên tập 300 mẫu.
+              </div>
+              <div>
+                <button
+                  type="button"
+                  className="secondary-btn"
+                  onClick={onEnableGammaSweep}
+                >
+                  Hiện thêm 3 mốc γ-Sweep
+                </button>
+              </div>
             </div>
-            <div>
-              <button
-                type="button"
-                className="secondary-btn"
-                onClick={onEnableGammaSweep}
-              >
-                Hiện thêm 3 mốc γ-Sweep
-              </button>
-            </div>
-          </div>
+          </>
         )}
       </div>
     </section>

@@ -22,6 +22,7 @@ interface PromptComposerProps {
   onChangeForceOffline: (val: boolean) => void;
   onChangeIncludeGammaSweep: (val: boolean) => void;
   onChangeResultLayout: (layout: ResultLayoutMode) => void;
+  onOpenMetricsTable?: () => void;
   onSelectPreset: (preset: PresetPrompt) => void;
   onSubmit: () => void;
   onExpand: () => void;
@@ -52,6 +53,14 @@ const IconThreeSections: React.FC = () => (
   </svg>
 );
 
+const IconMetricsTable: React.FC = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="4" width="18" height="16" rx="2" />
+    <path d="M3 10h18" />
+    <path d="M9 4v16" />
+  </svg>
+);
+
 export const PromptComposer: React.FC<PromptComposerProps> = ({
   mode,
   presets,
@@ -71,6 +80,7 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
   onChangeForceOffline,
   onChangeIncludeGammaSweep,
   onChangeResultLayout,
+  onOpenMetricsTable,
   onSelectPreset,
   onSubmit,
   onExpand,
@@ -145,6 +155,17 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
           >
             <IconThreeSections />
           </button>
+          {onOpenMetricsTable && (
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={onOpenMetricsTable}
+              aria-label="Bảng so sánh chỉ số"
+              title="Bảng so sánh chỉ số"
+            >
+              <IconMetricsTable />
+            </button>
+          )}
         </div>
       </div>
     );

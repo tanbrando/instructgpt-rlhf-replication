@@ -35,6 +35,7 @@ function makeBaseProps(overrides: Partial<React.ComponentProps<typeof PromptComp
     onChangeForceOffline: vi.fn(),
     onChangeIncludeGammaSweep: vi.fn(),
     onChangeResultLayout: vi.fn(),
+    onOpenMetricsTable: vi.fn(),
     onSelectPreset: vi.fn(),
     onSubmit: vi.fn(),
     onExpand: vi.fn(),
@@ -93,6 +94,7 @@ describe("PromptComposer", () => {
   it("renders transparent 1-row bar with icon-based prompt-again and view-mode switches", async () => {
     const onExpand = vi.fn();
     const onChangeResultLayout = vi.fn();
+    const onOpenMetricsTable = vi.fn();
     const user = userEvent.setup();
     render(
       <PromptComposer
@@ -101,6 +103,7 @@ describe("PromptComposer", () => {
           hasExistingResult: true,
           onExpand,
           onChangeResultLayout,
+          onOpenMetricsTable,
         })}
       />
     );
@@ -112,10 +115,14 @@ describe("PromptComposer", () => {
 
     const arcBtn = screen.getByRole("button", { name: "Xem từng mô hình" });
     const colsBtn = screen.getByRole("button", { name: "Xem chung 3 ngăn" });
+    const tableBtn = screen.getByRole("button", { name: "Bảng so sánh chỉ số" });
     expect(arcBtn.querySelector("svg")).not.toBeNull();
     expect(colsBtn.querySelector("svg")).not.toBeNull();
+    expect(tableBtn.querySelector("svg")).not.toBeNull();
 
     await user.click(colsBtn);
     expect(onChangeResultLayout).toHaveBeenCalledWith("columns");
+    await user.click(tableBtn);
+    expect(onOpenMetricsTable).toHaveBeenCalledTimes(1);
   });
 });

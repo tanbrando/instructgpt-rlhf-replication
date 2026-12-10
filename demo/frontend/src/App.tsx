@@ -5,6 +5,7 @@ import { BenchmarkExplorer } from "./components/BenchmarkExplorer";
 import { FloatingDock, type StudioTab } from "./components/FloatingDock";
 import { MetricsDashboard } from "./components/MetricsDashboard";
 import { PromptComposer, type ResultLayoutMode } from "./components/PromptComposer";
+import { PromptMetricsModal } from "./components/PromptMetricsModal";
 import { StatusBanner } from "./components/StatusBanner";
 import { ThreeColumnView } from "./components/ThreeColumnView";
 import type { AppConfig, CompareResponse, PresetPrompt } from "./types/api";
@@ -16,6 +17,7 @@ export const App: React.FC = () => {
   const [viewStage, setViewStage] = useState<ViewStage>("prompt");
   const [resultLayout, setResultLayout] = useState<ResultLayoutMode>("arc");
   const [sampleDrawerOpen, setSampleDrawerOpen] = useState(false);
+  const [metricsModalOpen, setMetricsModalOpen] = useState(false);
 
   const [config, setConfig] = useState<AppConfig | null>(null);
   const [instruction, setInstruction] = useState("");
@@ -182,6 +184,7 @@ export const App: React.FC = () => {
     onChangeForceOffline: setForceOffline,
     onChangeIncludeGammaSweep: setIncludeGammaSweep,
     onChangeResultLayout: setResultLayout,
+    onOpenMetricsTable: result !== null ? () => setMetricsModalOpen(true) : undefined,
     onSelectPreset: handleSelectPreset,
     onSubmit: () => void runCompare(instruction, context),
     onExpand: () => setViewStage("prompt"),
@@ -301,6 +304,15 @@ export const App: React.FC = () => {
             />
           </div>
         </div>
+      )}
+
+      {metricsModalOpen && result && (
+        <PromptMetricsModal
+          models={models}
+          result={result}
+          repetitionWarnPct={repetitionWarnPct}
+          onClose={() => setMetricsModalOpen(false)}
+        />
       )}
 
       <FloatingDock

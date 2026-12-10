@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { CompareResponse, ModelMetadata, ModelOutput } from "../types/api";
+import { HighlightedResponse } from "./HighlightedResponse";
 
 interface ArcSpotlightViewProps {
   models: ModelMetadata[];
@@ -198,9 +199,11 @@ export const ArcSpotlightView: React.FC<ArcSpotlightViewProps> = ({
         </div>
 
         <div className="spotlight-body">
-          {isAvailable
-            ? activeOutput?.response
-            : "Mô hình này chưa có phản hồi trong nguồn dữ liệu hiện tại (sẽ tự hiển thị khi cập nhật CSV hoặc Modal Live)."}
+          {isAvailable && activeOutput ? (
+            <HighlightedResponse text={activeOutput.response} />
+          ) : (
+            "Mô hình này chưa có phản hồi trong nguồn dữ liệu hiện tại (sẽ tự hiển thị khi cập nhật CSV hoặc Modal Live)."
+          )}
         </div>
 
         {result.reference_output && (
