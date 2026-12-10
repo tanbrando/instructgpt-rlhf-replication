@@ -15,7 +15,7 @@
 
 Nghiên cứu tái lập và mở rộng quy trình **Reinforcement Learning from Human Feedback (RLHF)** theo công trình **InstructGPT** (*Ouyang et al., 2022*) trên nền tảng mô hình mã nguồn mở `EleutherAI/pythia-1.4b` kết hợp **Low-Rank Adaptation (LoRA)** trong điều kiện tài nguyên tính toán giới hạn (Kaggle Tesla T4).
 
-Dự án bao phủ trọn vẹn 4 giai đoạn **SFT → Reward Model → PPO / PPO-ptx → Multi-Axis Evaluation**, tập trung phân tích định lượng **Alignment Tax ($\gamma$-Sweep)**, lý giải **nghịch lý Length Bias của Reward Model khi lệch miền dữ liệu**, và thử nghiệm cải tiến **Soft Band Length Penalty (`LC-PPO-ptx`)**.
+Dự án bao phủ trọn vẹn 4 giai đoạn **SFT → Reward Model → PPO / PPO-ptx → Multi-Axis Evaluation**, tập trung phân tích định lượng **Alignment Tax ($\gamma$-Sweep)**, lý giải **nghịch lý Length & Repetition Bias của Reward Model khi lệch miền dữ liệu**, và so sánh 2 hướng cải tiến độc lập: **Soft Band Length Penalty (`LC-PPO-ptx`)** và **Anti-Repetition Debiased Reward Model (`RM_v2` → `PPO-ptx (RM_v2)` + `Cross-RM2 Evaluation`)**.
 
 ---
 

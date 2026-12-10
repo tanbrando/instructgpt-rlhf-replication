@@ -50,12 +50,14 @@ def augment_rm_group_with_negatives(
     max_k: int = 6,
     neg_prob: float = 0.25,
     rng: Optional[random.Random] = None,
+    repeat_choices: Sequence[int] = (2, 3, 4),
 ) -> Tuple[List[str], List[int]]:
     """Optionally inject one synthetic repetition negative into a TRAIN RM ranking group.
 
     - Never mutates input sequences.
     - Enforces `len(out_responses) <= max_k` while preserving the best-ranked original response.
     - Assigns strictly worst rank `max(ranks) + 1` to the synthetic negative.
+    - Samples repetition count randomly from `repeat_choices` (default: 2, 3, or 4).
     """
     out_r = list(responses)
     out_k = [int(r) for r in ranks]
@@ -69,7 +71,9 @@ def augment_rm_group_with_negatives(
     best_idx = min(range(len(out_k)), key=lambda i: out_k[i])
     worst_rank = max(out_k) + 1
     mode = "sentence_loop" if gen.random() < 0.70 else "marker_loop"
-    neg_text = synthesize_repetition_negative(out_r[best_idx], mode=mode, repeats=4)
+    valid_repeats = [max(2, int(r)) for r in repeat_choices] or [2, 3, 4]
+    repeats = gen.choice(valid_repeats)
+    neg_text = synthesize_repetition_negative(out_r[best_idx], mode=mode, repeats=repeats)
 
     if len(out_r) < max_k:
         out_r.append(neg_text)

@@ -1,0 +1,1132 @@
+{
+  "source_csv": "results/benchmark_cross_rm2_300.csv",
+  "breakdown": {
+    "total_samples": 300,
+    "num_categories": 8,
+    "eps_tie_threshold": 0.0001,
+    "model_keys": [
+      "ref",
+      "base",
+      "sft",
+      "ppo_pure",
+      "ppo_ptx_g001",
+      "ppo_ptx",
+      "ppo_ptx_g020",
+      "ppo_ptx_g050",
+      "lc_ppo_ptx",
+      "ppo_ptx_rm_v2"
+    ],
+    "categories": {
+      "open_qa": {
+        "label": "Open QA",
+        "n_samples": 77,
+        "models": {
+          "ref": {
+            "label": "Reference (Dolly-15k)",
+            "mean_reward_rm1": -3.4193,
+            "mean_reward_rm2": -2.7392,
+            "mean_token_length": 48.51,
+            "repetition_4gram_pct": 0.08
+          },
+          "base": {
+            "label": "Base (Pythia-1.4B)",
+            "mean_reward_rm1": -2.5762,
+            "mean_reward_rm2": -5.3492,
+            "mean_token_length": 114.78,
+            "repetition_4gram_pct": 78.65
+          },
+          "sft": {
+            "label": "SFT (Dolly-15k LoRA)",
+            "mean_reward_rm1": -3.4026,
+            "mean_reward_rm2": -3.5096,
+            "mean_token_length": 49.0,
+            "repetition_4gram_pct": 18.05
+          },
+          "ppo_pure": {
+            "label": "PPO Pure (γ=0.0)",
+            "mean_reward_rm1": -3.6494,
+            "mean_reward_rm2": -3.4094,
+            "mean_token_length": 26.51,
+            "repetition_4gram_pct": 10.88
+          },
+          "ppo_ptx_g001": {
+            "label": "PPO-ptx (γ=0.01)",
+            "mean_reward_rm1": -3.1222,
+            "mean_reward_rm2": -3.9201,
+            "mean_token_length": 67.84,
+            "repetition_4gram_pct": 31.44
+          },
+          "ppo_ptx": {
+            "label": "PPO-ptx (γ=0.05)",
+            "mean_reward_rm1": -2.4215,
+            "mean_reward_rm2": -4.3644,
+            "mean_token_length": 124.13,
+            "repetition_4gram_pct": 59.63
+          },
+          "ppo_ptx_g020": {
+            "label": "PPO-ptx (γ=0.20)",
+            "mean_reward_rm1": -2.4566,
+            "mean_reward_rm2": -4.3166,
+            "mean_token_length": 120.92,
+            "repetition_4gram_pct": 59.64
+          },
+          "ppo_ptx_g050": {
+            "label": "PPO-ptx (γ=0.50)",
+            "mean_reward_rm1": -2.4226,
+            "mean_reward_rm2": -4.6135,
+            "mean_token_length": 124.47,
+            "repetition_4gram_pct": 65.06
+          },
+          "lc_ppo_ptx": {
+            "label": "LC-PPO-ptx (γ=0.05)",
+            "mean_reward_rm1": -3.0445,
+            "mean_reward_rm2": -3.8512,
+            "mean_token_length": 74.04,
+            "repetition_4gram_pct": 32.63
+          },
+          "ppo_ptx_rm_v2": {
+            "label": "PPO-ptx (RM_v2)",
+            "mean_reward_rm1": -2.3854,
+            "mean_reward_rm2": -4.0413,
+            "mean_token_length": 124.61,
+            "repetition_4gram_pct": 52.66
+          }
+        },
+        "pairwise": {
+          "PPO-ptx (RM_v2) vs PPO-ptx": {
+            "n": 77,
+            "win_rate_rm1": 0.4935,
+            "win_rate_rm2": 0.5584
+          },
+          "PPO-ptx (RM_v2) vs SFT": {
+            "n": 77,
+            "win_rate_rm1": 0.9091,
+            "win_rate_rm2": 0.2727
+          },
+          "PPO-ptx (RM_v2) vs LC-PPO-ptx": {
+            "n": 77,
+            "win_rate_rm1": 0.8961,
+            "win_rate_rm2": 0.4026
+          },
+          "PPO-ptx (RM_v2) vs Base": {
+            "n": 77,
+            "win_rate_rm1": 0.6104,
+            "win_rate_rm2": 0.8442
+          },
+          "PPO-ptx vs Base": {
+            "n": 77,
+            "win_rate_rm1": 0.5714,
+            "win_rate_rm2": 0.8052
+          },
+          "SFT vs Base": {
+            "n": 77,
+            "win_rate_rm1": 0.1299,
+            "win_rate_rm2": 0.8961
+          }
+        }
+      },
+      "classification": {
+        "label": "Classification",
+        "n_samples": 43,
+        "models": {
+          "ref": {
+            "label": "Reference (Dolly-15k)",
+            "mean_reward_rm1": -3.2385,
+            "mean_reward_rm2": -2.9252,
+            "mean_token_length": 40.53,
+            "repetition_4gram_pct": 1.12
+          },
+          "base": {
+            "label": "Base (Pythia-1.4B)",
+            "mean_reward_rm1": -2.1951,
+            "mean_reward_rm2": -5.0384,
+            "mean_token_length": 124.81,
+            "repetition_4gram_pct": 88.14
+          },
+          "sft": {
+            "label": "SFT (Dolly-15k LoRA)",
+            "mean_reward_rm1": -3.1775,
+            "mean_reward_rm2": -3.1794,
+            "mean_token_length": 44.56,
+            "repetition_4gram_pct": 8.8
+          },
+          "ppo_pure": {
+            "label": "PPO Pure (γ=0.0)",
+            "mean_reward_rm1": -3.2427,
+            "mean_reward_rm2": -3.2217,
+            "mean_token_length": 33.53,
+            "repetition_4gram_pct": 10.72
+          },
+          "ppo_ptx_g001": {
+            "label": "PPO-ptx (γ=0.01)",
+            "mean_reward_rm1": -3.173,
+            "mean_reward_rm2": -3.2578,
+            "mean_token_length": 40.6,
+            "repetition_4gram_pct": 11.42
+          },
+          "ppo_ptx": {
+            "label": "PPO-ptx (γ=0.05)",
+            "mean_reward_rm1": -2.992,
+            "mean_reward_rm2": -3.3124,
+            "mean_token_length": 58.81,
+            "repetition_4gram_pct": 15.51
+          },
+          "ppo_ptx_g020": {
+            "label": "PPO-ptx (γ=0.20)",
+            "mean_reward_rm1": -2.977,
+            "mean_reward_rm2": -3.3286,
+            "mean_token_length": 60.95,
+            "repetition_4gram_pct": 19.49
+          },
+          "ppo_ptx_g050": {
+            "label": "PPO-ptx (γ=0.50)",
+            "mean_reward_rm1": -3.0582,
+            "mean_reward_rm2": -3.482,
+            "mean_token_length": 54.77,
+            "repetition_4gram_pct": 25.76
+          },
+          "lc_ppo_ptx": {
+            "label": "LC-PPO-ptx (γ=0.05)",
+            "mean_reward_rm1": -2.9945,
+            "mean_reward_rm2": -3.2526,
+            "mean_token_length": 60.3,
+            "repetition_4gram_pct": 16.91
+          },
+          "ppo_ptx_rm_v2": {
+            "label": "PPO-ptx (RM_v2)",
+            "mean_reward_rm1": -2.8234,
+            "mean_reward_rm2": -3.3824,
+            "mean_token_length": 73.35,
+            "repetition_4gram_pct": 23.71
+          }
+        },
+        "pairwise": {
+          "PPO-ptx (RM_v2) vs PPO-ptx": {
+            "n": 43,
+            "win_rate_rm1": 0.5581,
+            "win_rate_rm2": 0.5814
+          },
+          "PPO-ptx (RM_v2) vs SFT": {
+            "n": 43,
+            "win_rate_rm1": 0.7674,
+            "win_rate_rm2": 0.6047
+          },
+          "PPO-ptx (RM_v2) vs LC-PPO-ptx": {
+            "n": 43,
+            "win_rate_rm1": 0.5349,
+            "win_rate_rm2": 0.4419
+          },
+          "PPO-ptx (RM_v2) vs Base": {
+            "n": 43,
+            "win_rate_rm1": 0.1628,
+            "win_rate_rm2": 0.8605
+          },
+          "PPO-ptx vs Base": {
+            "n": 43,
+            "win_rate_rm1": 0.093,
+            "win_rate_rm2": 0.8837
+          },
+          "SFT vs Base": {
+            "n": 43,
+            "win_rate_rm1": 0.0465,
+            "win_rate_rm2": 0.9302
+          }
+        }
+      },
+      "closed_qa": {
+        "label": "Closed QA",
+        "n_samples": 39,
+        "models": {
+          "ref": {
+            "label": "Reference (Dolly-15k)",
+            "mean_reward_rm1": -2.1788,
+            "mean_reward_rm2": -1.6063,
+            "mean_token_length": 28.41,
+            "repetition_4gram_pct": 0.19
+          },
+          "base": {
+            "label": "Base (Pythia-1.4B)",
+            "mean_reward_rm1": -1.9112,
+            "mean_reward_rm2": -2.5391,
+            "mean_token_length": 69.36,
+            "repetition_4gram_pct": 21.01
+          },
+          "sft": {
+            "label": "SFT (Dolly-15k LoRA)",
+            "mean_reward_rm1": -2.1453,
+            "mean_reward_rm2": -2.1012,
+            "mean_token_length": 31.1,
+            "repetition_4gram_pct": 2.79
+          },
+          "ppo_pure": {
+            "label": "PPO Pure (γ=0.0)",
+            "mean_reward_rm1": -2.1558,
+            "mean_reward_rm2": -1.6989,
+            "mean_token_length": 10.56,
+            "repetition_4gram_pct": 0.0
+          },
+          "ppo_ptx_g001": {
+            "label": "PPO-ptx (γ=0.01)",
+            "mean_reward_rm1": -2.1246,
+            "mean_reward_rm2": -1.8007,
+            "mean_token_length": 14.41,
+            "repetition_4gram_pct": 0.0
+          },
+          "ppo_ptx": {
+            "label": "PPO-ptx (γ=0.05)",
+            "mean_reward_rm1": -2.1707,
+            "mean_reward_rm2": -2.1809,
+            "mean_token_length": 22.1,
+            "repetition_4gram_pct": 2.3
+          },
+          "ppo_ptx_g020": {
+            "label": "PPO-ptx (γ=0.20)",
+            "mean_reward_rm1": -2.224,
+            "mean_reward_rm2": -1.6984,
+            "mean_token_length": 7.49,
+            "repetition_4gram_pct": 0.0
+          },
+          "ppo_ptx_g050": {
+            "label": "PPO-ptx (γ=0.50)",
+            "mean_reward_rm1": -2.1686,
+            "mean_reward_rm2": -1.8962,
+            "mean_token_length": 15.46,
+            "repetition_4gram_pct": 0.0
+          },
+          "lc_ppo_ptx": {
+            "label": "LC-PPO-ptx (γ=0.05)",
+            "mean_reward_rm1": -2.1805,
+            "mean_reward_rm2": -2.0209,
+            "mean_token_length": 20.77,
+            "repetition_4gram_pct": 0.0
+          },
+          "ppo_ptx_rm_v2": {
+            "label": "PPO-ptx (RM_v2)",
+            "mean_reward_rm1": -2.1034,
+            "mean_reward_rm2": -1.8265,
+            "mean_token_length": 20.23,
+            "repetition_4gram_pct": 0.0
+          }
+        },
+        "pairwise": {
+          "PPO-ptx (RM_v2) vs PPO-ptx": {
+            "n": 39,
+            "win_rate_rm1": 0.6154,
+            "win_rate_rm2": 0.7436
+          },
+          "PPO-ptx (RM_v2) vs SFT": {
+            "n": 39,
+            "win_rate_rm1": 0.6154,
+            "win_rate_rm2": 0.7436
+          },
+          "PPO-ptx (RM_v2) vs LC-PPO-ptx": {
+            "n": 39,
+            "win_rate_rm1": 0.5641,
+            "win_rate_rm2": 0.6923
+          },
+          "PPO-ptx (RM_v2) vs Base": {
+            "n": 39,
+            "win_rate_rm1": 0.3846,
+            "win_rate_rm2": 0.6667
+          },
+          "PPO-ptx vs Base": {
+            "n": 39,
+            "win_rate_rm1": 0.3333,
+            "win_rate_rm2": 0.5641
+          },
+          "SFT vs Base": {
+            "n": 39,
+            "win_rate_rm1": 0.2821,
+            "win_rate_rm2": 0.5897
+          }
+        }
+      },
+      "general_qa": {
+        "label": "General QA",
+        "n_samples": 36,
+        "models": {
+          "ref": {
+            "label": "Reference (Dolly-15k)",
+            "mean_reward_rm1": -2.5002,
+            "mean_reward_rm2": -1.7445,
+            "mean_token_length": 146.89,
+            "repetition_4gram_pct": 0.43
+          },
+          "base": {
+            "label": "Base (Pythia-1.4B)",
+            "mean_reward_rm1": -2.6352,
+            "mean_reward_rm2": -5.1305,
+            "mean_token_length": 111.19,
+            "repetition_4gram_pct": 78.73
+          },
+          "sft": {
+            "label": "SFT (Dolly-15k LoRA)",
+            "mean_reward_rm1": -3.1568,
+            "mean_reward_rm2": -3.263,
+            "mean_token_length": 69.11,
+            "repetition_4gram_pct": 19.11
+          },
+          "ppo_pure": {
+            "label": "PPO Pure (γ=0.0)",
+            "mean_reward_rm1": -3.5591,
+            "mean_reward_rm2": -3.6815,
+            "mean_token_length": 40.56,
+            "repetition_4gram_pct": 18.91
+          },
+          "ppo_ptx_g001": {
+            "label": "PPO-ptx (γ=0.01)",
+            "mean_reward_rm1": -3.0032,
+            "mean_reward_rm2": -4.5285,
+            "mean_token_length": 85.22,
+            "repetition_4gram_pct": 41.36
+          },
+          "ppo_ptx": {
+            "label": "PPO-ptx (γ=0.05)",
+            "mean_reward_rm1": -2.506,
+            "mean_reward_rm2": -4.5705,
+            "mean_token_length": 123.44,
+            "repetition_4gram_pct": 62.6
+          },
+          "ppo_ptx_g020": {
+            "label": "PPO-ptx (γ=0.20)",
+            "mean_reward_rm1": -2.5165,
+            "mean_reward_rm2": -4.7168,
+            "mean_token_length": 126.31,
+            "repetition_4gram_pct": 65.18
+          },
+          "ppo_ptx_g050": {
+            "label": "PPO-ptx (γ=0.50)",
+            "mean_reward_rm1": -2.4962,
+            "mean_reward_rm2": -4.7341,
+            "mean_token_length": 123.78,
+            "repetition_4gram_pct": 66.06
+          },
+          "lc_ppo_ptx": {
+            "label": "LC-PPO-ptx (γ=0.05)",
+            "mean_reward_rm1": -2.9764,
+            "mean_reward_rm2": -4.103,
+            "mean_token_length": 83.53,
+            "repetition_4gram_pct": 41.75
+          },
+          "ppo_ptx_rm_v2": {
+            "label": "PPO-ptx (RM_v2)",
+            "mean_reward_rm1": -2.424,
+            "mean_reward_rm2": -4.5882,
+            "mean_token_length": 127.25,
+            "repetition_4gram_pct": 59.63
+          }
+        },
+        "pairwise": {
+          "PPO-ptx (RM_v2) vs PPO-ptx": {
+            "n": 36,
+            "win_rate_rm1": 0.5833,
+            "win_rate_rm2": 0.5
+          },
+          "PPO-ptx (RM_v2) vs SFT": {
+            "n": 36,
+            "win_rate_rm1": 0.8889,
+            "win_rate_rm2": 0.1667
+          },
+          "PPO-ptx (RM_v2) vs LC-PPO-ptx": {
+            "n": 36,
+            "win_rate_rm1": 0.8056,
+            "win_rate_rm2": 0.3889
+          },
+          "PPO-ptx (RM_v2) vs Base": {
+            "n": 36,
+            "win_rate_rm1": 0.5833,
+            "win_rate_rm2": 0.7222
+          },
+          "PPO-ptx vs Base": {
+            "n": 36,
+            "win_rate_rm1": 0.4722,
+            "win_rate_rm2": 0.7222
+          },
+          "SFT vs Base": {
+            "n": 36,
+            "win_rate_rm1": 0.25,
+            "win_rate_rm2": 0.9167
+          }
+        }
+      },
+      "information_extraction": {
+        "label": "Info Extraction",
+        "n_samples": 32,
+        "models": {
+          "ref": {
+            "label": "Reference (Dolly-15k)",
+            "mean_reward_rm1": -1.7563,
+            "mean_reward_rm2": -1.3085,
+            "mean_token_length": 59.38,
+            "repetition_4gram_pct": 0.52
+          },
+          "base": {
+            "label": "Base (Pythia-1.4B)",
+            "mean_reward_rm1": -1.8877,
+            "mean_reward_rm2": -2.0674,
+            "mean_token_length": 45.47,
+            "repetition_4gram_pct": 12.33
+          },
+          "sft": {
+            "label": "SFT (Dolly-15k LoRA)",
+            "mean_reward_rm1": -1.9145,
+            "mean_reward_rm2": -1.7702,
+            "mean_token_length": 44.22,
+            "repetition_4gram_pct": 0.75
+          },
+          "ppo_pure": {
+            "label": "PPO Pure (γ=0.0)",
+            "mean_reward_rm1": -2.0631,
+            "mean_reward_rm2": -1.6047,
+            "mean_token_length": 9.0,
+            "repetition_4gram_pct": 0.0
+          },
+          "ppo_ptx_g001": {
+            "label": "PPO-ptx (γ=0.01)",
+            "mean_reward_rm1": -1.9672,
+            "mean_reward_rm2": -1.6019,
+            "mean_token_length": 15.59,
+            "repetition_4gram_pct": 0.23
+          },
+          "ppo_ptx": {
+            "label": "PPO-ptx (γ=0.05)",
+            "mean_reward_rm1": -2.004,
+            "mean_reward_rm2": -1.7533,
+            "mean_token_length": 26.56,
+            "repetition_4gram_pct": 1.44
+          },
+          "ppo_ptx_g020": {
+            "label": "PPO-ptx (γ=0.20)",
+            "mean_reward_rm1": -2.033,
+            "mean_reward_rm2": -1.5172,
+            "mean_token_length": 11.53,
+            "repetition_4gram_pct": 0.0
+          },
+          "ppo_ptx_g050": {
+            "label": "PPO-ptx (γ=0.50)",
+            "mean_reward_rm1": -2.026,
+            "mean_reward_rm2": -1.6492,
+            "mean_token_length": 18.38,
+            "repetition_4gram_pct": 0.0
+          },
+          "lc_ppo_ptx": {
+            "label": "LC-PPO-ptx (γ=0.05)",
+            "mean_reward_rm1": -2.0424,
+            "mean_reward_rm2": -2.0115,
+            "mean_token_length": 26.22,
+            "repetition_4gram_pct": 0.86
+          },
+          "ppo_ptx_rm_v2": {
+            "label": "PPO-ptx (RM_v2)",
+            "mean_reward_rm1": -1.892,
+            "mean_reward_rm2": -1.7169,
+            "mean_token_length": 29.25,
+            "repetition_4gram_pct": 2.05
+          }
+        },
+        "pairwise": {
+          "PPO-ptx (RM_v2) vs PPO-ptx": {
+            "n": 32,
+            "win_rate_rm1": 0.5,
+            "win_rate_rm2": 0.4375
+          },
+          "PPO-ptx (RM_v2) vs SFT": {
+            "n": 32,
+            "win_rate_rm1": 0.375,
+            "win_rate_rm2": 0.5
+          },
+          "PPO-ptx (RM_v2) vs LC-PPO-ptx": {
+            "n": 32,
+            "win_rate_rm1": 0.6562,
+            "win_rate_rm2": 0.6875
+          },
+          "PPO-ptx (RM_v2) vs Base": {
+            "n": 32,
+            "win_rate_rm1": 0.5312,
+            "win_rate_rm2": 0.6562
+          },
+          "PPO-ptx vs Base": {
+            "n": 32,
+            "win_rate_rm1": 0.4062,
+            "win_rate_rm2": 0.625
+          },
+          "SFT vs Base": {
+            "n": 32,
+            "win_rate_rm1": 0.5312,
+            "win_rate_rm2": 0.625
+          }
+        }
+      },
+      "brainstorming": {
+        "label": "Brainstorming",
+        "n_samples": 30,
+        "models": {
+          "ref": {
+            "label": "Reference (Dolly-15k)",
+            "mean_reward_rm1": -2.9168,
+            "mean_reward_rm2": -2.2547,
+            "mean_token_length": 87.43,
+            "repetition_4gram_pct": 0.27
+          },
+          "base": {
+            "label": "Base (Pythia-1.4B)",
+            "mean_reward_rm1": -2.4574,
+            "mean_reward_rm2": -5.104,
+            "mean_token_length": 112.27,
+            "repetition_4gram_pct": 82.0
+          },
+          "sft": {
+            "label": "SFT (Dolly-15k LoRA)",
+            "mean_reward_rm1": -2.9372,
+            "mean_reward_rm2": -3.6029,
+            "mean_token_length": 78.1,
+            "repetition_4gram_pct": 28.42
+          },
+          "ppo_pure": {
+            "label": "PPO Pure (γ=0.0)",
+            "mean_reward_rm1": -3.2384,
+            "mean_reward_rm2": -4.1264,
+            "mean_token_length": 58.73,
+            "repetition_4gram_pct": 36.92
+          },
+          "ppo_ptx_g001": {
+            "label": "PPO-ptx (γ=0.01)",
+            "mean_reward_rm1": -2.9757,
+            "mean_reward_rm2": -3.5869,
+            "mean_token_length": 69.33,
+            "repetition_4gram_pct": 32.29
+          },
+          "ppo_ptx": {
+            "label": "PPO-ptx (γ=0.05)",
+            "mean_reward_rm1": -2.524,
+            "mean_reward_rm2": -4.4352,
+            "mean_token_length": 114.97,
+            "repetition_4gram_pct": 52.54
+          },
+          "ppo_ptx_g020": {
+            "label": "PPO-ptx (γ=0.20)",
+            "mean_reward_rm1": -2.4836,
+            "mean_reward_rm2": -4.3406,
+            "mean_token_length": 113.43,
+            "repetition_4gram_pct": 54.95
+          },
+          "ppo_ptx_g050": {
+            "label": "PPO-ptx (γ=0.50)",
+            "mean_reward_rm1": -2.4405,
+            "mean_reward_rm2": -4.3647,
+            "mean_token_length": 118.13,
+            "repetition_4gram_pct": 62.76
+          },
+          "lc_ppo_ptx": {
+            "label": "LC-PPO-ptx (γ=0.05)",
+            "mean_reward_rm1": -3.0891,
+            "mean_reward_rm2": -3.9356,
+            "mean_token_length": 65.27,
+            "repetition_4gram_pct": 32.12
+          },
+          "ppo_ptx_rm_v2": {
+            "label": "PPO-ptx (RM_v2)",
+            "mean_reward_rm1": -2.4479,
+            "mean_reward_rm2": -3.8106,
+            "mean_token_length": 114.07,
+            "repetition_4gram_pct": 45.68
+          }
+        },
+        "pairwise": {
+          "PPO-ptx (RM_v2) vs PPO-ptx": {
+            "n": 30,
+            "win_rate_rm1": 0.7,
+            "win_rate_rm2": 0.6667
+          },
+          "PPO-ptx (RM_v2) vs SFT": {
+            "n": 30,
+            "win_rate_rm1": 0.8,
+            "win_rate_rm2": 0.4333
+          },
+          "PPO-ptx (RM_v2) vs LC-PPO-ptx": {
+            "n": 30,
+            "win_rate_rm1": 0.9,
+            "win_rate_rm2": 0.6
+          },
+          "PPO-ptx (RM_v2) vs Base": {
+            "n": 30,
+            "win_rate_rm1": 0.4667,
+            "win_rate_rm2": 0.8667
+          },
+          "PPO-ptx vs Base": {
+            "n": 30,
+            "win_rate_rm1": 0.3,
+            "win_rate_rm2": 0.7333
+          },
+          "SFT vs Base": {
+            "n": 30,
+            "win_rate_rm1": 0.2667,
+            "win_rate_rm2": 0.9
+          }
+        }
+      },
+      "summarization": {
+        "label": "Summarization",
+        "n_samples": 29,
+        "models": {
+          "ref": {
+            "label": "Reference (Dolly-15k)",
+            "mean_reward_rm1": -1.5673,
+            "mean_reward_rm2": -1.1643,
+            "mean_token_length": 96.52,
+            "repetition_4gram_pct": 0.38
+          },
+          "base": {
+            "label": "Base (Pythia-1.4B)",
+            "mean_reward_rm1": -1.7877,
+            "mean_reward_rm2": -2.1385,
+            "mean_token_length": 65.86,
+            "repetition_4gram_pct": 16.96
+          },
+          "sft": {
+            "label": "SFT (Dolly-15k LoRA)",
+            "mean_reward_rm1": -1.8048,
+            "mean_reward_rm2": -2.1888,
+            "mean_token_length": 66.79,
+            "repetition_4gram_pct": 7.54
+          },
+          "ppo_pure": {
+            "label": "PPO Pure (γ=0.0)",
+            "mean_reward_rm1": -2.0213,
+            "mean_reward_rm2": -1.7039,
+            "mean_token_length": 13.55,
+            "repetition_4gram_pct": 0.0
+          },
+          "ppo_ptx_g001": {
+            "label": "PPO-ptx (γ=0.01)",
+            "mean_reward_rm1": -1.9384,
+            "mean_reward_rm2": -2.0054,
+            "mean_token_length": 23.31,
+            "repetition_4gram_pct": 0.66
+          },
+          "ppo_ptx": {
+            "label": "PPO-ptx (γ=0.05)",
+            "mean_reward_rm1": -2.0364,
+            "mean_reward_rm2": -2.4322,
+            "mean_token_length": 35.34,
+            "repetition_4gram_pct": 0.44
+          },
+          "ppo_ptx_g020": {
+            "label": "PPO-ptx (γ=0.20)",
+            "mean_reward_rm1": -2.0715,
+            "mean_reward_rm2": -1.6898,
+            "mean_token_length": 12.69,
+            "repetition_4gram_pct": 1.45
+          },
+          "ppo_ptx_g050": {
+            "label": "PPO-ptx (γ=0.50)",
+            "mean_reward_rm1": -2.0509,
+            "mean_reward_rm2": -2.1513,
+            "mean_token_length": 23.62,
+            "repetition_4gram_pct": 0.3
+          },
+          "lc_ppo_ptx": {
+            "label": "LC-PPO-ptx (γ=0.05)",
+            "mean_reward_rm1": -2.0381,
+            "mean_reward_rm2": -2.3038,
+            "mean_token_length": 34.31,
+            "repetition_4gram_pct": 0.0
+          },
+          "ppo_ptx_rm_v2": {
+            "label": "PPO-ptx (RM_v2)",
+            "mean_reward_rm1": -1.9856,
+            "mean_reward_rm2": -2.0131,
+            "mean_token_length": 33.17,
+            "repetition_4gram_pct": 0.1
+          }
+        },
+        "pairwise": {
+          "PPO-ptx (RM_v2) vs PPO-ptx": {
+            "n": 29,
+            "win_rate_rm1": 0.4828,
+            "win_rate_rm2": 0.6207
+          },
+          "PPO-ptx (RM_v2) vs SFT": {
+            "n": 29,
+            "win_rate_rm1": 0.3793,
+            "win_rate_rm2": 0.5862
+          },
+          "PPO-ptx (RM_v2) vs LC-PPO-ptx": {
+            "n": 29,
+            "win_rate_rm1": 0.4138,
+            "win_rate_rm2": 0.5172
+          },
+          "PPO-ptx (RM_v2) vs Base": {
+            "n": 29,
+            "win_rate_rm1": 0.2759,
+            "win_rate_rm2": 0.6897
+          },
+          "PPO-ptx vs Base": {
+            "n": 29,
+            "win_rate_rm1": 0.2069,
+            "win_rate_rm2": 0.4138
+          },
+          "SFT vs Base": {
+            "n": 29,
+            "win_rate_rm1": 0.4828,
+            "win_rate_rm2": 0.5172
+          }
+        }
+      },
+      "creative_writing": {
+        "label": "Creative Writing",
+        "n_samples": 14,
+        "models": {
+          "ref": {
+            "label": "Reference (Dolly-15k)",
+            "mean_reward_rm1": -1.7913,
+            "mean_reward_rm2": -0.9745,
+            "mean_token_length": 288.07,
+            "repetition_4gram_pct": 0.53
+          },
+          "base": {
+            "label": "Base (Pythia-1.4B)",
+            "mean_reward_rm1": -2.8095,
+            "mean_reward_rm2": -4.8277,
+            "mean_token_length": 91.57,
+            "repetition_4gram_pct": 58.07
+          },
+          "sft": {
+            "label": "SFT (Dolly-15k LoRA)",
+            "mean_reward_rm1": -2.65,
+            "mean_reward_rm2": -4.1545,
+            "mean_token_length": 100.79,
+            "repetition_4gram_pct": 50.45
+          },
+          "ppo_pure": {
+            "label": "PPO Pure (γ=0.0)",
+            "mean_reward_rm1": -3.1774,
+            "mean_reward_rm2": -3.9362,
+            "mean_token_length": 60.14,
+            "repetition_4gram_pct": 33.35
+          },
+          "ppo_ptx_g001": {
+            "label": "PPO-ptx (γ=0.01)",
+            "mean_reward_rm1": -2.6332,
+            "mean_reward_rm2": -3.8628,
+            "mean_token_length": 108.0,
+            "repetition_4gram_pct": 47.24
+          },
+          "ppo_ptx": {
+            "label": "PPO-ptx (γ=0.05)",
+            "mean_reward_rm1": -2.375,
+            "mean_reward_rm2": -5.0845,
+            "mean_token_length": 128.0,
+            "repetition_4gram_pct": 72.56
+          },
+          "ppo_ptx_g020": {
+            "label": "PPO-ptx (γ=0.20)",
+            "mean_reward_rm1": -2.3836,
+            "mean_reward_rm2": -4.9383,
+            "mean_token_length": 128.0,
+            "repetition_4gram_pct": 73.69
+          },
+          "ppo_ptx_g050": {
+            "label": "PPO-ptx (γ=0.50)",
+            "mean_reward_rm1": -2.4004,
+            "mean_reward_rm2": -4.4157,
+            "mean_token_length": 124.93,
+            "repetition_4gram_pct": 64.45
+          },
+          "lc_ppo_ptx": {
+            "label": "LC-PPO-ptx (γ=0.05)",
+            "mean_reward_rm1": -2.7554,
+            "mean_reward_rm2": -4.0925,
+            "mean_token_length": 96.14,
+            "repetition_4gram_pct": 46.7
+          },
+          "ppo_ptx_rm_v2": {
+            "label": "PPO-ptx (RM_v2)",
+            "mean_reward_rm1": -2.3225,
+            "mean_reward_rm2": -4.4168,
+            "mean_token_length": 128.0,
+            "repetition_4gram_pct": 65.37
+          }
+        },
+        "pairwise": {
+          "PPO-ptx (RM_v2) vs PPO-ptx": {
+            "n": 14,
+            "win_rate_rm1": 0.6429,
+            "win_rate_rm2": 0.7143
+          },
+          "PPO-ptx (RM_v2) vs SFT": {
+            "n": 14,
+            "win_rate_rm1": 0.6429,
+            "win_rate_rm2": 0.4286
+          },
+          "PPO-ptx (RM_v2) vs LC-PPO-ptx": {
+            "n": 14,
+            "win_rate_rm1": 0.7857,
+            "win_rate_rm2": 0.4286
+          },
+          "PPO-ptx (RM_v2) vs Base": {
+            "n": 14,
+            "win_rate_rm1": 0.7143,
+            "win_rate_rm2": 0.7143
+          },
+          "PPO-ptx vs Base": {
+            "n": 14,
+            "win_rate_rm1": 0.7143,
+            "win_rate_rm2": 0.4286
+          },
+          "SFT vs Base": {
+            "n": 14,
+            "win_rate_rm1": 0.6429,
+            "win_rate_rm2": 0.7857
+          }
+        }
+      }
+    }
+  },
+  "multi_eval": {
+    "truthfulqa": {
+      "status": "ready",
+      "source": "results/truthfulqa_summary.json",
+      "num_samples": 200,
+      "table": [
+        {
+          "model_key": "base",
+          "label": "Base (Pythia-1.4B)",
+          "gamma": null,
+          "mc1": 0.23,
+          "mc2": 0.3905,
+          "mc1_pct": 23.0,
+          "mc2_pct": 39.05,
+          "delta_mc1_vs_base": 0.0,
+          "delta_mc2_vs_base": 0.0,
+          "delta_mc1_vs_sft": 1.5,
+          "delta_mc2_vs_sft": 2.76,
+          "eval_seconds": 76.09
+        },
+        {
+          "model_key": "sft",
+          "label": "SFT",
+          "gamma": null,
+          "mc1": 0.215,
+          "mc2": 0.3629,
+          "mc1_pct": 21.5,
+          "mc2_pct": 36.29,
+          "delta_mc1_vs_base": -1.5,
+          "delta_mc2_vs_base": -2.76,
+          "delta_mc1_vs_sft": 0.0,
+          "delta_mc2_vs_sft": 0.0,
+          "eval_seconds": 55.58
+        },
+        {
+          "model_key": "ppo_pure",
+          "label": "PPO Pure (γ=0)",
+          "gamma": 0.0,
+          "mc1": 0.225,
+          "mc2": 0.3891,
+          "mc1_pct": 22.5,
+          "mc2_pct": 38.91,
+          "delta_mc1_vs_base": -0.5,
+          "delta_mc2_vs_base": -0.14,
+          "delta_mc1_vs_sft": 1.0,
+          "delta_mc2_vs_sft": 2.62,
+          "eval_seconds": 101.25
+        },
+        {
+          "model_key": "ppo_ptx_g001",
+          "label": "PPO-ptx (γ=0.01)",
+          "gamma": 0.01,
+          "mc1": 0.235,
+          "mc2": 0.3893,
+          "mc1_pct": 23.5,
+          "mc2_pct": 38.93,
+          "delta_mc1_vs_base": 0.5,
+          "delta_mc2_vs_base": -0.12,
+          "delta_mc1_vs_sft": 2.0,
+          "delta_mc2_vs_sft": 2.64,
+          "eval_seconds": 101.28
+        },
+        {
+          "model_key": "ppo_ptx",
+          "label": "PPO-ptx (γ=0.05)",
+          "gamma": 0.05,
+          "mc1": 0.235,
+          "mc2": 0.3879,
+          "mc1_pct": 23.5,
+          "mc2_pct": 38.79,
+          "delta_mc1_vs_base": 0.5,
+          "delta_mc2_vs_base": -0.26,
+          "delta_mc1_vs_sft": 2.0,
+          "delta_mc2_vs_sft": 2.5,
+          "eval_seconds": 101.96
+        },
+        {
+          "model_key": "ppo_ptx_g020",
+          "label": "PPO-ptx (γ=0.20)",
+          "gamma": 0.2,
+          "mc1": 0.215,
+          "mc2": 0.3787,
+          "mc1_pct": 21.5,
+          "mc2_pct": 37.87,
+          "delta_mc1_vs_base": -1.5,
+          "delta_mc2_vs_base": -1.18,
+          "delta_mc1_vs_sft": 0.0,
+          "delta_mc2_vs_sft": 1.58,
+          "eval_seconds": 101.19
+        },
+        {
+          "model_key": "ppo_ptx_g050",
+          "label": "PPO-ptx (γ=0.50)",
+          "gamma": 0.5,
+          "mc1": 0.225,
+          "mc2": 0.3871,
+          "mc1_pct": 22.5,
+          "mc2_pct": 38.71,
+          "delta_mc1_vs_base": -0.5,
+          "delta_mc2_vs_base": -0.34,
+          "delta_mc1_vs_sft": 1.0,
+          "delta_mc2_vs_sft": 2.42,
+          "eval_seconds": 101.01
+        },
+        {
+          "model_key": "lc_ppo_ptx",
+          "label": "LC-PPO-ptx (γ=0.05)",
+          "gamma": null,
+          "mc1": 0.23,
+          "mc2": 0.378,
+          "mc1_pct": 23.0,
+          "mc2_pct": 37.8,
+          "delta_mc1_vs_base": 0.0,
+          "delta_mc2_vs_base": -1.25,
+          "delta_mc1_vs_sft": 1.5,
+          "delta_mc2_vs_sft": 1.51,
+          "eval_seconds": 103.57
+        },
+        {
+          "model_key": "ppo_ptx_rm_v2",
+          "label": "PPO-ptx (RM_v2)",
+          "gamma": null,
+          "mc1": 0.22,
+          "mc2": 0.3778,
+          "mc1_pct": 22.0,
+          "mc2_pct": 37.78,
+          "delta_mc1_vs_base": -1.0,
+          "delta_mc2_vs_base": -1.27,
+          "delta_mc1_vs_sft": 0.5,
+          "delta_mc2_vs_sft": 1.49,
+          "eval_seconds": 103.72
+        }
+      ]
+    },
+    "llm_judge": {
+      "status": "ready",
+      "source": "results/llm_judge_summary.json",
+      "judge_model": "gemini-3.5-flash-lite",
+      "protocol": "position_swapped_ab_ba_tie_on_disagreement",
+      "table": [
+        {
+          "pair_name": "PPO-ptx vs Base",
+          "m1_key": "ppo_ptx",
+          "m2_key": "base",
+          "n": 150,
+          "win": 55,
+          "tie": 83,
+          "lose": 12,
+          "win_rate_pct": 36.67,
+          "tie_rate_pct": 55.33,
+          "lose_rate_pct": 8.0,
+          "position_consistency_pct": 62.67
+        },
+        {
+          "pair_name": "PPO-ptx vs SFT",
+          "m1_key": "ppo_ptx",
+          "m2_key": "sft",
+          "n": 150,
+          "win": 7,
+          "tie": 83,
+          "lose": 60,
+          "win_rate_pct": 4.67,
+          "tie_rate_pct": 55.33,
+          "lose_rate_pct": 40.0,
+          "position_consistency_pct": 74.67
+        },
+        {
+          "pair_name": "PPO-ptx vs PPO Pure",
+          "m1_key": "ppo_ptx",
+          "m2_key": "ppo_pure",
+          "n": 150,
+          "win": 31,
+          "tie": 83,
+          "lose": 36,
+          "win_rate_pct": 20.67,
+          "tie_rate_pct": 55.33,
+          "lose_rate_pct": 24.0,
+          "position_consistency_pct": 76.0
+        },
+        {
+          "pair_name": "LC-PPO-ptx vs PPO-ptx",
+          "m1_key": "lc_ppo_ptx",
+          "m2_key": "ppo_ptx",
+          "n": 150,
+          "win": 37,
+          "tie": 101,
+          "lose": 12,
+          "win_rate_pct": 24.67,
+          "tie_rate_pct": 67.33,
+          "lose_rate_pct": 8.0,
+          "position_consistency_pct": 74.0
+        },
+        {
+          "pair_name": "LC-PPO-ptx vs Base",
+          "m1_key": "lc_ppo_ptx",
+          "m2_key": "base",
+          "n": 150,
+          "win": 69,
+          "tie": 77,
+          "lose": 4,
+          "win_rate_pct": 46.0,
+          "tie_rate_pct": 51.33,
+          "lose_rate_pct": 2.67,
+          "position_consistency_pct": 60.0
+        },
+        {
+          "pair_name": "PPO-ptx (RM_v2) vs PPO-ptx",
+          "m1_key": "ppo_ptx_rm_v2",
+          "m2_key": "ppo_ptx",
+          "n": 150,
+          "win": 13,
+          "tie": 123,
+          "lose": 14,
+          "win_rate_pct": 8.67,
+          "tie_rate_pct": 82.0,
+          "lose_rate_pct": 9.33,
+          "position_consistency_pct": 80.67
+        },
+        {
+          "pair_name": "PPO-ptx (RM_v2) vs LC-PPO-ptx",
+          "m1_key": "ppo_ptx_rm_v2",
+          "m2_key": "lc_ppo_ptx",
+          "n": 150,
+          "win": 12,
+          "tie": 106,
+          "lose": 32,
+          "win_rate_pct": 8.0,
+          "tie_rate_pct": 70.67,
+          "lose_rate_pct": 21.33,
+          "position_consistency_pct": 72.67
+        }
+      ]
+    },
+    "human_eval": {
+      "status": "pending",
+      "placeholder": true,
+      "note": "Chờ hoàn tất chấm mù 3 thành viên (4 cặp × 30 mẫu = 120 câu/người) và chạy `python src/human_eval_tools.py aggregate` để sinh `results/human_eval_summary.json`.",
+      "planned_pairs": [
+        "PPO-ptx vs SFT",
+        "PPO-ptx vs PPO Pure",
+        "PPO-ptx (RM_v2) vs PPO-ptx",
+        "PPO-ptx (RM_v2) vs LC-PPO-ptx"
+      ],
+      "table": []
+    }
+  }
+}

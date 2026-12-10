@@ -76,6 +76,7 @@ PPO_PTX_G001_DIR_OVERRIDE: Optional[str] = None
 PPO_PTX_G020_DIR_OVERRIDE: Optional[str] = None
 PPO_PTX_G050_DIR_OVERRIDE: Optional[str] = None
 LC_PPO_PTX_DIR_OVERRIDE: Optional[str] = None
+PPO_PTX_RM_V2_DIR_OVERRIDE: Optional[str] = None
 
 MODEL_EVAL_SPECS: List[Tuple[str, str, Optional[float], str]] = [
     ("base", "Base (Pythia-1.4B)", None, "#7f7f7f"),
@@ -86,6 +87,7 @@ MODEL_EVAL_SPECS: List[Tuple[str, str, Optional[float], str]] = [
     ("ppo_ptx_g020", "PPO-ptx (γ=0.20)", 0.20, "#bcbd22"),
     ("ppo_ptx_g050", "PPO-ptx (γ=0.50)", 0.50, "#8c564b"),
     ("lc_ppo_ptx", "LC-PPO-ptx (γ=0.05)", None, "#e377c2"),
+    ("ppo_ptx_rm_v2", "PPO-ptx (RM_v2)", None, "#ff7f0e"),
 ]
 
 
@@ -493,6 +495,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser.add_argument("--ppo-ptx-g020-dir", type=str, default=PPO_PTX_G020_DIR_OVERRIDE)
     parser.add_argument("--ppo-ptx-g050-dir", type=str, default=PPO_PTX_G050_DIR_OVERRIDE)
     parser.add_argument("--lc-ppo-ptx-dir", type=str, default=LC_PPO_PTX_DIR_OVERRIDE)
+    parser.add_argument("--ppo-ptx-rm-v2-dir", type=str, default=PPO_PTX_RM_V2_DIR_OVERRIDE)
     parser.add_argument("--max-samples", type=int, default=MAX_SAMPLES)
     parser.add_argument("--work-dir", type=str, default=str(WORK_DIR))
     parser.add_argument("--output-dir", type=str, default=None)
@@ -545,6 +548,7 @@ def main(argv: Optional[Sequence[str]] = None) -> Dict[str, Any]:
         "ppo_ptx_g020": detect_ppo_adapter_dir("ppo_ptx_g020", args.ppo_ptx_g020_dir),
         "ppo_ptx_g050": detect_ppo_adapter_dir("ppo_ptx_g050", args.ppo_ptx_g050_dir),
         "lc_ppo_ptx": detect_ppo_adapter_dir("lc_ppo_ptx", args.lc_ppo_ptx_dir),
+        "ppo_ptx_rm_v2": detect_ppo_adapter_dir("ppo_ptx_rm_v2", args.ppo_ptx_rm_v2_dir),
     }
 
     tok_src = str(sft_dir) if sft_dir is not None and (sft_dir / "tokenizer_config.json").exists() else args.base_model

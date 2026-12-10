@@ -547,7 +547,7 @@ def compute_all_metrics(
     for g in groups:
         resp_col = "reference_response" if g == "ref" else f"{g}_response"
         if resp_col in df.columns and df[resp_col].notna().any():
-            vals = [compute_repetition_rate(v, n=4) for v in df[resp_col].dropna().tolist()]
+            vals = [compute_repetition_rate(v, n=4) for v in df[resp_col].fillna("").tolist()]
             repetition_4gram_pct[g] = round(100.0 * (sum(vals) / len(vals)), 2) if vals else None
         else:
             repetition_4gram_pct[g] = None
