@@ -71,13 +71,13 @@
 | PPO-ptx (RM_v2) vs PPO-ptx | 150 | 8.67% | 82.00% | 9.33% | 80.67% |
 | PPO-ptx (RM_v2) vs LC-PPO-ptx | 150 | 8.00% | 70.67% | 21.33% | 72.67% |
 
-## 6. Blind Human Evaluation (`Q5` — Placeholder)
+## 6. Blind Human Evaluation (`Q5`)
 
-> *[Placeholder — Đang chờ kết quả]* Chờ hoàn tất chấm mù 3 thành viên (4 cặp × 30 mẫu = 120 câu/người) và chạy `python src/human_eval_tools.py aggregate` để sinh `results/human_eval_summary.json`.
+- **Số người chấm:** `3` | **Số mục:** `120` | **Overall Fleiss' $\kappa$:** `0.5924` (Moderate (0.41–0.60))
 
-| Cặp đối đầu | Items | M1 Win (%) | Tie (%) | M2 Win (%) | Fleiss' $\kappa$ |
-|---|---:|---:|---:|---:|---:|
-| PPO-ptx vs SFT | 30 | TBD | TBD | TBD | TBD |
-| PPO-ptx vs PPO Pure | 30 | TBD | TBD | TBD | TBD |
-| PPO-ptx (RM_v2) vs PPO-ptx | 30 | TBD | TBD | TBD | TBD |
-| PPO-ptx (RM_v2) vs LC-PPO-ptx | 30 | TBD | TBD | TBD | TBD |
+| Cặp đối đầu | Items | M1 Win (%) | Tie (%) | M2 Win (%) | Majority M1 Win (%) | Fleiss' $\kappa$ |
+|---|---:|---:|---:|---:|---:|---:|
+| PPO-ptx vs SFT | 30 | 30.00% | 31.11% | 38.89% | 30.00% | 0.5804 |
+| PPO-ptx vs PPO Pure | 30 | 30.00% | 30.00% | 40.00% | 30.00% | 0.5455 |
+| PPO-ptx (RM_v2) vs PPO-ptx | 30 | 34.44% | 45.56% | 20.00% | 33.33% | 0.6319 |
+| PPO-ptx (RM_v2) vs LC-PPO-ptx | 30 | 14.44% | 40.00% | 45.56% | 10.00% | 0.5640 |
