@@ -43,7 +43,7 @@ flowchart LR
 | Giai đoạn | Phạm vi chính | Trạng thái |
 |---|---|---|
 | **Giai đoạn 1 — Baseline RLHF Pipeline** | Chuẩn hóa dữ liệu mở (Dolly-15k, OASST1, WikiText zero-leakage), huấn luyện SFT, huấn luyện RM, huấn luyện PPO thuần ($\gamma=0$) và PPO-ptx ($\gamma=0.05$), đánh giá 5-Pass & đo Alignment Tax | **Hoàn thành** (chi tiết tại [baseline-results.md](../experiments/baseline-results.md)) |
-| **Giai đoạn 2 — Mở rộng Thực nghiệm, Cải tiến & Công bố** | Quét hệ số $\gamma$-Sweep, triển khai `LC-PPO-ptx` (Soft Band Penalty) & `PPO-ptx (RM_v2)` (Anti-Repetition Debiased RM), bổ sung `4-gram Repetition %`, TruthfulQA + `gemini-3.5-flash-lite` Judge + Blind Human Evaluation, triển khai Demo trực tuyến (Modal + Gradio), hoàn thiện báo cáo IMRaD & Slide | **Đang triển khai** (chi tiết tại [work-allocation.md](./work-allocation.md)) |
+| **Giai đoạn 2 — Mở rộng Thực nghiệm, Cải tiến & Công bố** | Quét hệ số $\gamma$-Sweep, triển khai `LC-PPO-ptx` (Soft Band Penalty) & `PPO-ptx (RM_v2)` (Anti-Repetition Debiased RM), bổ sung `4-gram Repetition %`, TruthfulQA + `gemini-3.5-flash-lite` Judge + Blind Human Evaluation, triển khai Demo trực tuyến (FastAPI + React/Vite + Modal T4), hoàn thiện báo cáo IMRaD & Slide | **Hoàn thành** (chi tiết tại [extended-results.md](../experiments/extended-results.md) & [work-allocation.md](./work-allocation.md)) |
 
 ---
 
@@ -51,4 +51,5 @@ flowchart LR
 
 - Phân chia công việc chung & đặc tả từng thành viên: [work-allocation.md](./work-allocation.md)
 - Kho tài nguyên Kaggle (Notebooks, Datasets, Checkpoints): [artifacts-registry.md](../experiments/artifacts-registry.md)
+- Tổng hợp kết quả mở rộng (Giai đoạn 2): [extended-results.md](../experiments/extended-results.md)
 - Giao thức & công thức thực nghiệm mở rộng: [extended-protocol.md](../experiments/extended-protocol.md)

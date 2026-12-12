@@ -100,6 +100,7 @@ Chạy kiểm thử Frontend (`Vitest` + TypeScript build): `cd demo/frontend &&
 | | [docs/project/specs/tan-paper-slides-and-repo.md](docs/project/specs/tan-paper-slides-and-repo.md) | Đặc tả công việc của **Nguyễn Minh Tấn** (Quản trị Repo, Báo cáo IMRaD & Slide) |
 | **Thực nghiệm & Kết quả** | [docs/experiments/artifacts-registry.md](docs/experiments/artifacts-registry.md) | Toàn bộ liên kết Kaggle Datasets, Kaggle Notebooks, Checkpoints và Results |
 | | [docs/experiments/baseline-results.md](docs/experiments/baseline-results.md) | Tổng hợp kết quả Giai đoạn 1 (SFT, RM, PPO Pure vs PPO-ptx, Alignment Tax & Length Bias) |
+| | [docs/experiments/extended-results.md](docs/experiments/extended-results.md) | Tổng hợp kết quả Giai đoạn 2 ($\gamma$-Sweep, `LC-PPO-ptx`, `Cross-RM2`, TruthfulQA, Judge & Human Eval) |
 | | [docs/experiments/extended-protocol.md](docs/experiments/extended-protocol.md) | Công thức & giao thức thực nghiệm mở rộng ($\gamma$-Sweep, Soft Band, TruthfulQA, Judge, IAA) |
 | **Hướng dẫn Kỹ thuật** | [docs/guides/git-workflow.md](docs/guides/git-workflow.md) | Quy ước nhánh Git, Conventional Commits, Pull Request và quản lý notebook |
 | | [docs/guides/kaggle-deployment.md](docs/guides/kaggle-deployment.md) | Thiết lập Kaggle T4, chạy huấn luyện và xuất bản Public Dataset |
