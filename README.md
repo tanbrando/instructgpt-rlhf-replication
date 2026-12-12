@@ -8,8 +8,8 @@
 | Họ và tên | MSSV | GitHub ID | Vai trò chính |
 |---|---|---|---|
 | **Trần Hữu Quốc** | `102220164` | [@THQuoc99](https://github.com/THQuoc99) | Data Preparation, SFT, Alignment Tax ($\gamma$-Sweep) & Multi-Axis Evaluation |
-| **Nguyễn Minh Tấn** | `102220208` | [@tanbrando](https://github.com/tanbrando) | PPO/PPO-ptx Pipeline, Evaluation Engine, Repository Architecture & IMRaD Lead |
-| **Trần Văn Nhật** | `102220202` | [@vipcb04](https://github.com/vipcb04) | Reward Modeling, Length-Controlled PPO-ptx (`LC-PPO-ptx`) & Demo Engineering |
+| **Nguyễn Minh Tấn** | `102220208` | [@tanbrando](https://github.com/tanbrando) | PPO/PPO-ptx Pipeline, `RM_v2` Debiasing & `Cross-RM2`, Demo FE/BE, Repo & IMRaD Lead |
+| **Trần Văn Nhật** | `102220202` | [@vipcb04](https://github.com/vipcb04) | Reward Modeling (`RM1`), `LC-PPO-ptx` & Modal/Demo Engineering |
 
 ---
 
@@ -96,8 +96,8 @@ Chạy kiểm thử Frontend (`Vitest` + TypeScript build): `cd demo/frontend &&
 | **Tổng quan & Quản trị** | [docs/project/overview.md](docs/project/overview.md) | Mục tiêu nghiên cứu, 3 câu hỏi nghiên cứu (RQ1–RQ3) và sơ đồ kiến trúc pipeline |
 | | [docs/project/work-allocation.md](docs/project/work-allocation.md) | Tổng hợp phần đã hoàn thành (Giai đoạn 1) và phân chia Work Packages (Giai đoạn 2) |
 | | [docs/project/specs/quoc-alignment-tax-and-eval.md](docs/project/specs/quoc-alignment-tax-and-eval.md) | Đặc tả công việc của **Trần Hữu Quốc** ($\gamma$-Sweep, TruthfulQA, LLM-Judge, Human Eval) |
-| | [docs/project/specs/nhat-length-control-and-demo.md](docs/project/specs/nhat-length-control-and-demo.md) | Đặc tả công việc của **Trần Văn Nhật** (`LC-PPO-ptx` Soft Band Penalty & Modal/Gradio Demo) |
-| | [docs/project/specs/tan-paper-slides-and-repo.md](docs/project/specs/tan-paper-slides-and-repo.md) | Đặc tả công việc của **Nguyễn Minh Tấn** (Quản trị Repo, Báo cáo IMRaD & Slide) |
+| | [docs/project/specs/nhat-length-control-and-demo.md](docs/project/specs/nhat-length-control-and-demo.md) | Đặc tả công việc của **Trần Văn Nhật** (`LC-PPO-ptx` Soft Band Penalty & Modal/Demo) |
+| | [docs/project/specs/tan-paper-slides-and-repo.md](docs/project/specs/tan-paper-slides-and-repo.md) | Đặc tả công việc của **Nguyễn Minh Tấn** (`RM_v2`/`Cross-RM2`, Demo FE/BE, Repo, IMRaD & Slide) |
 | **Thực nghiệm & Kết quả** | [docs/experiments/artifacts-registry.md](docs/experiments/artifacts-registry.md) | Toàn bộ liên kết Kaggle Datasets, Kaggle Notebooks, Checkpoints và Results |
 | | [docs/experiments/baseline-results.md](docs/experiments/baseline-results.md) | Tổng hợp kết quả Giai đoạn 1 (SFT, RM, PPO Pure vs PPO-ptx, Alignment Tax & Length Bias) |
 | | [docs/experiments/extended-results.md](docs/experiments/extended-results.md) | Tổng hợp kết quả Giai đoạn 2 ($\gamma$-Sweep, `LC-PPO-ptx`, `Cross-RM2`, TruthfulQA, Judge & Human Eval) |
@@ -111,5 +111,5 @@ Chạy kiểm thử Frontend (`Vitest` + TypeScript build): `cd demo/frontend &&
 ## Nhóm Thực hiện
 
 - **Trần Hữu Quốc** — Data Preparation, SFT, Alignment Tax ($\gamma$-Sweep) & Multi-Axis Evaluation
-- **Trần Văn Nhật** — Reward Modeling, Length-Controlled PPO-ptx (`LC-PPO-ptx`) & Demo Engineering
-- **Nguyễn Minh Tấn** — PPO/PPO-ptx Pipeline, Evaluation Engine, Repository Architecture & IMRaD Lead
+- **Trần Văn Nhật** — Reward Modeling (`RM1`), Length-Controlled PPO-ptx (`LC-PPO-ptx`) & Modal/Demo Engineering
+- **Nguyễn Minh Tấn** — PPO/PPO-ptx Pipeline, `RM_v2` Debiasing & `Cross-RM2`, Demo FE/BE, Repo Architecture & IMRaD Lead
