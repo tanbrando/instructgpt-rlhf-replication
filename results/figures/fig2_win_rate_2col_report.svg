@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2380 1360" width="2380" height="1360" font-family="Arial, Helvetica, sans-serif">
+<rect width="2380" height="1360" fill="#FFFFFF" />
+<text x="1190.0" y="58" text-anchor="middle" font-size="40" font-weight="bold" fill="#111827">Pairwise Win / Tie / Lose by Frozen RM1 — All 32 Pairs (N = 300)</text>
+<rect x="825.3" y="92.0" width="24" height="24" fill="#1B5E20" />
+<text x="859.3" y="113.0" font-size="28" font-weight="bold" fill="#111827">Model 1 Win (%)</text>
+<rect x="1120.1" y="92.0" width="24" height="24" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1" />
+<text x="1154.1" y="113.0" font-size="28" font-weight="bold" fill="#111827">Tie (%)</text>
+<rect x="1293.9" y="92.0" width="24" height="24" fill="#F87171" />
+<text x="1327.9" y="113.0" font-size="28" font-weight="bold" fill="#111827">Model 2 Win (%)</text>
+<text x="751.5" y="176" text-anchor="middle" font-size="28" font-weight="bold" fill="#111827">(a) Baseline &amp; γ-Sweep (0.01 – 0.20)</text>
+<line x1="391.0" y1="198" x2="391.0" y2="1222" stroke="#E5E7EB" stroke-width="1.5" />
+<line x1="571.2" y1="198" x2="571.2" y2="1222" stroke="#E5E7EB" stroke-width="1.5" />
+<line x1="751.5" y1="198" x2="751.5" y2="1222" stroke="#374151" stroke-width="2.5" stroke-dasharray="8,6" />
+<line x1="931.8" y1="198" x2="931.8" y2="1222" stroke="#E5E7EB" stroke-width="1.5" />
+<line x1="1112.0" y1="198" x2="1112.0" y2="1222" stroke="#E5E7EB" stroke-width="1.5" />
+<text x="375" y="239.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">Base vs Ref</text>
+<rect x="391.0" y="210.0" width="471.0" height="40" fill="#1B5E20" />
+<rect x="862.0" y="210.0" width="250.0" height="40" fill="#F87171" />
+<rect x="391.0" y="210.0" width="721.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="626.5" y="238.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">65.3%</text>
+<text x="987.0" y="238.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">34.7%</text>
+<text x="375" y="303.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">SFT vs Ref</text>
+<rect x="391.0" y="274.0" width="305.2" height="40" fill="#1B5E20" />
+<rect x="696.2" y="274.0" width="2.4" height="40" fill="#E5E7EB" />
+<rect x="698.6" y="274.0" width="413.4" height="40" fill="#F87171" />
+<rect x="391.0" y="274.0" width="721.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="543.6" y="302.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">42.3%</text>
+<text x="905.3" y="302.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">57.3%</text>
+<text x="375" y="367.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO vs Ref</text>
+<rect x="391.0" y="338.0" width="252.3" height="40" fill="#1B5E20" />
+<rect x="643.4" y="338.0" width="2.4" height="40" fill="#E5E7EB" />
+<rect x="645.7" y="338.0" width="466.3" height="40" fill="#F87171" />
+<rect x="391.0" y="338.0" width="721.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="517.2" y="366.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">35.0%</text>
+<text x="878.9" y="366.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">64.7%</text>
+<text x="375" y="431.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO vs Base</text>
+<rect x="391.0" y="402.0" width="134.6" height="40" fill="#1B5E20" />
+<rect x="525.6" y="402.0" width="586.4" height="40" fill="#F87171" />
+<rect x="391.0" y="402.0" width="721.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="458.3" y="430.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">18.7%</text>
+<text x="818.8" y="430.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">81.3%</text>
+<text x="375" y="495.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO vs SFT</text>
+<rect x="391.0" y="466.0" width="290.8" height="40" fill="#1B5E20" />
+<rect x="681.8" y="466.0" width="12.0" height="40" fill="#E5E7EB" />
+<rect x="693.8" y="466.0" width="418.2" height="40" fill="#F87171" />
+<rect x="391.0" y="466.0" width="721.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="536.4" y="494.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">40.3%</text>
+<text x="902.9" y="494.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">58.0%</text>
+<text x="375" y="559.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx vs Ref</text>
+<rect x="391.0" y="530.0" width="425.4" height="40" fill="#1B5E20" />
+<rect x="816.4" y="530.0" width="295.6" height="40" fill="#F87171" />
+<rect x="391.0" y="530.0" width="721.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="603.7" y="558.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">59.0%</text>
+<text x="964.2" y="558.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">41.0%</text>
+<text x="375" y="623.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx vs Base</text>
+<rect x="391.0" y="594.0" width="278.8" height="40" fill="#1B5E20" />
+<rect x="669.8" y="594.0" width="2.4" height="40" fill="#E5E7EB" />
+<rect x="672.2" y="594.0" width="439.8" height="40" fill="#F87171" />
+<rect x="391.0" y="594.0" width="721.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="530.4" y="622.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">38.7%</text>
+<text x="892.1" y="622.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">61.0%</text>
+<text x="375" y="687.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx vs SFT</text>
+<rect x="391.0" y="658.0" width="449.4" height="40" fill="#1B5E20" />
+<rect x="840.4" y="658.0" width="50.5" height="40" fill="#E5E7EB" />
+<rect x="890.9" y="658.0" width="221.1" height="40" fill="#F87171" />
+<rect x="391.0" y="658.0" width="721.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="615.7" y="686.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">62.3%</text>
+<text x="1001.4" y="686.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">30.7%</text>
+<text x="375" y="751.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx vs PPO</text>
+<rect x="391.0" y="722.0" width="526.3" height="40" fill="#1B5E20" />
+<rect x="917.3" y="722.0" width="24.0" height="40" fill="#E5E7EB" />
+<rect x="941.3" y="722.0" width="170.7" height="40" fill="#F87171" />
+<rect x="391.0" y="722.0" width="721.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="654.2" y="750.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">73.0%</text>
+<text x="1026.7" y="750.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">23.7%</text>
+<text x="375" y="815.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx (γ=0.01) vs Base</text>
+<rect x="391.0" y="786.0" width="194.7" height="40" fill="#1B5E20" />
+<rect x="585.7" y="786.0" width="526.3" height="40" fill="#F87171" />
+<rect x="391.0" y="786.0" width="721.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="488.3" y="814.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">27.0%</text>
+<text x="848.8" y="814.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">73.0%</text>
+<text x="375" y="879.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx (γ=0.01) vs SFT</text>
+<rect x="391.0" y="850.0" width="391.7" height="40" fill="#1B5E20" />
+<rect x="782.7" y="850.0" width="24.0" height="40" fill="#E5E7EB" />
+<rect x="806.7" y="850.0" width="305.3" height="40" fill="#F87171" />
+<rect x="391.0" y="850.0" width="721.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="586.9" y="878.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">54.3%</text>
+<text x="959.4" y="878.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">42.3%</text>
+<text x="375" y="943.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx (γ=0.01) vs PPO</text>
+<rect x="391.0" y="914.0" width="425.4" height="40" fill="#1B5E20" />
+<rect x="816.4" y="914.0" width="110.5" height="40" fill="#E5E7EB" />
+<rect x="926.9" y="914.0" width="185.1" height="40" fill="#F87171" />
+<rect x="391.0" y="914.0" width="721.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="603.7" y="942.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">59.0%</text>
+<text x="871.7" y="942.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">15.3%</text>
+<text x="1019.5" y="942.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">25.7%</text>
+<text x="375" y="1007.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx (γ=0.01) vs Ref</text>
+<rect x="391.0" y="978.0" width="353.3" height="40" fill="#1B5E20" />
+<rect x="744.3" y="978.0" width="367.7" height="40" fill="#F87171" />
+<rect x="391.0" y="978.0" width="721.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="567.6" y="1006.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">49.0%</text>
+<text x="928.1" y="1006.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">51.0%</text>
+<text x="375" y="1071.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx (γ=0.20) vs Base</text>
+<rect x="391.0" y="1042.0" width="261.9" height="40" fill="#1B5E20" />
+<rect x="652.9" y="1042.0" width="4.8" height="40" fill="#E5E7EB" />
+<rect x="657.8" y="1042.0" width="454.2" height="40" fill="#F87171" />
+<rect x="391.0" y="1042.0" width="721.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="522.0" y="1070.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">36.3%</text>
+<text x="884.9" y="1070.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">63.0%</text>
+<text x="375" y="1135.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx (γ=0.20) vs SFT</text>
+<rect x="391.0" y="1106.0" width="466.3" height="40" fill="#1B5E20" />
+<rect x="857.3" y="1106.0" width="24.0" height="40" fill="#E5E7EB" />
+<rect x="881.3" y="1106.0" width="230.7" height="40" fill="#F87171" />
+<rect x="391.0" y="1106.0" width="721.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="624.1" y="1134.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">64.7%</text>
+<text x="996.6" y="1134.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">32.0%</text>
+<text x="375" y="1199.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx (γ=0.20) vs PPO</text>
+<rect x="391.0" y="1170.0" width="490.3" height="40" fill="#1B5E20" />
+<rect x="881.3" y="1170.0" width="72.1" height="40" fill="#E5E7EB" />
+<rect x="953.4" y="1170.0" width="158.6" height="40" fill="#F87171" />
+<rect x="391.0" y="1170.0" width="721.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="636.1" y="1198.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">68.0%</text>
+<text x="917.3" y="1198.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">10.0%</text>
+<text x="1032.7" y="1198.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">22.0%</text>
+<line x1="391" y1="1222" x2="1112" y2="1222" stroke="#4B5563" stroke-width="2" />
+<line x1="391" y1="198" x2="391" y2="1222" stroke="#4B5563" stroke-width="2" />
+<line x1="391.0" y1="1222" x2="391.0" y2="1230" stroke="#4B5563" stroke-width="2" />
+<text x="391.0" y="1262" text-anchor="middle" font-size="26" fill="#374151">0%</text>
+<line x1="571.2" y1="1222" x2="571.2" y2="1230" stroke="#4B5563" stroke-width="2" />
+<text x="571.2" y="1262" text-anchor="middle" font-size="26" fill="#374151">25%</text>
+<line x1="751.5" y1="1222" x2="751.5" y2="1230" stroke="#4B5563" stroke-width="2" />
+<text x="751.5" y="1262" text-anchor="middle" font-size="26" fill="#374151">50%</text>
+<line x1="931.8" y1="1222" x2="931.8" y2="1230" stroke="#4B5563" stroke-width="2" />
+<text x="931.8" y="1262" text-anchor="middle" font-size="26" fill="#374151">75%</text>
+<line x1="1112.0" y1="1222" x2="1112.0" y2="1230" stroke="#4B5563" stroke-width="2" />
+<text x="1112.0" y="1262" text-anchor="middle" font-size="26" fill="#374151">100%</text>
+<text x="1969.5" y="176" text-anchor="middle" font-size="28" font-weight="bold" fill="#111827">(b) γ = 0.50, LC-PPO-ptx &amp; PPO-ptx (RM_v2)</text>
+<line x1="1599.0" y1="198" x2="1599.0" y2="1222" stroke="#E5E7EB" stroke-width="1.5" />
+<line x1="1784.2" y1="198" x2="1784.2" y2="1222" stroke="#E5E7EB" stroke-width="1.5" />
+<line x1="1969.5" y1="198" x2="1969.5" y2="1222" stroke="#374151" stroke-width="2.5" stroke-dasharray="8,6" />
+<line x1="2154.8" y1="198" x2="2154.8" y2="1222" stroke="#E5E7EB" stroke-width="1.5" />
+<line x1="2340.0" y1="198" x2="2340.0" y2="1222" stroke="#E5E7EB" stroke-width="1.5" />
+<text x="1583" y="239.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx (γ=0.20) vs Ref</text>
+<rect x="1599.0" y="210.0" width="412.5" height="40" fill="#1B5E20" />
+<rect x="2011.5" y="210.0" width="328.5" height="40" fill="#F87171" />
+<rect x="1599.0" y="210.0" width="741.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="1805.3" y="238.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">55.7%</text>
+<text x="2175.8" y="238.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">44.3%</text>
+<text x="1583" y="303.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx (γ=0.50) vs Base</text>
+<rect x="1599.0" y="274.0" width="284.0" height="40" fill="#1B5E20" />
+<rect x="1883.0" y="274.0" width="2.4" height="40" fill="#E5E7EB" />
+<rect x="1885.5" y="274.0" width="454.5" height="40" fill="#F87171" />
+<rect x="1599.0" y="274.0" width="741.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="1741.0" y="302.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">38.3%</text>
+<text x="2112.7" y="302.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">61.3%</text>
+<text x="1583" y="367.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx (γ=0.50) vs SFT</text>
+<rect x="1599.0" y="338.0" width="474.2" height="40" fill="#1B5E20" />
+<rect x="2073.2" y="338.0" width="29.6" height="40" fill="#E5E7EB" />
+<rect x="2102.9" y="338.0" width="237.1" height="40" fill="#F87171" />
+<rect x="1599.0" y="338.0" width="741.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="1836.1" y="366.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">64.0%</text>
+<text x="2221.4" y="366.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">32.0%</text>
+<text x="1583" y="431.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx (γ=0.50) vs PPO</text>
+<rect x="1599.0" y="402.0" width="521.1" height="40" fill="#1B5E20" />
+<rect x="2120.1" y="402.0" width="44.5" height="40" fill="#E5E7EB" />
+<rect x="2164.6" y="402.0" width="175.4" height="40" fill="#F87171" />
+<rect x="1599.0" y="402.0" width="741.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="1859.6" y="430.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">70.3%</text>
+<text x="2252.3" y="430.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">23.7%</text>
+<text x="1583" y="495.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx (γ=0.50) vs Ref</text>
+<rect x="1599.0" y="466.0" width="437.2" height="40" fill="#1B5E20" />
+<rect x="2036.2" y="466.0" width="303.8" height="40" fill="#F87171" />
+<rect x="1599.0" y="466.0" width="741.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="1817.6" y="494.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">59.0%</text>
+<text x="2188.1" y="494.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">41.0%</text>
+<text x="1583" y="559.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">LC-PPO-ptx vs Base</text>
+<rect x="1599.0" y="530.0" width="177.8" height="40" fill="#1B5E20" />
+<rect x="1776.8" y="530.0" width="563.2" height="40" fill="#F87171" />
+<rect x="1599.0" y="530.0" width="741.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="1687.9" y="558.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">24.0%</text>
+<text x="2058.4" y="558.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">76.0%</text>
+<text x="1583" y="623.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">LC-PPO-ptx vs SFT</text>
+<rect x="1599.0" y="594.0" width="382.9" height="40" fill="#1B5E20" />
+<rect x="1981.9" y="594.0" width="46.9" height="40" fill="#E5E7EB" />
+<rect x="2028.8" y="594.0" width="311.2" height="40" fill="#F87171" />
+<rect x="1599.0" y="594.0" width="741.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="1790.4" y="622.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">51.7%</text>
+<text x="2184.4" y="622.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">42.0%</text>
+<text x="1583" y="687.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">LC-PPO-ptx vs PPO</text>
+<rect x="1599.0" y="658.0" width="508.8" height="40" fill="#1B5E20" />
+<rect x="2107.8" y="658.0" width="14.8" height="40" fill="#E5E7EB" />
+<rect x="2122.7" y="658.0" width="217.3" height="40" fill="#F87171" />
+<rect x="1599.0" y="658.0" width="741.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="1853.4" y="686.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">68.7%</text>
+<text x="2231.3" y="686.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">29.3%</text>
+<text x="1583" y="751.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">LC-PPO-ptx vs Ref</text>
+<rect x="1599.0" y="722.0" width="363.1" height="40" fill="#1B5E20" />
+<rect x="1962.1" y="722.0" width="2.4" height="40" fill="#E5E7EB" />
+<rect x="1964.5" y="722.0" width="375.5" height="40" fill="#F87171" />
+<rect x="1599.0" y="722.0" width="741.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="1780.5" y="750.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">49.0%</text>
+<text x="2152.3" y="750.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">50.7%</text>
+<text x="1583" y="815.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">LC-PPO-ptx vs PPO-ptx</text>
+<rect x="1599.0" y="786.0" width="202.5" height="40" fill="#1B5E20" />
+<rect x="1801.5" y="786.0" width="69.1" height="40" fill="#E5E7EB" />
+<rect x="1870.7" y="786.0" width="469.3" height="40" fill="#F87171" />
+<rect x="1599.0" y="786.0" width="741.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="1700.3" y="814.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">27.3%</text>
+<text x="1836.1" y="814.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">9.3%</text>
+<text x="2105.3" y="814.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">63.3%</text>
+<text x="1583" y="879.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx (RM_v2) vs Base</text>
+<rect x="1599.0" y="850.0" width="343.3" height="40" fill="#1B5E20" />
+<rect x="1942.3" y="850.0" width="2.4" height="40" fill="#E5E7EB" />
+<rect x="1944.8" y="850.0" width="395.2" height="40" fill="#F87171" />
+<rect x="1599.0" y="850.0" width="741.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="1770.7" y="878.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">46.3%</text>
+<text x="2142.4" y="878.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">53.3%</text>
+<text x="1583" y="943.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx (RM_v2) vs SFT</text>
+<rect x="1599.0" y="914.0" width="531.1" height="40" fill="#1B5E20" />
+<rect x="2130.1" y="914.0" width="27.2" height="40" fill="#E5E7EB" />
+<rect x="2157.3" y="914.0" width="182.7" height="40" fill="#F87171" />
+<rect x="1599.0" y="914.0" width="741.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="1864.5" y="942.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">71.7%</text>
+<text x="2248.6" y="942.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">24.7%</text>
+<text x="1583" y="1007.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx (RM_v2) vs PPO</text>
+<rect x="1599.0" y="978.0" width="590.4" height="40" fill="#1B5E20" />
+<rect x="2189.4" y="978.0" width="17.3" height="40" fill="#E5E7EB" />
+<rect x="2206.6" y="978.0" width="133.4" height="40" fill="#F87171" />
+<rect x="1599.0" y="978.0" width="741.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="1894.2" y="1006.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">79.7%</text>
+<text x="2273.3" y="1006.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">18.0%</text>
+<text x="1583" y="1071.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx (RM_v2) vs Ref</text>
+<rect x="1599.0" y="1042.0" width="466.8" height="40" fill="#1B5E20" />
+<rect x="2065.8" y="1042.0" width="274.2" height="40" fill="#F87171" />
+<rect x="1599.0" y="1042.0" width="741.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="1832.4" y="1070.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">63.0%</text>
+<text x="2202.9" y="1070.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">37.0%</text>
+<text x="1583" y="1135.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx (RM_v2) vs PPO-ptx</text>
+<rect x="1599.0" y="1106.0" width="412.5" height="40" fill="#1B5E20" />
+<rect x="2011.5" y="1106.0" width="69.1" height="40" fill="#E5E7EB" />
+<rect x="2080.7" y="1106.0" width="259.4" height="40" fill="#F87171" />
+<rect x="1599.0" y="1106.0" width="741.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="1805.3" y="1134.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">55.7%</text>
+<text x="2046.1" y="1134.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">9.3%</text>
+<text x="2210.3" y="1134.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">35.0%</text>
+<text x="1583" y="1199.5" text-anchor="end" font-size="28" font-weight="bold" fill="#1F2937">PPO-ptx (RM_v2) vs LC-PPO-ptx</text>
+<rect x="1599.0" y="1170.0" width="528.6" height="40" fill="#1B5E20" />
+<rect x="2127.6" y="1170.0" width="71.7" height="40" fill="#E5E7EB" />
+<rect x="2199.2" y="1170.0" width="140.8" height="40" fill="#F87171" />
+<rect x="1599.0" y="1170.0" width="741.0" height="40" fill="none" stroke="#FFFFFF" stroke-width="2" />
+<text x="1863.3" y="1198.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">71.3%</text>
+<text x="2163.4" y="1198.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">9.7%</text>
+<text x="2269.6" y="1198.4" text-anchor="middle" font-size="24" font-weight="bold" fill="#111827">19.0%</text>
+<line x1="1599" y1="1222" x2="2340" y2="1222" stroke="#4B5563" stroke-width="2" />
+<line x1="1599" y1="198" x2="1599" y2="1222" stroke="#4B5563" stroke-width="2" />
+<line x1="1599.0" y1="1222" x2="1599.0" y2="1230" stroke="#4B5563" stroke-width="2" />
+<text x="1599.0" y="1262" text-anchor="middle" font-size="26" fill="#374151">0%</text>
+<line x1="1784.2" y1="1222" x2="1784.2" y2="1230" stroke="#4B5563" stroke-width="2" />
+<text x="1784.2" y="1262" text-anchor="middle" font-size="26" fill="#374151">25%</text>
+<line x1="1969.5" y1="1222" x2="1969.5" y2="1230" stroke="#4B5563" stroke-width="2" />
+<text x="1969.5" y="1262" text-anchor="middle" font-size="26" fill="#374151">50%</text>
+<line x1="2154.8" y1="1222" x2="2154.8" y2="1230" stroke="#4B5563" stroke-width="2" />
+<text x="2154.8" y="1262" text-anchor="middle" font-size="26" fill="#374151">75%</text>
+<line x1="2340.0" y1="1222" x2="2340.0" y2="1230" stroke="#4B5563" stroke-width="2" />
+<text x="2340.0" y="1262" text-anchor="middle" font-size="26" fill="#374151">100%</text>
+</svg>
