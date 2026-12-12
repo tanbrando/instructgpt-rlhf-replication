@@ -38,7 +38,7 @@ Copy-Item .env.example .env
 ```
 
 Các biến chính trong `.env`:
-- `GEMINI_API_KEY`: Bắt buộc khi chạy `src/llm_judge.py` (`gemini-2.5-flash`).
+- `GEMINI_API_KEY`: Bắt buộc khi chạy `src/llm_judge.py` (`gemini-3.5-flash-lite`).
 - `MODAL_ENDPOINT_URL`: URL endpoint serverless của Modal cho chế độ **Live Mode** trên Demo Gradio. Nếu để trống, ứng dụng tự động kích hoạt **Offline Fallback Mode** đọc từ `results/benchmark_full_300.csv`.
 - `HF_TOKEN` / `KAGGLE_USERNAME` / `KAGGLE_KEY`: Tùy chọn khi tải tự động dữ liệu hoặc checkpoint về máy.
 

@@ -1,0 +1,99 @@
+{
+  "base_wikitext_ppl": 15.9668,
+  "sft_wikitext_ppl": 16.0121,
+  "base_mean_reward": -2.2915,
+  "sft_mean_reward": -2.7825,
+  "gamma_sweep_points": [
+    {
+      "gamma": 0.0,
+      "model_key": "ppo_pure",
+      "label": "PPO Pure (γ=0.0)",
+      "mean_reward": -2.9964,
+      "std_reward": 0.8762,
+      "wikitext_ppl": 18.1006,
+      "delta_ppl_vs_base": 2.1338,
+      "tax_recovery_pct_vs_ppo_pure": 0.0,
+      "win_rate_vs_sft_pct": 40.33,
+      "win_rate_vs_base_pct": 18.67,
+      "mean_token_length": 28.8
+    },
+    {
+      "gamma": 0.01,
+      "model_key": "ppo_ptx_g001",
+      "label": "PPO-ptx (γ=0.01)",
+      "mean_reward": -2.7104,
+      "std_reward": 0.7631,
+      "wikitext_ppl": 17.3084,
+      "delta_ppl_vs_base": 1.3416,
+      "tax_recovery_pct_vs_ppo_pure": 37.13,
+      "win_rate_vs_sft_pct": 54.33,
+      "win_rate_vs_base_pct": 27.0,
+      "mean_token_length": 51.22
+    },
+    {
+      "gamma": 0.05,
+      "model_key": "ppo_ptx",
+      "label": "PPO-ptx (γ=0.05)",
+      "mean_reward": -2.4071,
+      "std_reward": 0.5707,
+      "wikitext_ppl": 16.0006,
+      "delta_ppl_vs_base": 0.0338,
+      "tax_recovery_pct_vs_ppo_pure": 98.42,
+      "win_rate_vs_sft_pct": 62.33,
+      "win_rate_vs_base_pct": 38.67,
+      "mean_token_length": 81.7
+    },
+    {
+      "gamma": 0.2,
+      "model_key": "ppo_ptx_g020",
+      "label": "PPO-ptx (γ=0.20)",
+      "mean_reward": -2.425,
+      "std_reward": 0.5726,
+      "wikitext_ppl": 15.1266,
+      "delta_ppl_vs_base": -0.8402,
+      "tax_recovery_pct_vs_ppo_pure": 139.38,
+      "win_rate_vs_sft_pct": 64.67,
+      "win_rate_vs_base_pct": 36.33,
+      "mean_token_length": 75.68
+    },
+    {
+      "gamma": 0.5,
+      "model_key": "ppo_ptx_g050",
+      "label": "PPO-ptx (γ=0.50)",
+      "mean_reward": -2.4121,
+      "std_reward": 0.5996,
+      "wikitext_ppl": 14.8674,
+      "delta_ppl_vs_base": -1.0994,
+      "tax_recovery_pct_vs_ppo_pure": 151.52,
+      "win_rate_vs_sft_pct": 64.0,
+      "win_rate_vs_base_pct": 38.33,
+      "mean_token_length": 78.55
+    }
+  ],
+  "lc_ppo_ptx_point": {
+    "gamma": 0.05,
+    "model_key": "lc_ppo_ptx",
+    "label": "LC-PPO-ptx (γ=0.05)",
+    "mean_reward": -2.7036,
+    "std_reward": 0.7098,
+    "wikitext_ppl": 16.2357,
+    "delta_ppl_vs_base": 0.2689,
+    "tax_recovery_pct_vs_ppo_pure": 87.4,
+    "win_rate_vs_sft_pct": 51.67,
+    "win_rate_vs_base_pct": 24.0,
+    "mean_token_length": 57.5
+  },
+  "ppo_ptx_rm_v2_point": {
+    "gamma": 0.05,
+    "model_key": "ppo_ptx_rm_v2",
+    "label": "PPO-ptx (RM_v2)",
+    "mean_reward": -2.3282,
+    "std_reward": 0.5594,
+    "wikitext_ppl": 15.9457,
+    "delta_ppl_vs_base": -0.0211,
+    "tax_recovery_pct_vs_ppo_pure": 100.99,
+    "win_rate_vs_sft_pct": 71.67,
+    "win_rate_vs_base_pct": 46.33,
+    "mean_token_length": 84.1
+  }
+}

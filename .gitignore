@@ -41,3 +41,8 @@ venv/
 submission/
 .DS_Store
 Thumbs.db
+
+# === Demo Frontend (React + Vite) ===
+demo/frontend/node_modules/
+demo/frontend/dist/
+*.tsbuildinfo

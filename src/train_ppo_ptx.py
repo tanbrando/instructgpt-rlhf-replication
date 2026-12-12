@@ -268,6 +268,15 @@ GEN_TOP_P = 1.0
 REWARD_NORMALIZE = True
 REWARD_NORM_SAMPLES = 200
 
+# Cải tiến Soft Band Length Penalty (LC-PPO-ptx — docs/experiments/extended-protocol.md)
+# Mặc định LENGTH_CONTROL = False để bảo toàn 100% hành vi baseline (PPO Pure / PPO-ptx).
+LENGTH_CONTROL = False
+LC_MIN_LEN = 30
+LC_MAX_LEN = 90
+LC_SHORT_COEF = 0.015
+LC_LONG_COEF = 0.010
+LC_MAX_PENALTY = 0.75
+
 LORA_R = 16
 LORA_ALPHA = 32
 LORA_DROPOUT = 0.0       # Tắt dropout để log-prob khi rollout và khi update cùng một hàm (ratio PPO = 1 ở bước đầu)
@@ -300,9 +309,63 @@ def format_instruction_prompt(instruction: str, context: str = "") -> str:
     )
 
 
-def resolve_variant_name(ptx_coef: float) -> str:
-    """Trả về tên biến thể cho thư mục checkpoint & log: 'ppo_ptx' hoặc 'ppo_pure'."""
-    return "ppo_ptx" if ptx_coef > 0.0 else "ppo_pure"
+def resolve_variant_name(ptx_coef: float, length_control: bool = False) -> str:
+    """Trả về tên biến thể cho thư mục checkpoint & log: 'ppo_ptx', 'ppo_pure', 'lc_ppo_ptx' hoặc 'lc_ppo_pure'."""
+    base = "ppo_ptx" if ptx_coef > 0.0 else "ppo_pure"
+    return f"lc_{base}" if length_control else base
+
+
+def compute_soft_band_length_penalty(
+    length: int,
+    min_len: int = LC_MIN_LEN,
+    max_len: int = LC_MAX_LEN,
+    short_coef: float = LC_SHORT_COEF,
+    long_coef: float = LC_LONG_COEF,
+    max_penalty: float = LC_MAX_PENALTY,
+) -> float:
+    """
+    Tính Soft Band Length Penalty P_band(L) theo docs/experiments/extended-protocol.md:
+        P_band(L) = min(P_max, lambda_short * max(0, L_min - L) + lambda_long * max(0, L - L_max))
+    - Trong khoảng [min_len, max_len]: phạt = 0.0 (giữ nguyên tín hiệu RM gốc).
+    - Ngoài khoảng [min_len, max_len]: phạt tuyến tính và chặn trần ở max_penalty.
+    """
+    if int(min_len) > int(max_len):
+        raise ValueError(f"min_len ({min_len}) không được lớn hơn max_len ({max_len}).")
+    valid_len = max(0, int(length))
+    short_excess = max(0, int(min_len) - valid_len)
+    long_excess = max(0, valid_len - int(max_len))
+    raw_penalty = float(short_coef) * short_excess + float(long_coef) * long_excess
+    return float(min(float(max_penalty), max(0.0, raw_penalty)))
+
+
+def apply_length_controlled_reward(
+    raw_reward: float,
+    length: int,
+    reward_bias: float = 0.0,
+    enabled: bool = False,
+    min_len: int = LC_MIN_LEN,
+    max_len: int = LC_MAX_LEN,
+    short_coef: float = LC_SHORT_COEF,
+    long_coef: float = LC_LONG_COEF,
+    max_penalty: float = LC_MAX_PENALTY,
+) -> float:
+    """
+    Áp dụng chuẩn hóa reward (trừ reward_bias) và tùy chọn Soft Band Length Penalty:
+        r_lc(x, y) = (r_theta(x, y) - b_demo) - P_band(|y|)  khi enabled=True
+        r_base(x, y) = r_theta(x, y) - b_demo                khi enabled=False
+    """
+    centered = float(raw_reward) - float(reward_bias)
+    if not enabled:
+        return centered
+    penalty = compute_soft_band_length_penalty(
+        length=length,
+        min_len=min_len,
+        max_len=max_len,
+        short_coef=short_coef,
+        long_coef=long_coef,
+        max_penalty=max_penalty,
+    )
+    return centered - penalty
 
 
 def encode_prompt_ids(
@@ -1337,6 +1400,17 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--work-dir", type=str, default=str(WORK_DIR))
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--allow-cpu", action="store_true", help="Cho phép chạy real mode trên CPU (chỉ để test local)")
+    parser.add_argument(
+        "--length-control",
+        action="store_true",
+        default=LENGTH_CONTROL,
+        help="Bật Soft Band Length Penalty (LC-PPO-ptx); mặc định False để bảo toàn baseline",
+    )
+    parser.add_argument("--lc-min-len", type=int, default=LC_MIN_LEN, help="Cận dưới dải độ dài hợp lệ L_min (mặc định 30)")
+    parser.add_argument("--lc-max-len", type=int, default=LC_MAX_LEN, help="Cận trên dải độ dài hợp lệ L_max (mặc định 90)")
+    parser.add_argument("--lc-short-coef", type=float, default=LC_SHORT_COEF, help="Hệ số phạt ngắn lambda_short (mặc định 0.015)")
+    parser.add_argument("--lc-long-coef", type=float, default=LC_LONG_COEF, help="Hệ số phạt dài lambda_long (mặc định 0.010)")
+    parser.add_argument("--lc-max-penalty", type=float, default=LC_MAX_PENALTY, help="Trần phạt tối đa P_max (mặc định 0.75)")
     args, _ = parser.parse_known_args()
     return args
 
@@ -1351,7 +1425,10 @@ def main() -> None:
 
     base_model = args.base_model
     ptx_coef = float(args.ptx_coef)
-    variant = resolve_variant_name(ptx_coef)
+    length_control = bool(args.length_control)
+    if int(args.lc_min_len) > int(args.lc_max_len):
+        raise ValueError(f"--lc-min-len ({args.lc_min_len}) không được lớn hơn --lc-max-len ({args.lc_max_len}).")
+    variant = resolve_variant_name(ptx_coef, length_control=length_control)
     work_dir = Path(args.work_dir)
     work_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
@@ -1371,7 +1448,12 @@ def main() -> None:
     print(f"INSTRUCTGPT MODULE 3 — {variant.upper()} TRAINING PIPELINE (PURE KAGGLE, PPO TỰ CÀI ĐẶT)")
     print("=" * 78)
     print(f"  Mode        : {'MOCK_MODE (Smoke Test)' if mock_mode else 'REAL_MODE (Kaggle Datasets)'}")
-    print(f"  Variant     : {variant} (PTX_COEF gamma = {ptx_coef})")
+    print(f"  Variant     : {variant} (PTX_COEF gamma = {ptx_coef}, length_control = {length_control})")
+    if length_control:
+        print(
+            f"  Length Ctrl : band=[{args.lc_min_len}, {args.lc_max_len}], "
+            f"short={args.lc_short_coef}, long={args.lc_long_coef}, max_penalty={args.lc_max_penalty}"
+        )
     print(f"  Base Model  : {base_model}")
     print(f"  Data Dir    : {data_dir}")
     print(f"  SFT Adapter : {sft_adapter_dir}")
@@ -1481,6 +1563,14 @@ def main() -> None:
             "variant": variant,
             "step": step,
             "ptx_coef": ptx_coef,
+            "length_control": length_control,
+            "lc_config": {
+                "min_len": int(args.lc_min_len),
+                "max_len": int(args.lc_max_len),
+                "short_coef": float(args.lc_short_coef),
+                "long_coef": float(args.lc_long_coef),
+                "max_penalty": float(args.lc_max_penalty),
+            } if length_control else None,
             "kl_ctl_value": float(kl_ctl.value),
             "reward_bias": reward_bias,
             "mock_mode": mock_mode,
@@ -1512,9 +1602,36 @@ def main() -> None:
         response_ids = generate_responses(policy, tokenizer, batch_qids, device)
         responses = [tokenizer.decode([t for t in r if t != eos_id], skip_special_tokens=True) for r in response_ids]
 
-        # --- Bước 2: Frozen RM Scoring (khớp 02_train_rm.ipynb) ---
+        # --- Bước 2: Frozen RM Scoring (khớp 02_train_rm.ipynb) + Soft Band Length Penalty (nếu bật) ---
         raw_scores = rm_scorer.score_floats(batch_prompts, responses)
-        scores = [s - reward_bias for s in raw_scores]
+        valid_lengths = [sum(1 for t in r if t != eos_id) for r in response_ids]
+        length_penalties = [
+            compute_soft_band_length_penalty(
+                length=l,
+                min_len=args.lc_min_len,
+                max_len=args.lc_max_len,
+                short_coef=args.lc_short_coef,
+                long_coef=args.lc_long_coef,
+                max_penalty=args.lc_max_penalty,
+            )
+            if length_control
+            else 0.0
+            for l in valid_lengths
+        ]
+        scores = [
+            apply_length_controlled_reward(
+                raw_reward=s,
+                length=l,
+                reward_bias=reward_bias,
+                enabled=length_control,
+                min_len=args.lc_min_len,
+                max_len=args.lc_max_len,
+                short_coef=args.lc_short_coef,
+                long_coef=args.lc_long_coef,
+                max_penalty=args.lc_max_penalty,
+            )
+            for s, l in zip(raw_scores, valid_lengths)
+        ]
 
         # --- Bước 3: PPO update (+ PTX khi gamma > 0) ---
         ptx_rng = np.random.default_rng(args.seed * 100003 + step_idx)
@@ -1543,7 +1660,10 @@ def main() -> None:
             "variant": variant,
             "ptx_coef": ptx_coef,
             "reward_mean": round(float(np.mean(raw_scores)), 4),           # điểm RM thô (cùng thang với Module 4)
-            "reward_norm_mean": round(float(np.mean(scores)), 4),          # sau khi trừ bias demonstration
+            "reward_norm_mean": round(float(np.mean(scores)), 4),          # sau khi trừ bias (và length penalty nếu bật)
+            "length_control": length_control,
+            "length_penalty_mean": round(float(np.mean(length_penalties)), 4),
+            "response_valid_len_mean": round(float(np.mean(valid_lengths)), 1),
             "kl": round(stats["kl"], 4),
             "kl_coef": round(float(kl_ctl.value), 5),
             "ppo_loss": round(stats["ppo_loss"], 4),
@@ -1560,9 +1680,10 @@ def main() -> None:
         with open(log_file, "a", encoding="utf-8") as f:
             f.write(json.dumps(step_record, ensure_ascii=False) + "\n")
 
+        lc_str = f" | lc_pen={step_record['length_penalty_mean']:.4f}" if length_control else ""
         print(
             f"[{variant} Step {step_idx:04d}/{max_steps:04d}] "
-            f"reward={step_record['reward_mean']:+.4f} (norm {step_record['reward_norm_mean']:+.4f}) | "
+            f"reward={step_record['reward_mean']:+.4f} (norm {step_record['reward_norm_mean']:+.4f}){lc_str} | "
             f"kl={stats['kl']:.4f} (beta={kl_ctl.value:.4f}) | ppo_loss={stats['ppo_loss']:.4f} | "
             f"ptx_loss={stats['ptx_loss']:.4f} | len={stats['response_len_mean']:.0f} | "
             f"time={step_sec:.1f}s | peak_vram={vram_gib:.2f} GiB"

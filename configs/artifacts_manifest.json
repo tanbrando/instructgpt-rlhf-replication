@@ -44,27 +44,47 @@
   },
   "extended_checkpoints_planned": {
     "ppo_ptx_g001": {
-      "slug": "TBD",
+      "slug": "quctrnhu/rlhf-instructgpt-gamma-sweep",
+      "url": "https://www.kaggle.com/datasets/quctrnhu/rlhf-instructgpt-gamma-sweep",
+      "kaggle_mount": "/kaggle/input/datasets/quctrnhu/rlhf-instructgpt-gamma-sweep/ppo_ptx_g001",
       "owner": "Trần Hữu Quốc",
       "ptx_coef": 0.01,
-      "status": "planned"
+      "notebook": "notebooks/extended/03c_gamma_sweep.ipynb",
+      "output_dir_name": "ppo_ptx_g001",
+      "training_log_name": "ppo_ptx_g001_training_log.jsonl",
+      "status": "completed"
     },
     "ppo_ptx_g020": {
-      "slug": "TBD",
+      "slug": "quctrnhu/rlhf-instructgpt-gamma-sweep",
+      "url": "https://www.kaggle.com/datasets/quctrnhu/rlhf-instructgpt-gamma-sweep",
+      "kaggle_mount": "/kaggle/input/datasets/quctrnhu/rlhf-instructgpt-gamma-sweep/ppo_ptx_g020",
       "owner": "Trần Hữu Quốc",
       "ptx_coef": 0.2,
-      "status": "planned"
+      "notebook": "notebooks/extended/03c_gamma_sweep.ipynb",
+      "output_dir_name": "ppo_ptx_g020",
+      "training_log_name": "ppo_ptx_g020_training_log.jsonl",
+      "status": "completed"
     },
     "ppo_ptx_g050": {
-      "slug": "TBD",
+      "slug": "quctrnhu/rlhf-instructgpt-gamma-sweep",
+      "url": "https://www.kaggle.com/datasets/quctrnhu/rlhf-instructgpt-gamma-sweep",
+      "kaggle_mount": "/kaggle/input/datasets/quctrnhu/rlhf-instructgpt-gamma-sweep/ppo_ptx_g050",
       "owner": "Trần Hữu Quốc",
       "ptx_coef": 0.5,
-      "status": "planned"
+      "notebook": "notebooks/extended/03c_gamma_sweep.ipynb",
+      "output_dir_name": "ppo_ptx_g050",
+      "training_log_name": "ppo_ptx_g050_training_log.jsonl",
+      "status": "completed"
     },
     "lc_ppo_ptx": {
-      "slug": "TBD",
+      "slug": "rnvnnht/run-lc-ppo-ptx",
+      "url": "https://www.kaggle.com/datasets/rnvnnht/run-lc-ppo-ptx",
+      "kaggle_mount": "/kaggle/input/datasets/rnvnnht/run-lc-ppo-ptx/run_lc_ppo_ptx/lc_ppo_ptx_final",
+      "notebook_url": "https://www.kaggle.com/code/rnvnnht/rlhf-instructgpt-lc-ppo-ptx",
       "owner": "Trần Văn Nhật",
       "ptx_coef": 0.05,
+      "steps": 250,
+      "finished": true,
       "length_control": {
         "type": "soft_band_penalty",
         "min_len": 30,
@@ -73,7 +93,62 @@
         "long_coef": 0.01,
         "max_penalty": 0.75
       },
-      "status": "planned"
+      "summary_last_50_steps": {
+        "mean_valid_response_len": 53.63,
+        "mean_rm_raw_reward": -2.8801,
+        "mean_lc_norm_reward": -0.3062,
+        "mean_length_penalty": 0.1356,
+        "mean_kl": 7.3146,
+        "mean_ptx_loss": 0.1403
+      },
+      "status": "completed"
+    },
+    "rm_v2_debiased": {
+      "slug": "tanbrando/rlhf-instructgpt-rs-rm-v2",
+      "url": "https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-rm-v2",
+      "kaggle_mount": "/kaggle/input/datasets/tanbrando/rlhf-instructgpt-rs-rm-v2/oasst1_pythia_rm_v2",
+      "notebook_url": "https://www.kaggle.com/code/tanbrando/rlhf-instructgpt-rm-v2",
+      "owner": "Nguyễn Minh Tấn",
+      "notebook": "notebooks/extended/02b_train_rm_v2_debiased.ipynb",
+      "output_dir_name": "oasst1_pythia_rm_v2",
+      "debiasing": {
+        "type": "synthetic_repetition_negatives",
+        "neg_prob": 0.25,
+        "modes": ["sentence_loop", "marker_loop"],
+        "repeat_choices": [2, 3, 4],
+        "split_scope": "train_only",
+        "test_prompt_accuracy": 0.6693,
+        "test_pair_accuracy": 0.6614
+      },
+      "status": "completed"
+    },
+    "ppo_ptx_rm_v2": {
+      "slug": "tanbrando/rlhf-instructgpt-rs-ppo-ptx-w-rmv2",
+      "url": "https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-ppo-ptx-w-rmv2",
+      "kaggle_mount": "/kaggle/input/datasets/tanbrando/rlhf-instructgpt-rs-ppo-ptx-w-rmv2/run_ppo_ptx_rm_v2/ppo_ptx_final",
+      "notebook_url": "https://www.kaggle.com/code/tanbrando/rlhf-instructgpt-ppo-ptx-w-rmv2",
+      "owner": "Nguyễn Minh Tấn",
+      "ptx_coef": 0.05,
+      "steps": 250,
+      "reward_model": "rm_v2_debiased",
+      "notebook": "notebooks/extended/03d_train_ppo_ptx_rm_v2.ipynb",
+      "output_dir_name": "run_ppo_ptx_rm_v2/ppo_ptx_final",
+      "status": "completed"
+    },
+    "eval_unified_w_rmv2": {
+      "slug": "tanbrando/rlhf-instructgpt-rs-eval-unified-w-rmv2",
+      "url": "https://www.kaggle.com/datasets/tanbrando/rlhf-instructgpt-rs-eval-unified-w-rmv2",
+      "kaggle_mount": "/kaggle/input/datasets/tanbrando/rlhf-instructgpt-rs-eval-unified-w-rmv2/cross_rm2_outputs",
+      "notebook_url": "https://www.kaggle.com/code/tanbrando/rlhf-instructgpt-eval-unified-w-rmv2",
+      "owner": "Nguyễn Minh Tấn",
+      "notebook": "notebooks/extended/04d_cross_rm2_eval.ipynb",
+      "artifacts": [
+        "results/benchmark_cross_rm2_300.csv",
+        "results/cross_rm2_summary.json",
+        "results/cross_rm2_report.md",
+        "results/figures/fig8_cross_rm1_vs_rm2.png"
+      ],
+      "status": "completed"
     }
   }
 }
