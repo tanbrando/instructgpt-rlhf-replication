@@ -150,10 +150,12 @@ export interface MetricsOverview {
   win_tie_lose: Record<string, Record<string, number>>;
   gamma_sweep_points: GammaSweepPoint[];
   lc_ppo_ptx_point: GammaSweepPoint | null;
+  ppo_ptx_rm_v2_point?: GammaSweepPoint | null;
   figures: FigureItem[];
   truthfulqa: OptionalEvalStatus;
   llm_judge: OptionalEvalStatus;
   human_eval: OptionalEvalStatus;
+  cross_rm2?: OptionalEvalStatus | null;
 }
 
 export interface HealthResponse {

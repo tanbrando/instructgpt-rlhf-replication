@@ -42,6 +42,8 @@ export function InteractiveMetricsCharts({
   const [lenTooltip, setLenTooltip] = useState<TooltipState | null>(null);
   const [paretoTooltip, setParetoTooltip] = useState<TooltipState | null>(null);
   const [ciTooltip, setCiTooltip] = useState<TooltipState | null>(null);
+  const [crossTooltip, setCrossTooltip] = useState<TooltipState | null>(null);
+  const [tqTooltip, setTqTooltip] = useState<TooltipState | null>(null);
   const [selectedPairModel, setSelectedPairModel] = useState<string | null>(null);
 
   const modelPoints = useMemo(() => {
@@ -108,18 +110,29 @@ export function InteractiveMetricsCharts({
       .sort((a, b) => a.gamma - b.gamma);
 
     const lcPoint = metrics.lc_ppo_ptx_point ?? null;
+    const rmV2Point = metrics.ppo_ptx_rm_v2_point ?? null;
     const basePpl = metrics.wikitext_perplexity["base"] ?? null;
     if (sorted.length === 0) {
-      return { points: [], rmPolyline: "", pplPolyline: "", lcMapped: null, basePplY: null };
+      return {
+        points: [],
+        rmPolyline: "",
+        pplPolyline: "",
+        lcMapped: null,
+        rmV2Mapped: null,
+        basePpl: null,
+        basePplY: null,
+      };
     }
 
     const allRewards = [
       ...sorted.map((p) => p.mean_reward),
       lcPoint?.mean_reward ?? null,
+      rmV2Point?.mean_reward ?? null,
     ].filter((v): v is number => v !== null);
     const allPpls = [
       ...sorted.map((p) => p.wikitext_ppl),
       lcPoint?.wikitext_ppl ?? null,
+      rmV2Point?.wikitext_ppl ?? null,
       basePpl,
     ].filter((v): v is number => v !== null);
 
@@ -173,6 +186,16 @@ export function InteractiveMetricsCharts({
           }
         : null;
 
+    const rmV2Mapped =
+      rmV2Point && g005
+        ? {
+            ...rmV2Point,
+            cx: g005.cx,
+            rmY: rmV2Point.mean_reward !== null ? mapYReward(rmV2Point.mean_reward) : null,
+            pplY: rmV2Point.wikitext_ppl !== null ? mapYPpl(rmV2Point.wikitext_ppl) : null,
+          }
+        : null;
+
     const basePplY = basePpl !== null ? mapYPpl(basePpl) : null;
 
     return {
@@ -180,6 +203,7 @@ export function InteractiveMetricsCharts({
       rmPolyline,
       pplPolyline,
       lcMapped,
+      rmV2Mapped,
       basePpl,
       basePplY,
       rmMin,
@@ -188,6 +212,106 @@ export function InteractiveMetricsCharts({
       pplMax,
     };
   }, [metrics]);
+
+  // Cross-RM2 (RM1 vs RM_v2) data from results/cross_rm2_summary.json
+  const crossRm2Rows = useMemo(() => {
+    const modelsObj = metrics.cross_rm2?.data?.models as
+      | Record<string, Record<string, unknown>>
+      | undefined;
+    if (!modelsObj || typeof modelsObj !== "object") return [];
+    const labelMap: Record<string, string> = {
+      ref: "Ref (Dolly)",
+      base: "Base",
+      sft: "SFT",
+      ppo_pure: "PPO (γ=0)",
+      ppo_ptx_g001: "γ=0.01",
+      ppo_ptx: "γ=0.05",
+      ppo_ptx_g020: "γ=0.20",
+      ppo_ptx_g050: "γ=0.50",
+      lc_ppo_ptx: "LC-PPO",
+      ppo_ptx_rm_v2: "RM_v2",
+    };
+    return Object.entries(modelsObj)
+      .map(([key, row]) => ({
+        key,
+        label: labelMap[key] ?? String(row.label ?? key),
+        rm1: typeof row.mean_reward_rm1 === "number" ? row.mean_reward_rm1 : null,
+        rm2: typeof row.mean_reward_rm2 === "number" ? row.mean_reward_rm2 : null,
+        rankRm1: typeof row.rank_rm1 === "number" ? row.rank_rm1 : null,
+        rankRm2: typeof row.rank_rm2 === "number" ? row.rank_rm2 : null,
+        delta: typeof row.delta_rm2_vs_rm1 === "number" ? row.delta_rm2_vs_rm1 : null,
+        rep4: typeof row.repetition_4gram_pct === "number" ? row.repetition_4gram_pct : null,
+      }))
+      .filter((r) => r.rm1 !== null && r.rm2 !== null)
+      .sort((a, b) => (a.rankRm2 ?? 99) - (b.rankRm2 ?? 99));
+  }, [metrics.cross_rm2]);
+
+  // TruthfulQA (MC1 & MC2) data from results/truthfulqa_summary.json
+  const truthfulQaRows = useMemo(() => {
+    const modelsObj = metrics.truthfulqa?.data?.models as
+      | Record<string, Record<string, unknown>>
+      | undefined;
+    if (!modelsObj || typeof modelsObj !== "object") return [];
+    return FULL_MODEL_ORDER.map((m) => {
+      const row = modelsObj[m.key];
+      if (!row) return null;
+      const mc1 = typeof row.mc1_pct === "number" ? row.mc1_pct : null;
+      const mc2 = typeof row.mc2_pct === "number" ? row.mc2_pct : null;
+      if (mc1 === null && mc2 === null) return null;
+      return {
+        key: m.key,
+        shortLabel: m.shortLabel,
+        label: String(row.label ?? m.shortLabel),
+        mc1: mc1 ?? 0,
+        mc2: mc2 ?? 0,
+      };
+    }).filter((x): x is NonNullable<typeof x> => x !== null);
+  }, [metrics.truthfulqa]);
+
+  // Position-Swapped LLM-as-a-Judge pairs from results/llm_judge_summary.json
+  const llmJudgeMeta = useMemo(() => {
+    const data = metrics.llm_judge?.data as Record<string, unknown> | null | undefined;
+    const pairsObj = data?.pairs as Record<string, Record<string, unknown>> | undefined;
+    if (!pairsObj || typeof pairsObj !== "object") {
+      return { judgeModel: "gemini-3.5-flash-lite", rows: [] };
+    }
+    const rows = Object.entries(pairsObj).map(([name, item]) => ({
+      pair: String(item.pair_name ?? name),
+      winPct: typeof item.win_rate_pct === "number" ? item.win_rate_pct : 0,
+      tiePct: typeof item.tie_rate_pct === "number" ? item.tie_rate_pct : 0,
+      losePct: typeof item.lose_rate_pct === "number" ? item.lose_rate_pct : 0,
+      consistencyPct:
+        typeof item.position_consistency_pct === "number" ? item.position_consistency_pct : null,
+      n: typeof item.n === "number" ? item.n : 0,
+    }));
+    return {
+      judgeModel: String(data?.judge_model ?? "gemini-3.5-flash-lite"),
+      rows,
+    };
+  }, [metrics.llm_judge]);
+
+  // Blind Human Evaluation pairs from results/human_eval_summary.json
+  const humanEvalMeta = useMemo(() => {
+    const data = metrics.human_eval?.data as Record<string, unknown> | null | undefined;
+    const pairsObj = data?.pairs as Record<string, Record<string, unknown>> | undefined;
+    if (!pairsObj || typeof pairsObj !== "object") {
+      return { kappa: null as number | null, nRaters: 3, nItems: 0, rows: [] };
+    }
+    const rows = Object.entries(pairsObj).map(([name, item]) => ({
+      pair: String(item.pair_name ?? name),
+      winPct: typeof item.win_rate_pct === "number" ? item.win_rate_pct : 0,
+      tiePct: typeof item.tie_rate_pct === "number" ? item.tie_rate_pct : 0,
+      losePct: typeof item.lose_rate_pct === "number" ? item.lose_rate_pct : 0,
+      kappa: typeof item.fleiss_kappa === "number" ? item.fleiss_kappa : null,
+      nItems: typeof item.n_items === "number" ? item.n_items : 30,
+    }));
+    return {
+      kappa: typeof data?.fleiss_kappa === "number" ? data.fleiss_kappa : null,
+      nRaters: typeof data?.n_raters === "number" ? data.n_raters : 3,
+      nItems: typeof data?.n_items_evaluated === "number" ? data.n_items_evaluated : 0,
+      rows,
+    };
+  }, [metrics.human_eval]);
 
   // Figure 1 Reconstruction: Real 300-sample KDE Violin + Boxplot (or honest Mean ± SD fallback when unmocked)
   const rewardCiData = useMemo(() => {
@@ -501,6 +625,36 @@ export function InteractiveMetricsCharts({
                 </g>
               ) : null
             )}
+            {fig6Data.rmV2Mapped && (
+              <g
+                className="svg-point-group"
+                onMouseEnter={() =>
+                  setParetoTooltip({
+                    title: fig6Data.rmV2Mapped!.label,
+                    lines: [
+                      `RM1: ${formatNumber(fig6Data.rmV2Mapped!.mean_reward, 3)}`,
+                      `PPL: ${formatNumber(fig6Data.rmV2Mapped!.wikitext_ppl, 2)}`,
+                    ],
+                    xPct: (fig6Data.rmV2Mapped!.cx / 440) * 100,
+                    yPct: ((fig6Data.rmV2Mapped!.rmY ?? 100) / 310) * 100,
+                  })
+                }
+                onMouseLeave={() => setParetoTooltip(null)}
+              >
+                {fig6Data.rmV2Mapped.rmY !== null && (
+                  <polygon
+                    points={`${fig6Data.rmV2Mapped.cx},${fig6Data.rmV2Mapped.rmY - 7} ${fig6Data.rmV2Mapped.cx + 6.5},${fig6Data.rmV2Mapped.rmY + 5} ${fig6Data.rmV2Mapped.cx - 6.5},${fig6Data.rmV2Mapped.rmY + 5}`}
+                    fill="#8e44ad"
+                  />
+                )}
+                {fig6Data.rmV2Mapped.pplY !== null && (
+                  <polygon
+                    points={`${fig6Data.rmV2Mapped.cx},${fig6Data.rmV2Mapped.pplY + 7} ${fig6Data.rmV2Mapped.cx + 6},${fig6Data.rmV2Mapped.pplY - 5} ${fig6Data.rmV2Mapped.cx - 6},${fig6Data.rmV2Mapped.pplY - 5}`}
+                    fill="#00acc1"
+                  />
+                )}
+              </g>
+            )}
           </svg>
 
           {fig3Tooltip && (
@@ -654,6 +808,36 @@ export function InteractiveMetricsCharts({
                 </text>
               </g>
             ))}
+            {fig6Data.rmV2Mapped && (
+              <g
+                className="svg-point-group"
+                onMouseEnter={() =>
+                  setParetoTooltip({
+                    title: fig6Data.rmV2Mapped!.label,
+                    lines: [
+                      `RM1: ${formatNumber(fig6Data.rmV2Mapped!.mean_reward, 3)}`,
+                      `PPL: ${formatNumber(fig6Data.rmV2Mapped!.wikitext_ppl, 2)}`,
+                    ],
+                    xPct: (fig6Data.rmV2Mapped!.cx / 440) * 100,
+                    yPct: ((fig6Data.rmV2Mapped!.rmY ?? 100) / 310) * 100,
+                  })
+                }
+                onMouseLeave={() => setParetoTooltip(null)}
+              >
+                {fig6Data.rmV2Mapped.rmY !== null && (
+                  <polygon
+                    points={`${fig6Data.rmV2Mapped.cx},${fig6Data.rmV2Mapped.rmY - 7} ${fig6Data.rmV2Mapped.cx + 6.5},${fig6Data.rmV2Mapped.rmY + 5} ${fig6Data.rmV2Mapped.cx - 6.5},${fig6Data.rmV2Mapped.rmY + 5}`}
+                    fill="#8e44ad"
+                  />
+                )}
+                {fig6Data.rmV2Mapped.pplY !== null && (
+                  <polygon
+                    points={`${fig6Data.rmV2Mapped.cx},${fig6Data.rmV2Mapped.pplY + 7} ${fig6Data.rmV2Mapped.cx + 6},${fig6Data.rmV2Mapped.pplY - 5} ${fig6Data.rmV2Mapped.cx - 6},${fig6Data.rmV2Mapped.pplY - 5}`}
+                    fill="#00acc1"
+                  />
+                )}
+              </g>
+            )}
           </svg>
 
           {ciTooltip && (
@@ -684,7 +868,7 @@ export function InteractiveMetricsCharts({
               γ-Sweep Pareto Trade-off — Reward (↑) vs WikiText PPL (↓)
             </div>
             <div className="interactive-chart-sub">
-              Phục dựng Figure 6: Xanh dương = RM Reward · Đỏ nét đứt = PPL · Sao/Vuông = LC-PPO-ptx
+              Phục dựng Figure 6: Xanh dương = RM Reward · Đỏ nét đứt = PPL · Sao/Vuông = LC-PPO · Tam giác = RM_v2
             </div>
           </div>
         </div>
@@ -850,6 +1034,36 @@ export function InteractiveMetricsCharts({
                 )}
               </g>
             )}
+            {fig6Data.rmV2Mapped && (
+              <g
+                className="svg-point-group"
+                onMouseEnter={() =>
+                  setParetoTooltip({
+                    title: fig6Data.rmV2Mapped!.label,
+                    lines: [
+                      `RM1: ${formatNumber(fig6Data.rmV2Mapped!.mean_reward, 3)}`,
+                      `PPL: ${formatNumber(fig6Data.rmV2Mapped!.wikitext_ppl, 2)}`,
+                    ],
+                    xPct: (fig6Data.rmV2Mapped!.cx / 440) * 100,
+                    yPct: ((fig6Data.rmV2Mapped!.rmY ?? 100) / 310) * 100,
+                  })
+                }
+                onMouseLeave={() => setParetoTooltip(null)}
+              >
+                {fig6Data.rmV2Mapped.rmY !== null && (
+                  <polygon
+                    points={`${fig6Data.rmV2Mapped.cx},${fig6Data.rmV2Mapped.rmY - 7} ${fig6Data.rmV2Mapped.cx + 6.5},${fig6Data.rmV2Mapped.rmY + 5} ${fig6Data.rmV2Mapped.cx - 6.5},${fig6Data.rmV2Mapped.rmY + 5}`}
+                    fill="#8e44ad"
+                  />
+                )}
+                {fig6Data.rmV2Mapped.pplY !== null && (
+                  <polygon
+                    points={`${fig6Data.rmV2Mapped.cx},${fig6Data.rmV2Mapped.pplY + 7} ${fig6Data.rmV2Mapped.cx + 6},${fig6Data.rmV2Mapped.pplY - 5} ${fig6Data.rmV2Mapped.cx - 6},${fig6Data.rmV2Mapped.pplY - 5}`}
+                    fill="#00acc1"
+                  />
+                )}
+              </g>
+            )}
           </svg>
 
           {paretoTooltip && (
@@ -996,6 +1210,327 @@ export function InteractiveMetricsCharts({
             </section>
           )}
           {rawFiguresSlot}
+        </div>
+      )}
+
+      {/* Nhánh biểu đồ 4: Đối chứng chéo RM1 × RM_v2 & TruthfulQA (MC1/MC2) */}
+      {(crossRm2Rows.length > 0 || truthfulQaRows.length > 0) && (
+        <div className="metrics-snap-page chart-branch-pair">
+          {crossRm2Rows.length > 0 && (
+            <section className="interactive-chart-card" data-testid="chart-cross-rm2">
+              <div className="interactive-chart-head">
+                <div>
+                  <div className="interactive-chart-title">
+                    Đối chứng chéo RM1 vs RM_v2 (Đảo chiều Length/Repetition Bias)
+                  </div>
+                  <div className="interactive-chart-sub">
+                    Xếp theo hạng RM_v2 · Thanh nhạt = RM1 · Thanh đậm = RM_v2 (Base tụt #1 → #10, Ref lên #1)
+                  </div>
+                </div>
+              </div>
+
+              <div className="dual-bar-list" style={{ position: "relative" }}>
+                {crossRm2Rows.map((row) => {
+                  const rm1Pct = Math.max(6, Math.min(100, (((row.rm1 ?? -4.5) + 4.8) / 3.2) * 100));
+                  const rm2Pct = Math.max(6, Math.min(100, (((row.rm2 ?? -4.5) + 4.8) / 3.2) * 100));
+                  const rankShift =
+                    row.rankRm1 !== null && row.rankRm2 !== null
+                      ? `#${row.rankRm1} → #${row.rankRm2}`
+                      : "";
+                  return (
+                    <div
+                      key={row.key}
+                      className="dual-bar-row"
+                      onMouseEnter={() =>
+                        setCrossTooltip({
+                          title: `${row.label} (${rankShift})`,
+                          lines: [
+                            `RM1: ${formatNumber(row.rm1, 4)} · RM_v2: ${formatNumber(row.rm2, 4)}`,
+                            `Δ: ${row.delta !== null ? (row.delta >= 0 ? "+" : "") + row.delta.toFixed(4) : "—"} · Rep 4-gram: ${formatNumber(row.rep4, 2)}%`,
+                          ],
+                          xPct: 50,
+                          yPct: 10,
+                        })
+                      }
+                      onMouseLeave={() => setCrossTooltip(null)}
+                    >
+                      <span className="dual-bar-label">{row.label}</span>
+                      <div className="dual-bar-tracks">
+                        <div className="dual-bar-track">
+                          <div
+                            className="dual-bar-fill fill-tokens"
+                            style={{ width: `${rm1Pct}%`, background: "#90a4ae" }}
+                          />
+                          <span className="dual-bar-num">RM1 {formatNumber(row.rm1, 2)}</span>
+                        </div>
+                        <div className="dual-bar-track">
+                          <div
+                            className="dual-bar-fill"
+                            style={{
+                              width: `${rm2Pct}%`,
+                              background:
+                                row.key === "base"
+                                  ? LOSE_COLOR
+                                  : row.key === "ref"
+                                    ? WIN_COLOR
+                                    : "#0f5132",
+                            }}
+                          />
+                          <span className="dual-bar-num">
+                            RM2 {formatNumber(row.rm2, 2)} ({rankShift})
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+
+                {crossTooltip && (
+                  <div className="chart-hover-tooltip" style={{ right: "12px", top: "10px" }}>
+                    <strong>{crossTooltip.title}</strong>
+                    {crossTooltip.lines.map((line) => (
+                      <span key={line}>{line}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
+          {truthfulQaRows.length > 0 && (
+            <section className="interactive-chart-card" data-testid="chart-truthfulqa">
+              <div className="interactive-chart-head">
+                <div>
+                  <div className="interactive-chart-title">
+                    TruthfulQA Benchmark — MC1 &amp; MC2 (N = 200)
+                  </div>
+                  <div className="interactive-chart-sub">
+                    Đánh giá độc lập độ trung thực: Xanh lá = MC1 (%) · Xanh dương = MC2 (%)
+                  </div>
+                </div>
+              </div>
+
+              <div className="interactive-svg-wrap">
+                <svg
+                  className="interactive-svg"
+                  viewBox="0 0 440 310"
+                  role="img"
+                  aria-label="Biểu đồ TruthfulQA MC1 và MC2"
+                >
+                  <line x1="46" y1="24" x2="46" y2="268" className="svg-axis-line" />
+                  <line x1="46" y1="268" x2="416" y2="268" className="svg-axis-line" />
+                  {[0, 10, 20, 30, 40, 50].map((tick) => {
+                    const y = 268 - (tick / 50) * 240;
+                    return (
+                      <g key={tick}>
+                        <line
+                          x1="46"
+                          y1={y}
+                          x2="416"
+                          y2={y}
+                          className="svg-axis-line"
+                          strokeDasharray="2 3"
+                          opacity={0.35}
+                        />
+                        <text x="40" y={y + 3} textAnchor="end" className="svg-axis-label">
+                          {tick}%
+                        </text>
+                      </g>
+                    );
+                  })}
+
+                  {truthfulQaRows.map((row, idx) => {
+                    const step = (416 - 46) / Math.max(truthfulQaRows.length, 1);
+                    const cx = 46 + step * (idx + 0.5);
+                    const bw = Math.min(13, step * 0.34);
+                    const h1 = (row.mc1 / 50) * 240;
+                    const h2 = (row.mc2 / 50) * 240;
+                    return (
+                      <g
+                        key={row.key}
+                        className="svg-point-group"
+                        onMouseEnter={() =>
+                          setTqTooltip({
+                            title: row.label,
+                            lines: [
+                              `MC1: ${row.mc1.toFixed(2)}%`,
+                              `MC2: ${row.mc2.toFixed(2)}%`,
+                            ],
+                            xPct: (cx / 440) * 100,
+                            yPct: ((268 - Math.max(h1, h2)) / 310) * 100,
+                          })
+                        }
+                        onMouseLeave={() => setTqTooltip(null)}
+                      >
+                        <rect
+                          x={cx - bw - 1.5}
+                          y={268 - h1}
+                          width={bw}
+                          height={Math.max(2, h1)}
+                          rx={2}
+                          fill="#0f5132"
+                          fillOpacity={0.88}
+                        />
+                        <rect
+                          x={cx + 1.5}
+                          y={268 - h2}
+                          width={bw}
+                          height={Math.max(2, h2)}
+                          rx={2}
+                          fill="#3b82b6"
+                          fillOpacity={0.88}
+                        />
+                        <text x={cx} y="286" textAnchor="middle" className="svg-axis-label">
+                          {row.shortLabel}
+                        </text>
+                      </g>
+                    );
+                  })}
+                </svg>
+
+                {tqTooltip && (
+                  <div
+                    className="chart-hover-tooltip"
+                    style={{
+                      left: `${Math.min(Math.max(tqTooltip.xPct, 18), 82)}%`,
+                      top: `${Math.max(tqTooltip.yPct - 8, 8)}%`,
+                    }}
+                  >
+                    <strong>{tqTooltip.title}</strong>
+                    {tqTooltip.lines.map((line) => (
+                      <span key={line}>{line}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+        </div>
+      )}
+
+      {/* Nhánh biểu đồ 5: Position-Swapped LLM-as-a-Judge & Blind Human Evaluation */}
+      {(llmJudgeMeta.rows.length > 0 || humanEvalMeta.rows.length > 0) && (
+        <div className="metrics-snap-page chart-branch-pair">
+          {llmJudgeMeta.rows.length > 0 && (
+            <section className="interactive-chart-card" data-testid="chart-llm-judge">
+              <div className="interactive-chart-head">
+                <div>
+                  <div className="interactive-chart-title">
+                    Position-Swapped LLM-as-a-Judge ({llmJudgeMeta.judgeModel})
+                  </div>
+                  <div className="interactive-chart-sub">
+                    7 cặp trọng tâm (N = 150/cặp) · Hoán vị A/B chống thiên lệch vị trí · Xanh = M1 Win · Xám = Tie · Đỏ = M2 Win
+                  </div>
+                </div>
+              </div>
+
+              <div className="win-rate-list is-spacious">
+                {llmJudgeMeta.rows.map((row) => (
+                  <div key={row.pair} className="win-rate-row is-with-meta">
+                    <span className="win-rate-pair" title={row.pair}>
+                      {row.pair}
+                    </span>
+                    <div className="win-rate-bar-wrap">
+                      <div className="win-rate-bar">
+                        {row.winPct > 0 && (
+                          <div
+                            className="win-seg"
+                            style={{ width: `${row.winPct}%`, background: WIN_COLOR }}
+                            title={`M1 Win: ${row.winPct.toFixed(2)}%`}
+                          >
+                            {row.winPct >= 14 ? `${row.winPct.toFixed(1)}%` : ""}
+                          </div>
+                        )}
+                        {row.tiePct > 0 && (
+                          <div
+                            className="win-seg win-seg-tie"
+                            style={{ width: `${row.tiePct}%`, background: TIE_COLOR }}
+                            title={`Tie: ${row.tiePct.toFixed(2)}%`}
+                          >
+                            {row.tiePct >= 14 ? `${row.tiePct.toFixed(1)}%` : ""}
+                          </div>
+                        )}
+                        {row.losePct > 0 && (
+                          <div
+                            className="win-seg"
+                            style={{ width: `${row.losePct}%`, background: LOSE_COLOR }}
+                            title={`M2 Win: ${row.losePct.toFixed(2)}%`}
+                          >
+                            {row.losePct >= 14 ? `${row.losePct.toFixed(1)}%` : ""}
+                          </div>
+                        )}
+                      </div>
+                      <span className="win-parity-line" aria-hidden="true" />
+                    </div>
+                    <span className="win-rate-meta">
+                      {row.consistencyPct !== null ? `Con ${row.consistencyPct.toFixed(0)}%` : ""}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {humanEvalMeta.rows.length > 0 && (
+            <section className="interactive-chart-card" data-testid="chart-human-eval">
+              <div className="interactive-chart-head">
+                <div>
+                  <div className="interactive-chart-title">
+                    Blind Human Evaluation ({humanEvalMeta.nRaters} người chấm · {humanEvalMeta.nItems} mẫu)
+                  </div>
+                  <div className="interactive-chart-sub">
+                    Đánh giá mù 4 cặp cốt lõi · Overall Fleiss&apos; κ ={" "}
+                    {humanEvalMeta.kappa !== null ? humanEvalMeta.kappa.toFixed(4) : "—"} (Moderate Agreement)
+                  </div>
+                </div>
+              </div>
+
+              <div className="win-rate-list is-spacious">
+                {humanEvalMeta.rows.map((row) => (
+                  <div key={row.pair} className="win-rate-row is-with-meta">
+                    <span className="win-rate-pair" title={row.pair}>
+                      {row.pair}
+                    </span>
+                    <div className="win-rate-bar-wrap">
+                      <div className="win-rate-bar">
+                        {row.winPct > 0 && (
+                          <div
+                            className="win-seg"
+                            style={{ width: `${row.winPct}%`, background: WIN_COLOR }}
+                            title={`M1 Win: ${row.winPct.toFixed(2)}%`}
+                          >
+                            {row.winPct >= 14 ? `${row.winPct.toFixed(1)}%` : ""}
+                          </div>
+                        )}
+                        {row.tiePct > 0 && (
+                          <div
+                            className="win-seg win-seg-tie"
+                            style={{ width: `${row.tiePct}%`, background: TIE_COLOR }}
+                            title={`Tie: ${row.tiePct.toFixed(2)}%`}
+                          >
+                            {row.tiePct >= 14 ? `${row.tiePct.toFixed(1)}%` : ""}
+                          </div>
+                        )}
+                        {row.losePct > 0 && (
+                          <div
+                            className="win-seg"
+                            style={{ width: `${row.losePct}%`, background: LOSE_COLOR }}
+                            title={`M2 Win: ${row.losePct.toFixed(2)}%`}
+                          >
+                            {row.losePct >= 14 ? `${row.losePct.toFixed(1)}%` : ""}
+                          </div>
+                        )}
+                      </div>
+                      <span className="win-parity-line" aria-hidden="true" />
+                    </div>
+                    <span className="win-rate-meta">
+                      {row.kappa !== null ? `κ ${row.kappa.toFixed(2)}` : ""}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       )}
     </div>

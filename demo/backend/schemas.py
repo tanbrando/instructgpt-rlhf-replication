@@ -158,10 +158,12 @@ class MetricsOverviewResponse(BaseModel):
     win_tie_lose: Dict[str, Any] = Field(default_factory=dict)
     gamma_sweep_points: List[GammaSweepPoint] = Field(default_factory=list)
     lc_ppo_ptx_point: Optional[GammaSweepPoint] = None
+    ppo_ptx_rm_v2_point: Optional[GammaSweepPoint] = None
     figures: List[FigureItem] = Field(default_factory=list)
     truthfulqa: OptionalEvalStatus
     llm_judge: OptionalEvalStatus
     human_eval: OptionalEvalStatus
+    cross_rm2: Optional[OptionalEvalStatus] = None
 
 
 class HealthResponse(BaseModel):

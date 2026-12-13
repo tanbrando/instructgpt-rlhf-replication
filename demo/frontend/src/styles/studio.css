@@ -1907,6 +1907,20 @@ code {
   gap: 10px;
 }
 
+.win-rate-row.is-with-meta {
+  grid-template-columns: 192px minmax(0, 1fr) 68px;
+}
+
+.win-rate-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--moss-ink-secondary);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 .win-rate-pair {
   font-size: 0.88rem;
   font-weight: 600;

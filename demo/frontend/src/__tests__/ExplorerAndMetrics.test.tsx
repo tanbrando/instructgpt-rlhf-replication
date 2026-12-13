@@ -202,4 +202,109 @@ describe("BenchmarkExplorer & MetricsDashboard", () => {
     await user.click(screen.getByRole("button", { name: "Đóng" }));
     expect(screen.queryByRole("dialog", { name: /Phóng to biểu đồ/i })).not.toBeInTheDocument();
   });
+
+  it("renders extended interactive charts for Cross-RM2, TruthfulQA, LLM-as-a-Judge, and Blind Human Eval when available", async () => {
+    const extendedMetrics: MetricsOverview = {
+      ...MOCK_METRICS,
+      ppo_ptx_rm_v2_point: {
+        gamma: 0.05,
+        model_key: "ppo_ptx_rm_v2",
+        label: "PPO-ptx (RM_v2)",
+        mean_reward: -2.3282,
+        std_reward: 0.5594,
+        wikitext_ppl: 15.9457,
+        delta_ppl_vs_base: -0.0211,
+        tax_recovery_pct_vs_ppo_pure: 100.99,
+        win_rate_vs_sft_pct: 71.67,
+        win_rate_vs_base_pct: 46.33,
+        mean_token_length: 84.1,
+      },
+      cross_rm2: {
+        available: true,
+        source_file: "results/cross_rm2_summary.json",
+        note: "Đã nạp",
+        data: {
+          models: {
+            ref: {
+              label: "Reference (Dolly-15k)",
+              mean_reward_rm1: -2.6392,
+              mean_reward_rm2: -2.0636,
+              rank_rm1: 6,
+              rank_rm2: 1,
+              delta_rm2_vs_rm1: 0.5756,
+              repetition_4gram_pct: 0.4,
+            },
+            base: {
+              label: "Base (Pythia-1.4B)",
+              mean_reward_rm1: -2.2915,
+              mean_reward_rm2: -4.2038,
+              rank_rm1: 1,
+              rank_rm2: 10,
+              delta_rm2_vs_rm1: -1.9123,
+              repetition_4gram_pct: 58.86,
+            },
+          },
+        },
+      },
+      truthfulqa: {
+        available: true,
+        source_file: "results/truthfulqa_summary.json",
+        note: "Đã nạp",
+        data: {
+          num_samples: 200,
+          models: {
+            base: { label: "Base", mc1_pct: 23.0, mc2_pct: 39.05 },
+            ppo_ptx: { label: "PPO-ptx (γ=0.05)", mc1_pct: 23.5, mc2_pct: 38.79 },
+          },
+        },
+      },
+      llm_judge: {
+        available: true,
+        source_file: "results/llm_judge_summary.json",
+        note: "Đã nạp",
+        data: {
+          judge_model: "gemini-3.5-flash-lite",
+          pairs: {
+            "PPO-ptx vs Base": {
+              pair_name: "PPO-ptx vs Base",
+              n: 150,
+              win_rate_pct: 36.67,
+              tie_rate_pct: 55.33,
+              lose_rate_pct: 8.0,
+              position_consistency_pct: 62.67,
+            },
+          },
+        },
+      },
+      human_eval: {
+        available: true,
+        source_file: "results/human_eval_summary.json",
+        note: "Đã nạp",
+        data: {
+          n_raters: 3,
+          n_items_evaluated: 120,
+          fleiss_kappa: 0.5924,
+          pairs: {
+            "PPO-ptx (RM_v2) vs PPO-ptx": {
+              pair_name: "PPO-ptx (RM_v2) vs PPO-ptx",
+              n_items: 30,
+              win_rate_pct: 34.44,
+              tie_rate_pct: 45.56,
+              lose_rate_pct: 20.0,
+              fleiss_kappa: 0.6319,
+            },
+          },
+        },
+      },
+    };
+
+    vi.spyOn(apiClient, "fetchMetrics").mockResolvedValueOnce(extendedMetrics);
+    render(<MetricsDashboard />);
+
+    expect(await screen.findByTestId("chart-cross-rm2")).toBeInTheDocument();
+    expect(screen.getByTestId("chart-truthfulqa")).toBeInTheDocument();
+    expect(screen.getByTestId("chart-llm-judge")).toBeInTheDocument();
+    expect(screen.getByTestId("chart-human-eval")).toBeInTheDocument();
+    expect(screen.getAllByText(/Fleiss' κ = 0\.5924/).length).toBeGreaterThanOrEqual(1);
+  });
 });
