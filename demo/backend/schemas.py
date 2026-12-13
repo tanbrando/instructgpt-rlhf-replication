@@ -66,6 +66,7 @@ class ModelOutput(BaseModel):
     model_key: str
     response: str
     rm_score: Optional[float] = None
+    rm2_score: Optional[float] = None
     token_length: int = 0
     band_status: BandStatus = "short"
     repetition_4gram_pct: float = 0.0
@@ -75,6 +76,7 @@ class ModelOutput(BaseModel):
 class ReferenceOutput(BaseModel):
     response: str
     rm_score: Optional[float] = None
+    rm2_score: Optional[float] = None
     token_length: int = 0
     repetition_4gram_pct: float = 0.0
 
@@ -158,10 +160,12 @@ class MetricsOverviewResponse(BaseModel):
     win_tie_lose: Dict[str, Any] = Field(default_factory=dict)
     gamma_sweep_points: List[GammaSweepPoint] = Field(default_factory=list)
     lc_ppo_ptx_point: Optional[GammaSweepPoint] = None
+    ppo_ptx_rm_v2_point: Optional[GammaSweepPoint] = None
     figures: List[FigureItem] = Field(default_factory=list)
     truthfulqa: OptionalEvalStatus
     llm_judge: OptionalEvalStatus
     human_eval: OptionalEvalStatus
+    cross_rm2: Optional[OptionalEvalStatus] = None
 
 
 class HealthResponse(BaseModel):

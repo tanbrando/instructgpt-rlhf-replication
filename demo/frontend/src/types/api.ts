@@ -58,6 +58,7 @@ export interface ModelOutput {
   model_key: ModelKey;
   response: string;
   rm_score: number | null;
+  rm2_score?: number | null;
   token_length: number;
   band_status: BandStatus;
   repetition_4gram_pct: number;
@@ -67,6 +68,7 @@ export interface ModelOutput {
 export interface ReferenceOutput {
   response: string;
   rm_score: number | null;
+  rm2_score?: number | null;
   token_length: number;
   repetition_4gram_pct: number;
 }
@@ -150,10 +152,12 @@ export interface MetricsOverview {
   win_tie_lose: Record<string, Record<string, number>>;
   gamma_sweep_points: GammaSweepPoint[];
   lc_ppo_ptx_point: GammaSweepPoint | null;
+  ppo_ptx_rm_v2_point?: GammaSweepPoint | null;
   figures: FigureItem[];
   truthfulqa: OptionalEvalStatus;
   llm_judge: OptionalEvalStatus;
   human_eval: OptionalEvalStatus;
+  cross_rm2?: OptionalEvalStatus | null;
 }
 
 export interface HealthResponse {

@@ -14,6 +14,7 @@ interface GroupedBarItem {
   shortLabel: string;
   tokens: number;
   rm: number | null;
+  rm2: number | null;
   rep: number;
   bandLabel: string;
 }
@@ -45,6 +46,7 @@ export const PromptMetricsModal: React.FC<PromptMetricsModalProps> = ({
       shortLabel: "Ref",
       tokens: ref.token_length,
       rm: ref.rm_score,
+      rm2: ref.rm2_score ?? null,
       rep: ref.repetition_4gram_pct,
       bandLabel: "Chuẩn tham chiếu",
     });
@@ -59,6 +61,7 @@ export const PromptMetricsModal: React.FC<PromptMetricsModalProps> = ({
       shortLabel: m.short_badge || m.label.split(" ")[0],
       tokens: out.token_length,
       rm: out.rm_score,
+      rm2: out.rm2_score ?? null,
       rep: out.repetition_4gram_pct,
       bandLabel:
         out.band_status === "in_band"
@@ -175,7 +178,8 @@ export const PromptMetricsModal: React.FC<PromptMetricsModalProps> = ({
             <>
               <strong>{hoveredItem.label}</strong>
               <span>Tokens: {hoveredItem.tokens} ({hoveredItem.bandLabel})</span>
-              <span>RM: {hoveredItem.rm !== null ? hoveredItem.rm.toFixed(4) : "—"}</span>
+              <span>RM1: {hoveredItem.rm !== null ? hoveredItem.rm.toFixed(4) : "—"}</span>
+              {hoveredItem.rm2 !== null && <span>RM2: {hoveredItem.rm2.toFixed(4)}</span>}
               <span>Lặp 4-gram: {hoveredItem.rep.toFixed(1)}%</span>
             </>
           ) : (

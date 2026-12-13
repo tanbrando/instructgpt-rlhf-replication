@@ -134,12 +134,19 @@ class BenchmarkStore:
         self,
         csv_path: Optional[Path] = None,
         records: Optional[List[Dict[str, Any]]] = None,
+        cross_rm2_csv_path: Optional[Path] = None,
     ) -> None:
         self.csv_path = Path(csv_path) if csv_path is not None else None
+        if cross_rm2_csv_path is not None:
+            self.cross_rm2_csv_path: Optional[Path] = Path(cross_rm2_csv_path)
+        elif self.csv_path is not None:
+            self.cross_rm2_csv_path = self.csv_path.parent / "benchmark_cross_rm2_300.csv"
+        else:
+            self.cross_rm2_csv_path = None
         self._in_memory_records: Optional[List[Dict[str, Any]]] = (
             list(records) if records is not None else None
         )
-        self._cached_mtime: Optional[float] = None
+        self._cached_mtime: Optional[Tuple[float, Optional[float]]] = None
         self._cached_records: Optional[List[Dict[str, Any]]] = None
         self._builtin_records: List[Dict[str, Any]] = [
             _normalize_builtin_sample(s) for s in BUILTIN_OFFLINE_SAMPLES
@@ -151,11 +158,36 @@ class BenchmarkStore:
         if self.csv_path is None or not self.csv_path.exists():
             return []
         try:
-            mtime = self.csv_path.stat().st_mtime
+            csv_mtime = self.csv_path.stat().st_mtime
         except OSError:
             return []
-        if self._cached_records is not None and self._cached_mtime == mtime:
+        cross_mtime: Optional[float] = None
+        if self.cross_rm2_csv_path is not None and self.cross_rm2_csv_path.exists():
+            try:
+                cross_mtime = self.cross_rm2_csv_path.stat().st_mtime
+            except OSError:
+                cross_mtime = None
+        cache_key = (csv_mtime, cross_mtime)
+        if self._cached_records is not None and self._cached_mtime == cache_key:
             return self._cached_records
+
+        rm2_by_id: Dict[str, Dict[str, Optional[float]]] = {}
+        if self.cross_rm2_csv_path is not None and self.cross_rm2_csv_path.exists():
+            try:
+                with self.cross_rm2_csv_path.open("r", encoding="utf-8-sig", newline="") as cf:
+                    creader = csv.DictReader(cf)
+                    for crow in creader:
+                        cid = str(crow.get("id") or "").strip()
+                        if not cid:
+                            continue
+                        scores_map: Dict[str, Optional[float]] = {
+                            "ref": safe_float(crow.get("reward_rm2_ref"))
+                        }
+                        for key in ALL_MODEL_ORDER:
+                            scores_map[key] = safe_float(crow.get(f"reward_rm2_{key}"))
+                        rm2_by_id[cid] = scores_map
+            except Exception:
+                rm2_by_id = {}
 
         records: List[Dict[str, Any]] = []
         try:
@@ -167,9 +199,12 @@ class BenchmarkStore:
                     if not raw_query:
                         continue
                     instruction, context = unwrap_instructgpt_prompt(raw_query)
+                    row_id = str(row.get("id") or f"row-{idx}")
+                    cross_row = rm2_by_id.get(row_id, {})
 
                     responses: Dict[str, str] = {}
                     rm_scores: Dict[str, Optional[float]] = {}
+                    rm2_scores: Dict[str, Optional[float]] = {}
                     token_lengths: Dict[str, int] = {}
                     repetition_4gram_pct: Dict[str, float] = {}
                     available: Dict[str, bool] = {}
@@ -182,16 +217,24 @@ class BenchmarkStore:
                         available[key] = is_avail
                         responses[key] = resp
                         rm_scores[key] = safe_float(row.get(f"reward_{key}")) if col_present else None
+                        rm2_val = safe_float(row.get(f"reward_rm2_{key}")) if f"reward_rm2_{key}" in fieldnames else cross_row.get(key)
+                        rm2_scores[key] = rm2_val if is_avail else None
                         token_lengths[key] = (
                             safe_int(row.get(f"len_{key}"), fallback_text=resp) if is_avail else 0
                         )
                         repetition_4gram_pct[key] = compute_rep_pct(resp) if is_avail else 0.0
 
                     ref_text = str(row.get("reference_response") or "").strip()
+                    ref_rm2 = (
+                        safe_float(row.get("reward_rm2_ref"))
+                        if "reward_rm2_ref" in fieldnames
+                        else cross_row.get("ref")
+                    )
                     ref_obj = (
                         {
                             "response": ref_text,
                             "rm_score": safe_float(row.get("reward_ref")),
+                            "rm2_score": ref_rm2,
                             "token_length": safe_int(row.get("len_ref"), fallback_text=ref_text),
                             "repetition_4gram_pct": compute_rep_pct(ref_text),
                         }
@@ -201,13 +244,14 @@ class BenchmarkStore:
 
                     records.append(
                         {
-                            "id": str(row.get("id") or f"row-{idx}"),
+                            "id": row_id,
                             "category": str(row.get("category") or "general"),
                             "query": raw_query,
                             "instruction": instruction,
                             "context": context,
                             "responses": responses,
                             "rm_scores": rm_scores,
+                            "rm2_scores": rm2_scores,
                             "token_lengths": token_lengths,
                             "repetition_4gram_pct": repetition_4gram_pct,
                             "available": available,
@@ -217,7 +261,7 @@ class BenchmarkStore:
         except Exception:
             return []
 
-        self._cached_mtime = mtime
+        self._cached_mtime = cache_key
         self._cached_records = records
         return records
 

@@ -61,11 +61,13 @@ def _build_offline_response(
         resp_text = str(matched.get("responses", {}).get(key, "") or "")
         tok_len = int(matched.get("token_lengths", {}).get(key, 0) or 0) if is_avail else 0
         rm_score = matched.get("rm_scores", {}).get(key) if is_avail else None
+        rm2_score = matched.get("rm2_scores", {}).get(key) if is_avail else None
         rep_pct = float(matched.get("repetition_4gram_pct", {}).get(key, 0.0) or 0.0) if is_avail else 0.0
         outputs[key] = ModelOutput(
             model_key=key,
             response=resp_text,
             rm_score=rm_score,
+            rm2_score=rm2_score,
             token_length=tok_len,
             band_status=classify_band(tok_len),
             repetition_4gram_pct=rep_pct,
@@ -121,6 +123,7 @@ class InferenceService:
                 )
                 live_responses = live.get("responses") or {}
                 live_scores = live.get("rm_scores") or {}
+                live_rm2_scores = live.get("rm2_scores") or {}
                 live_lengths = live.get("token_lengths") or {}
 
                 outputs: Dict[str, ModelOutput] = {}
@@ -135,6 +138,7 @@ class InferenceService:
                         model_key=key,
                         response=raw_text,
                         rm_score=safe_float(live_scores.get(key)) if is_avail else None,
+                        rm2_score=safe_float(live_rm2_scores.get(key)) if is_avail else None,
                         token_length=tok_len,
                         band_status=classify_band(tok_len),
                         repetition_4gram_pct=compute_rep_pct(raw_text) if is_avail else 0.0,
