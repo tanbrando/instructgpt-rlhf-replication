@@ -86,6 +86,8 @@ describe("ComparisonFlow (MOSS / KIT Borderless)", () => {
     expect(promptLayer).toHaveAttribute("aria-hidden", "true");
     expect(resultsLayer).toHaveAttribute("data-stage-active", "true");
     expect(screen.getByText("LC-PPO-ptx concise answer")).toBeInTheDocument();
+    expect(screen.queryByText("Offline Fallback")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Đang đối chiếu với mẫu Offline/i)).not.toBeInTheDocument();
 
     // Switch to 3 horizontal sections via icon button
     await user.click(screen.getByRole("button", { name: "Xem chung 3 ngăn" }));
