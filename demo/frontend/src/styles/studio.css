@@ -550,17 +550,29 @@ body {
   overflow: hidden;
 }
 
-.spotlight-plain {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  padding: 12px 6px;
+.spotlight-paper-card {
+  background: rgba(252, 251, 247, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(46, 52, 42, 0.1);
+  border-radius: 8px;
+  box-shadow:
+    0 12px 32px rgba(34, 42, 34, 0.08),
+    0 1px 3px rgba(34, 42, 34, 0.05);
+  padding: 26px 32px;
   height: 100%;
   min-height: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.spotlight-divider {
+  border: none;
+  border-top: 1px solid rgba(46, 52, 42, 0.09);
+  margin: 2px 0;
+  flex-shrink: 0;
 }
 
 .spotlight-top-meta {
@@ -584,7 +596,6 @@ body {
   letter-spacing: -0.02em;
   line-height: 1.25;
   color: var(--moss-ink);
-  text-shadow: 0 1px 12px rgba(237, 234, 224, 0.9);
 }
 
 .spotlight-sub {
@@ -593,16 +604,15 @@ body {
 }
 
 .spotlight-body {
-  font-size: 1.04rem;
-  line-height: 1.75;
+  font-size: 1.05rem;
+  line-height: 1.78;
   color: var(--moss-ink);
   white-space: pre-wrap;
   word-break: break-word;
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding-right: 4px;
-  text-shadow: 0 1px 14px rgba(250, 249, 244, 0.94);
+  padding-right: 6px;
 }
 
 .insight-strip {
@@ -2452,6 +2462,16 @@ html[data-theme="dark"] {
 :root[data-theme="dark"] .metrics-page-dots {
   background: rgba(15, 22, 30, 0.82);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-theme="dark"] .spotlight-paper-card {
+  background: rgba(16, 23, 33, 0.88);
+  border-color: rgba(148, 179, 206, 0.16);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="dark"] .spotlight-divider {
+  border-top-color: rgba(148, 179, 206, 0.14);
 }
 
 :root[data-theme="dark"] .reference-box {

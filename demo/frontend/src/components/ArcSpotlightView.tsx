@@ -158,8 +158,8 @@ export const ArcSpotlightView: React.FC<ArcSpotlightViewProps> = ({
 
   return (
     <section className="arc-stage">
-      {/* Left: Boxless Editorial Content */}
-      <article className="spotlight-plain">
+      {/* Left: Stationery Paper-Card Editorial Content */}
+      <article className="spotlight-paper-card">
         <header className="spotlight-top-meta">
           <div className="resp-identity">
             <span className="spotlight-index">
@@ -197,6 +197,8 @@ export const ArcSpotlightView: React.FC<ArcSpotlightViewProps> = ({
         <div className="insight-strip">
           {buildQuickInsight(activeOutput, repetitionWarnPct)}
         </div>
+
+        <hr className="spotlight-divider" />
 
         <div className="spotlight-body">
           {isAvailable && activeOutput ? (

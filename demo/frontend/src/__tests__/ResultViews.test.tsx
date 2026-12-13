@@ -55,10 +55,10 @@ describe("ArcSpotlightView & ThreeColumnView (MOSS / KIT)", () => {
       />
     );
 
-    // Content area must be boxless (.spotlight-plain, not .spotlight-card)
+    // Content area must be wrapped in a stationery paper card (.spotlight-paper-card)
     const article = screen.getByRole("article");
-    expect(article).toHaveClass("spotlight-plain");
-    expect(article).not.toHaveClass("spotlight-card");
+    expect(article).toHaveClass("spotlight-paper-card");
+    expect(article).not.toHaveClass("spotlight-plain");
 
     // Capture fixed --arc-x CSS custom property for every option before switching
     const optionsBefore = screen.getAllByRole("option");
