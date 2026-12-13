@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { CompareResponse, ModelMetadata, ModelOutput } from "../types/api";
+import { computeBestMetrics } from "../utils/bestMetrics";
 import { HighlightedResponse } from "./HighlightedResponse";
 
 interface ArcSpotlightViewProps {
@@ -40,6 +41,15 @@ export const ArcSpotlightView: React.FC<ArcSpotlightViewProps> = ({
     const present = models.filter((m) => m.key in result.outputs);
     return present.length > 0 ? present : models;
   }, [models, result.outputs]);
+
+  const bestMetrics = useMemo(
+    () =>
+      computeBestMetrics(
+        result.outputs,
+        displayModels.map((m) => m.key)
+      ),
+    [result.outputs, displayModels]
+  );
 
   const initialIdx = useMemo(() => {
     const heroIdx = displayModels.findIndex(
@@ -141,6 +151,10 @@ export const ArcSpotlightView: React.FC<ArcSpotlightViewProps> = ({
     activeOutput?.rm_score !== null && activeOutput?.rm_score !== undefined
       ? `${activeOutput.rm_score >= 0 ? "+" : ""}${activeOutput.rm_score.toFixed(4)}`
       : "N/A";
+  const rm2Str =
+    activeOutput?.rm2_score !== null && activeOutput?.rm2_score !== undefined
+      ? `${activeOutput.rm2_score >= 0 ? "+" : ""}${activeOutput.rm2_score.toFixed(4)}`
+      : null;
 
   const bandCls =
     activeOutput?.band_status === "in_band" ? "pill-ok" : "pill-warn";
@@ -153,6 +167,11 @@ export const ArcSpotlightView: React.FC<ArcSpotlightViewProps> = ({
 
   const repVal = activeOutput?.repetition_4gram_pct ?? 0;
   const repCls = repVal >= repetitionWarnPct ? "pill-warn" : "pill-ok";
+
+  const isBestRm1 = bestMetrics.bestRm1Keys.has(activeModel.key);
+  const isBestRm2 = bestMetrics.bestRm2Keys.has(activeModel.key);
+  const isBestLength = bestMetrics.bestLengthKeys.has(activeModel.key);
+  const isBestRep = bestMetrics.bestRepKeys.has(activeModel.key);
 
   const mid = (displayModels.length - 1) / 2;
 
@@ -181,10 +200,35 @@ export const ArcSpotlightView: React.FC<ArcSpotlightViewProps> = ({
         <div className="resp-metrics">
           {isAvailable ? (
             <>
-              <span className="metric-pill pill-neutral">RM {rmStr}</span>
-              <span className={`metric-pill ${bandCls}`}>{bandLabel}</span>
-              <span className={`metric-pill ${repCls}`}>
-                Rep {repVal.toFixed(1)}%
+              <span
+                className={`metric-pill pill-neutral ${isBestRm1 ? "is-best-metric" : ""}`}
+                data-best-metric={isBestRm1 ? "true" : undefined}
+                title={isBestRm1 ? "RM1 cao nhất trong các mô hình" : undefined}
+              >
+                {isBestRm1 ? "★ " : ""}RM1 {rmStr}
+              </span>
+              {rm2Str !== null && (
+                <span
+                  className={`metric-pill pill-rm2 ${isBestRm2 ? "is-best-metric" : ""}`}
+                  data-best-metric={isBestRm2 ? "true" : undefined}
+                  title={isBestRm2 ? "RM2 cao nhất trong các mô hình" : undefined}
+                >
+                  {isBestRm2 ? "★ " : ""}RM2 {rm2Str}
+                </span>
+              )}
+              <span
+                className={`metric-pill ${bandCls} ${isBestLength ? "is-best-metric" : ""}`}
+                data-best-metric={isBestLength ? "true" : undefined}
+                title={isBestLength ? "Độ dài tối ưu nhất trong Soft Band [30, 90]" : undefined}
+              >
+                {isBestLength ? "★ " : ""}{bandLabel}
+              </span>
+              <span
+                className={`metric-pill ${repCls} ${isBestRep ? "is-best-metric" : ""}`}
+                data-best-metric={isBestRep ? "true" : undefined}
+                title={isBestRep ? "Tỷ lệ lặp 4-gram thấp nhất" : undefined}
+              >
+                {isBestRep ? "★ " : ""}Rep {repVal.toFixed(1)}%
               </span>
             </>
           ) : (
@@ -212,9 +256,22 @@ export const ArcSpotlightView: React.FC<ArcSpotlightViewProps> = ({
           <div className="reference-box">
             <div className="reference-head">
               <span>Reference (Dolly-15k)</span>
-              <span className="metric-pill pill-ok">
-                {result.reference_output.token_length} tokens
-              </span>
+              <div className="resp-metrics">
+                {result.reference_output.rm_score !== null && (
+                  <span className="metric-pill pill-neutral">
+                    RM1 {result.reference_output.rm_score.toFixed(4)}
+                  </span>
+                )}
+                {result.reference_output.rm2_score !== null &&
+                  result.reference_output.rm2_score !== undefined && (
+                    <span className="metric-pill pill-rm2">
+                      RM2 {result.reference_output.rm2_score.toFixed(4)}
+                    </span>
+                  )}
+                <span className="metric-pill pill-ok">
+                  {result.reference_output.token_length} tokens
+                </span>
+              </div>
             </div>
             <div className="resp-body">{result.reference_output.response}</div>
           </div>

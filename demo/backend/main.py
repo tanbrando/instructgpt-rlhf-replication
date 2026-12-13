@@ -21,7 +21,10 @@ from demo.backend.services.metrics_service import MetricsService
 
 def create_app(settings: Optional[Settings] = None) -> FastAPI:
     cfg = settings if settings is not None else Settings.from_env()
-    store = BenchmarkStore(csv_path=cfg.benchmark_csv_path)
+    store = BenchmarkStore(
+        csv_path=cfg.benchmark_csv_path,
+        cross_rm2_csv_path=cfg.cross_rm2_csv_path,
+    )
     inference_service = InferenceService(settings=cfg, store=store)
     metrics_service = MetricsService(settings=cfg, store=store)
 

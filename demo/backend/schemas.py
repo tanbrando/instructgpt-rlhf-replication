@@ -66,6 +66,7 @@ class ModelOutput(BaseModel):
     model_key: str
     response: str
     rm_score: Optional[float] = None
+    rm2_score: Optional[float] = None
     token_length: int = 0
     band_status: BandStatus = "short"
     repetition_4gram_pct: float = 0.0
@@ -75,6 +76,7 @@ class ModelOutput(BaseModel):
 class ReferenceOutput(BaseModel):
     response: str
     rm_score: Optional[float] = None
+    rm2_score: Optional[float] = None
     token_length: int = 0
     repetition_4gram_pct: float = 0.0
 

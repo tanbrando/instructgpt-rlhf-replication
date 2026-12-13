@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { CompareResponse, ModelMetadata } from "../types/api";
+import { computeBestMetrics } from "../utils/bestMetrics";
 import { ModelCard } from "./ModelCard";
 
 interface ThreeColumnViewProps {
@@ -50,6 +51,17 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
   const gammaModels = models.filter((m) => m.group === "gamma_sweep");
   const hasGammaInResult = gammaModels.some((m) => m.key in result.outputs);
   const hasRef = Boolean(result.reference_output);
+  const bestMetrics = useMemo(
+    () => computeBestMetrics(result.outputs),
+    [result.outputs]
+  );
+
+  const getBestFlags = (key: string) => ({
+    rm1: bestMetrics.bestRm1Keys.has(key),
+    rm2: bestMetrics.bestRm2Keys.has(key),
+    length: bestMetrics.bestLengthKeys.has(key),
+    rep: bestMetrics.bestRepKeys.has(key),
+  });
 
   useEffect(() => {
     setFocusedModelKey(null);
@@ -193,9 +205,22 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
       >
         <div className="reference-head">
           <span>Reference (Dolly-15k)</span>
-          <span className="metric-pill pill-ok">
-            {result.reference_output.token_length} tokens
-          </span>
+          <div className="resp-metrics">
+            {result.reference_output.rm_score !== null && (
+              <span className="metric-pill pill-neutral">
+                RM1 {result.reference_output.rm_score.toFixed(4)}
+              </span>
+            )}
+            {result.reference_output.rm2_score !== null &&
+              result.reference_output.rm2_score !== undefined && (
+                <span className="metric-pill pill-rm2">
+                  RM2 {result.reference_output.rm2_score.toFixed(4)}
+                </span>
+              )}
+            <span className="metric-pill pill-ok">
+              {result.reference_output.token_length} tokens
+            </span>
+          </div>
         </div>
         <div className="resp-body">{result.reference_output.response}</div>
       </div>
@@ -217,6 +242,7 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
               metadata={focusedModel}
               output={result.outputs[focusedModel.key]}
               repetitionWarnPct={repetitionWarnPct}
+              bestFlags={getBestFlags(focusedModel.key)}
               focusAction={{
                 isFocused: true,
                 onToggleFocus: triggerReturnFromFocus,
@@ -241,6 +267,7 @@ export const ThreeColumnView: React.FC<ThreeColumnViewProps> = ({
               metadata={m}
               output={result.outputs[m.key]}
               repetitionWarnPct={repetitionWarnPct}
+              bestFlags={getBestFlags(m.key)}
               focusAction={
                 showRefPanel && hasRef
                   ? {

@@ -314,6 +314,7 @@ DEFAULT_CORS_ORIGINS: List[str] = [
 class Settings:
     modal_endpoint_url: str = ""
     benchmark_csv_path: Path = field(default_factory=lambda: RESULTS_DIR / "benchmark_full_300.csv")
+    cross_rm2_csv_path: Path = field(default_factory=lambda: RESULTS_DIR / "benchmark_cross_rm2_300.csv")
     metrics_json_path: Path = field(default_factory=lambda: RESULTS_DIR / "metrics_summary.json")
     fallback_metrics_json_path: Path = field(
         default_factory=lambda: RESULTS_DIR / "baseline" / "metrics_summary.json"

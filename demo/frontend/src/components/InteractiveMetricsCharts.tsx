@@ -22,7 +22,7 @@ const FULL_MODEL_ORDER: Array<{ key: string; shortLabel: string; color: string }
   { key: "ppo_ptx_g020", shortLabel: "γ=0.20", color: "#bcbd45" },
   { key: "ppo_ptx_g050", shortLabel: "γ=0.50", color: "#9c7065" },
   { key: "lc_ppo_ptx", shortLabel: "LC-PPO", color: "#e38ac4" },
-  { key: "ppo_ptx_rm_v2", shortLabel: "RM_v2", color: "#0f5132" },
+  { key: "ppo_ptx_rm_v2", shortLabel: "RM_v2", color: "#2e8b72" },
 ];
 
 const WIN_COLOR = "#389e48";
@@ -625,36 +625,6 @@ export function InteractiveMetricsCharts({
                 </g>
               ) : null
             )}
-            {fig6Data.rmV2Mapped && (
-              <g
-                className="svg-point-group"
-                onMouseEnter={() =>
-                  setParetoTooltip({
-                    title: fig6Data.rmV2Mapped!.label,
-                    lines: [
-                      `RM1: ${formatNumber(fig6Data.rmV2Mapped!.mean_reward, 3)}`,
-                      `PPL: ${formatNumber(fig6Data.rmV2Mapped!.wikitext_ppl, 2)}`,
-                    ],
-                    xPct: (fig6Data.rmV2Mapped!.cx / 440) * 100,
-                    yPct: ((fig6Data.rmV2Mapped!.rmY ?? 100) / 310) * 100,
-                  })
-                }
-                onMouseLeave={() => setParetoTooltip(null)}
-              >
-                {fig6Data.rmV2Mapped.rmY !== null && (
-                  <polygon
-                    points={`${fig6Data.rmV2Mapped.cx},${fig6Data.rmV2Mapped.rmY - 7} ${fig6Data.rmV2Mapped.cx + 6.5},${fig6Data.rmV2Mapped.rmY + 5} ${fig6Data.rmV2Mapped.cx - 6.5},${fig6Data.rmV2Mapped.rmY + 5}`}
-                    fill="#8e44ad"
-                  />
-                )}
-                {fig6Data.rmV2Mapped.pplY !== null && (
-                  <polygon
-                    points={`${fig6Data.rmV2Mapped.cx},${fig6Data.rmV2Mapped.pplY + 7} ${fig6Data.rmV2Mapped.cx + 6},${fig6Data.rmV2Mapped.pplY - 5} ${fig6Data.rmV2Mapped.cx - 6},${fig6Data.rmV2Mapped.pplY - 5}`}
-                    fill="#00acc1"
-                  />
-                )}
-              </g>
-            )}
           </svg>
 
           {fig3Tooltip && (
@@ -808,36 +778,6 @@ export function InteractiveMetricsCharts({
                 </text>
               </g>
             ))}
-            {fig6Data.rmV2Mapped && (
-              <g
-                className="svg-point-group"
-                onMouseEnter={() =>
-                  setParetoTooltip({
-                    title: fig6Data.rmV2Mapped!.label,
-                    lines: [
-                      `RM1: ${formatNumber(fig6Data.rmV2Mapped!.mean_reward, 3)}`,
-                      `PPL: ${formatNumber(fig6Data.rmV2Mapped!.wikitext_ppl, 2)}`,
-                    ],
-                    xPct: (fig6Data.rmV2Mapped!.cx / 440) * 100,
-                    yPct: ((fig6Data.rmV2Mapped!.rmY ?? 100) / 310) * 100,
-                  })
-                }
-                onMouseLeave={() => setParetoTooltip(null)}
-              >
-                {fig6Data.rmV2Mapped.rmY !== null && (
-                  <polygon
-                    points={`${fig6Data.rmV2Mapped.cx},${fig6Data.rmV2Mapped.rmY - 7} ${fig6Data.rmV2Mapped.cx + 6.5},${fig6Data.rmV2Mapped.rmY + 5} ${fig6Data.rmV2Mapped.cx - 6.5},${fig6Data.rmV2Mapped.rmY + 5}`}
-                    fill="#8e44ad"
-                  />
-                )}
-                {fig6Data.rmV2Mapped.pplY !== null && (
-                  <polygon
-                    points={`${fig6Data.rmV2Mapped.cx},${fig6Data.rmV2Mapped.pplY + 7} ${fig6Data.rmV2Mapped.cx + 6},${fig6Data.rmV2Mapped.pplY - 5} ${fig6Data.rmV2Mapped.cx - 6},${fig6Data.rmV2Mapped.pplY - 5}`}
-                    fill="#00acc1"
-                  />
-                )}
-              </g>
-            )}
           </svg>
 
           {ciTooltip && (
@@ -1273,7 +1213,7 @@ export function InteractiveMetricsCharts({
                                   ? LOSE_COLOR
                                   : row.key === "ref"
                                     ? WIN_COLOR
-                                    : "#0f5132",
+                                    : "var(--calm-forest)",
                             }}
                           />
                           <span className="dual-bar-num">
@@ -1368,7 +1308,7 @@ export function InteractiveMetricsCharts({
                           width={bw}
                           height={Math.max(2, h1)}
                           rx={2}
-                          fill="#0f5132"
+                          fill="var(--calm-forest)"
                           fillOpacity={0.88}
                         />
                         <rect

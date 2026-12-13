@@ -25,7 +25,7 @@ const RESULT: CompareResponse = {
   matched_sample_id: "101",
   outputs: {
     ppo_ptx: { model_key: "ppo_ptx", response: "PPO-ptx detailed answer", rm_score: -2.4, token_length: 72, band_status: "in_band", repetition_4gram_pct: 2.0, available: true },
-    lc_ppo_ptx: { model_key: "lc_ppo_ptx", response: "LC-PPO-ptx balanced answer", rm_score: -2.5, token_length: 54, band_status: "in_band", repetition_4gram_pct: 0.0, available: true },
+    lc_ppo_ptx: { model_key: "lc_ppo_ptx", response: "LC-PPO-ptx balanced answer", rm_score: -2.5, rm2_score: -2.15, token_length: 54, band_status: "in_band", repetition_4gram_pct: 0.0, available: true },
     ppo_ptx_rm_v2: { model_key: "ppo_ptx_rm_v2", response: "", rm_score: null, token_length: 0, band_status: "short", repetition_4gram_pct: 0.0, available: false },
     base: { model_key: "base", response: "Base long repetitive answer", rm_score: -2.29, token_length: 96, band_status: "long", repetition_4gram_pct: 18.5, available: true },
     sft: { model_key: "sft", response: "SFT concise answer", rm_score: -2.78, token_length: 48, band_status: "in_band", repetition_4gram_pct: 0.0, available: true },
@@ -37,6 +37,7 @@ const RESULT: CompareResponse = {
   reference_output: {
     response: "Human reference answer.",
     rm_score: -2.6,
+    rm2_score: -1.95,
     token_length: 44,
     repetition_4gram_pct: 0.0,
   },
@@ -59,6 +60,11 @@ describe("ArcSpotlightView & ThreeColumnView (MOSS / KIT)", () => {
     const article = screen.getByRole("article");
     expect(article).toHaveClass("spotlight-paper-card");
     expect(article).not.toHaveClass("spotlight-plain");
+    // In RESULT, lc_ppo_ptx has optimal Soft Band length (54 tokens) and lowest Rep (0.0%) and highest RM2 (-2.1500)
+    expect(screen.getByText("★ RM2 -2.1500")).toHaveClass("is-best-metric");
+    expect(screen.getByText(/★ 54 tokens/)).toHaveClass("is-best-metric");
+    expect(screen.getByText("★ Rep 0.0%")).toHaveClass("is-best-metric");
+    expect(screen.getByText("RM2 -1.9500")).toBeInTheDocument();
 
     // Capture fixed --arc-x CSS custom property for every option before switching
     const optionsBefore = screen.getAllByRole("option");

@@ -58,6 +58,7 @@ export interface ModelOutput {
   model_key: ModelKey;
   response: string;
   rm_score: number | null;
+  rm2_score?: number | null;
   token_length: number;
   band_status: BandStatus;
   repetition_4gram_pct: number;
@@ -67,6 +68,7 @@ export interface ModelOutput {
 export interface ReferenceOutput {
   response: string;
   rm_score: number | null;
+  rm2_score?: number | null;
   token_length: number;
   repetition_4gram_pct: number;
 }
