@@ -223,10 +223,18 @@ class MetricsService:
         ]
         lc_raw = gamma_raw.get("lc_ppo_ptx_point")
         lc_point = GammaSweepPoint(**lc_raw) if isinstance(lc_raw, dict) else None
+        rm_v2_raw = gamma_raw.get("ppo_ptx_rm_v2_point")
+        rm_v2_point = GammaSweepPoint(**rm_v2_raw) if isinstance(rm_v2_raw, dict) else None
 
         tq_data = _load_json_if_exists(self.settings.truthfulqa_json_path)
-        judge_data = _load_jsonl_summary(self.settings.llm_judge_jsonl_path)
+        judge_summary = _load_json_if_exists(self.settings.llm_judge_json_path)
+        judge_data = (
+            judge_summary
+            if judge_summary is not None
+            else _load_jsonl_summary(self.settings.llm_judge_jsonl_path)
+        )
         human_data = _load_json_if_exists(self.settings.human_eval_json_path)
+        cross_rm2_data = _load_json_if_exists(self.settings.cross_rm2_json_path)
 
         return MetricsOverviewResponse(
             num_samples=int(raw.get("num_samples") or 0),
@@ -240,6 +248,7 @@ class MetricsService:
             win_tie_lose=raw.get("win_tie_lose") or {},
             gamma_sweep_points=gamma_points,
             lc_ppo_ptx_point=lc_point,
+            ppo_ptx_rm_v2_point=rm_v2_point,
             figures=self._discover_figures(figures_url_prefix),
             truthfulqa=OptionalEvalStatus(
                 available=tq_data is not None,
@@ -253,11 +262,15 @@ class MetricsService:
             ),
             llm_judge=OptionalEvalStatus(
                 available=judge_data is not None,
-                source_file="results/llm_judge_results.jsonl",
+                source_file=(
+                    "results/llm_judge_summary.json"
+                    if judge_summary is not None
+                    else "results/llm_judge_results.jsonl"
+                ),
                 note=(
-                    "Đã nạp log chấm cặp Position-Swapped LLM-as-a-Judge."
+                    "Đã nạp kết quả Position-Swapped LLM-as-a-Judge."
                     if judge_data is not None
-                    else "Chưa có file — tự động hiển thị sau khi xuất results/llm_judge_results.jsonl."
+                    else "Chưa có file — tự động hiển thị sau khi xuất results/llm_judge_summary.json."
                 ),
                 data=judge_data,
             ),
@@ -270,5 +283,15 @@ class MetricsService:
                     else "Chưa có file — tự động hiển thị sau khi tổng hợp results/human_eval_summary.json."
                 ),
                 data=human_data,
+            ),
+            cross_rm2=OptionalEvalStatus(
+                available=cross_rm2_data is not None,
+                source_file="results/cross_rm2_summary.json",
+                note=(
+                    "Đã nạp kết quả đối chứng chéo RM1 × RM_v2."
+                    if cross_rm2_data is not None
+                    else "Chưa có file — tự động hiển thị sau khi chạy 04d_cross_rm2_eval.ipynb."
+                ),
+                data=cross_rm2_data,
             ),
         )

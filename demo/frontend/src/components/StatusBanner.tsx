@@ -12,31 +12,24 @@ interface StatusBannerProps {
 export const StatusBanner: React.FC<StatusBannerProps> = ({
   mode,
   statusBanner,
-  matchedPrompt,
-  matchedSampleId,
   latencySec,
 }) => {
-  const isLive = mode === "live";
+  if (mode !== "live") {
+    return null;
+  }
 
   return (
     <div className="status-banner-wrap">
       <div className="status-banner-line">
         <span className="status-pill">
-          <span className={`status-dot ${isLive ? "dot-live" : "dot-offline"}`} />
-          {isLive ? "Live GPU (Modal T4)" : "Offline Fallback"}
+          <span className="status-dot dot-live" />
+          Live GPU (Modal T4)
         </span>
         <span>{statusBanner}</span>
-        {isLive && latencySec !== null && latencySec !== undefined && (
+        {latencySec !== null && latencySec !== undefined && (
           <span className="metric-pill pill-neutral">{latencySec.toFixed(2)}s</span>
         )}
       </div>
-      {!isLive && matchedPrompt && (
-        <div className="matched-note">
-          Đang đối chiếu với mẫu Offline
-          {matchedSampleId ? ` (#${matchedSampleId})` : ""}:{" "}
-          <span>{matchedPrompt}</span>
-        </div>
-      )}
     </div>
   );
 };

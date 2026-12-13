@@ -95,9 +95,9 @@ body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  max-width: 1380px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 14px 24px 20px;
+  padding: 24px 44px 28px;
   position: relative;
 }
 
@@ -543,24 +543,68 @@ body {
 .arc-stage {
   display: grid;
   grid-template-columns: minmax(0, 1.85fr) minmax(260px, 0.85fr);
-  gap: 28px;
+  gap: 32px;
   align-items: center;
   flex: 1;
   min-height: 0;
-  overflow: hidden;
+  padding: 16px 14px;
+  overflow: visible;
 }
 
-.spotlight-plain {
-  background: transparent;
+.spotlight-paper-card {
+  position: relative;
+  background: rgba(252, 251, 247, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: none;
-  box-shadow: none;
-  padding: 12px 6px;
-  height: 100%;
-  min-height: 0;
-  overflow: hidden;
+  border-radius: 0;
+  box-shadow: 0 12px 32px rgba(34, 42, 34, 0.08);
+  padding: 26px 32px;
+  height: auto;
+  min-height: clamp(240px, 34vh, 320px);
+  max-height: 100%;
+  overflow: visible;
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.spotlight-paper-card::before,
+.resp-card::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(30, 41, 35, 0.42), rgba(30, 41, 35, 0.42)) top / 100% 1px no-repeat,
+    linear-gradient(rgba(30, 41, 35, 0.42), rgba(30, 41, 35, 0.42)) bottom / 100% 1px no-repeat;
+  transform: rotate(-0.2deg);
+}
+
+.spotlight-paper-card::after,
+.resp-card::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  bottom: -14px;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(30, 41, 35, 0.42), rgba(30, 41, 35, 0.42)) left / 1px 100% no-repeat,
+    linear-gradient(rgba(30, 41, 35, 0.42), rgba(30, 41, 35, 0.42)) right / 1px 100% no-repeat;
+  transform: rotate(0.18deg);
+}
+
+.spotlight-divider {
+  border: none;
+  height: 1px;
+  background: rgba(46, 52, 42, 0.09);
+  margin: 2px 0;
+  flex-shrink: 0;
 }
 
 .spotlight-top-meta {
@@ -584,7 +628,6 @@ body {
   letter-spacing: -0.02em;
   line-height: 1.25;
   color: var(--moss-ink);
-  text-shadow: 0 1px 12px rgba(237, 234, 224, 0.9);
 }
 
 .spotlight-sub {
@@ -593,16 +636,15 @@ body {
 }
 
 .spotlight-body {
-  font-size: 1.04rem;
-  line-height: 1.75;
+  font-size: 1.05rem;
+  line-height: 1.78;
   color: var(--moss-ink);
   white-space: pre-wrap;
   word-break: break-word;
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding-right: 4px;
-  text-shadow: 0 1px 14px rgba(250, 249, 244, 0.94);
+  padding-right: 6px;
 }
 
 .insight-strip {
@@ -764,8 +806,8 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 14px;
-  padding: 8px 4px 16px;
+  gap: 18px;
+  padding: 20px 18px 26px;
   transform-origin: center center;
   transition:
     transform var(--morph-duration) var(--ease-morph),
@@ -823,7 +865,7 @@ body {
 .h-section-cards-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 18px;
   flex: 1 1 0;
   min-height: 0;
   align-items: stretch;
@@ -874,21 +916,24 @@ body {
    Model Cards & Pills (Borderless MOSS / KIT)
    ========================================================================== */
 .resp-card {
-  background: var(--surface-cream);
+  position: relative;
+  background: rgba(252, 251, 247, 0.9);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: none;
-  border-radius: var(--radius-md);
-  padding: 15px 16px;
+  border-radius: 0;
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 11px;
   box-shadow: var(--shadow-soft);
   min-height: 0;
+  overflow: visible;
 }
 
 .resp-card-hero {
-  background: rgba(199, 209, 190, 0.72);
+  background: rgba(212, 224, 210, 0.84);
+  box-shadow: var(--shadow-soft);
 }
 
 .resp-card-unavailable {
@@ -990,6 +1035,17 @@ body {
 .pill-neutral {
   background: var(--pill-rm-bg);
   color: var(--pill-rm-text);
+}
+
+.pill-rm2 {
+  background: #3d346b;
+  color: #f3f0ff;
+}
+
+.metric-pill.is-best-metric {
+  box-shadow: 0 3px 10px rgba(15, 42, 28, 0.16);
+  font-weight: 800;
+  transform: translateY(-1px);
 }
 
 .pill-ok {
@@ -1096,10 +1152,26 @@ body {
 }
 
 .reference-box {
-  background: rgba(183, 217, 193, 0.65);
+  --stamp-r: 4.5px;
+  --stamp-step: 15px;
+  background: rgba(183, 217, 193, 0.78);
   border: none;
-  border-radius: var(--radius-md);
-  padding: 12px 15px;
+  border-radius: 0;
+  padding: 18px 22px;
+  box-shadow: none;
+  filter: drop-shadow(0 6px 14px rgba(15, 42, 28, 0.14));
+  -webkit-mask:
+    radial-gradient(circle at 50% 0, transparent var(--stamp-r), #000 calc(var(--stamp-r) + 0.5px)) 0 0 / var(--stamp-step) 100% repeat-x,
+    radial-gradient(circle at 50% 100%, transparent var(--stamp-r), #000 calc(var(--stamp-r) + 0.5px)) 0 0 / var(--stamp-step) 100% repeat-x,
+    radial-gradient(circle at 0 50%, transparent var(--stamp-r), #000 calc(var(--stamp-r) + 0.5px)) 0 0 / 100% var(--stamp-step) repeat-y,
+    radial-gradient(circle at 100% 50%, transparent var(--stamp-r), #000 calc(var(--stamp-r) + 0.5px)) 0 0 / 100% var(--stamp-step) repeat-y;
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle at 50% 0, transparent var(--stamp-r), #000 calc(var(--stamp-r) + 0.5px)) 0 0 / var(--stamp-step) 100% repeat-x,
+    radial-gradient(circle at 50% 100%, transparent var(--stamp-r), #000 calc(var(--stamp-r) + 0.5px)) 0 0 / var(--stamp-step) 100% repeat-x,
+    radial-gradient(circle at 0 50%, transparent var(--stamp-r), #000 calc(var(--stamp-r) + 0.5px)) 0 0 / 100% var(--stamp-step) repeat-y,
+    radial-gradient(circle at 100% 50%, transparent var(--stamp-r), #000 calc(var(--stamp-r) + 0.5px)) 0 0 / 100% var(--stamp-step) repeat-y;
+  mask-composite: intersect;
   max-height: 22vh;
   overflow-y: auto;
   flex-shrink: 0;
@@ -1889,6 +1961,20 @@ code {
   gap: 10px;
 }
 
+.win-rate-row.is-with-meta {
+  grid-template-columns: 192px minmax(0, 1fr) 68px;
+}
+
+.win-rate-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--moss-ink-secondary);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 .win-rate-pair {
   font-size: 0.88rem;
   font-weight: 600;
@@ -2454,8 +2540,42 @@ html[data-theme="dark"] {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
 }
 
+:root[data-theme="dark"] .spotlight-paper-card {
+  background: rgba(16, 23, 33, 0.88);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="dark"] .spotlight-paper-card::before,
+:root[data-theme="dark"] .resp-card::before {
+  background:
+    linear-gradient(rgba(216, 230, 240, 0.36), rgba(216, 230, 240, 0.36)) top / 100% 1px no-repeat,
+    linear-gradient(rgba(216, 230, 240, 0.36), rgba(216, 230, 240, 0.36)) bottom / 100% 1px no-repeat;
+}
+
+:root[data-theme="dark"] .spotlight-paper-card::after,
+:root[data-theme="dark"] .resp-card::after {
+  background:
+    linear-gradient(rgba(216, 230, 240, 0.36), rgba(216, 230, 240, 0.36)) left / 1px 100% no-repeat,
+    linear-gradient(rgba(216, 230, 240, 0.36), rgba(216, 230, 240, 0.36)) right / 1px 100% no-repeat;
+}
+
+:root[data-theme="dark"] .spotlight-divider {
+  background: rgba(148, 179, 206, 0.14);
+}
+
+:root[data-theme="dark"] .resp-card {
+  background: rgba(16, 23, 33, 0.86);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-theme="dark"] .resp-card-hero {
+  background: rgba(24, 46, 48, 0.86);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.44);
+}
+
 :root[data-theme="dark"] .reference-box {
-  background: rgba(26, 58, 56, 0.72);
+  background: rgba(26, 58, 56, 0.84);
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
 }
 
 :root[data-theme="dark"] .ref-float-btn {
@@ -2492,6 +2612,15 @@ html[data-theme="dark"] {
 :root[data-theme="dark"] .arc-item-badge {
   background: rgba(30, 42, 56, 0.88);
   color: #eef4f8;
+}
+
+:root[data-theme="dark"] .pill-rm2 {
+  background: rgba(114, 96, 189, 0.44);
+  color: #e3dcff;
+}
+
+:root[data-theme="dark"] .metric-pill.is-best-metric {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.36);
 }
 
 :root[data-theme="dark"] .win-filter-chip {

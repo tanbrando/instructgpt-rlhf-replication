@@ -290,8 +290,15 @@ class TestInferenceAndMetricsServices(unittest.TestCase):
         self.assertIn("ppo_ptx", overview.repetition_4gram_pct)
         self.assertIsNotNone(overview.repetition_4gram_pct["ppo_ptx"])
         self.assertEqual(overview.truthfulqa.available, settings.truthfulqa_json_path.exists())
-        self.assertEqual(overview.llm_judge.available, settings.llm_judge_jsonl_path.exists())
+        self.assertEqual(
+            overview.llm_judge.available,
+            settings.llm_judge_json_path.exists() or settings.llm_judge_jsonl_path.exists(),
+        )
         self.assertEqual(overview.human_eval.available, settings.human_eval_json_path.exists())
+        self.assertIsNotNone(overview.cross_rm2)
+        self.assertEqual(overview.cross_rm2.available, settings.cross_rm2_json_path.exists())
+        if overview.ppo_ptx_rm_v2_point is not None:
+            self.assertEqual(overview.ppo_ptx_rm_v2_point.model_key, "ppo_ptx_rm_v2")
 
         # Auto-detect when optional truthfulqa_summary.json exists
         with tempfile.TemporaryDirectory() as tmp:
@@ -317,6 +324,29 @@ class TestInferenceAndMetricsServices(unittest.TestCase):
         fig5 = next((f for f in overview.figures if f.filename == "fig5_training_dynamics_ablation.png"), None)
         if fig5 is not None:
             self.assertIn("Hình 5", fig5.title)
+
+    def test_benchmark_store_joins_rm2_scores_and_invalidates_cache_on_cross_csv_change(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            main_csv = Path(tmp) / "benchmark_full_300.csv"
+            cross_csv = Path(tmp) / "benchmark_cross_rm2_300.csv"
+            main_csv.write_text(
+                "id,category,query,reference_response,reward_ref,len_ref,ppo_ptx_response,reward_ppo_ptx,len_ppo_ptx\n"
+                's1,open_qa,"### Instruction:\nHi\n\n### Input:\n\n\n### Response:\n",Ref ans,-2.5,2,PPO ans,-2.4,2\n',
+                encoding="utf-8",
+            )
+            store = BenchmarkStore(csv_path=main_csv, cross_rm2_csv_path=cross_csv)
+            recs1 = store.load()
+            self.assertEqual(len(recs1), 1)
+            self.assertIsNone(recs1[0]["rm2_scores"]["ppo_ptx"])
+
+            cross_csv.write_text(
+                "id,reward_rm2_ref,reward_rm2_ppo_ptx\n"
+                "s1,-1.95,-2.15\n",
+                encoding="utf-8",
+            )
+            recs2 = store.load()
+            self.assertEqual(recs2[0]["rm2_scores"]["ppo_ptx"], -2.15)
+            self.assertEqual(recs2[0]["reference"]["rm2_score"], -1.95)
 
     def test_reward_distributions_handles_small_and_constant_samples(self) -> None:
         settings = Settings()

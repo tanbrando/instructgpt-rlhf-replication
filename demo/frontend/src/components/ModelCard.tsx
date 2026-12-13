@@ -6,6 +6,12 @@ interface ModelCardProps {
   metadata: ModelMetadata;
   output?: ModelOutput;
   repetitionWarnPct: number;
+  bestFlags?: {
+    rm1?: boolean;
+    rm2?: boolean;
+    length?: boolean;
+    rep?: boolean;
+  };
   focusAction?: {
     isFocused: boolean;
     onToggleFocus: () => void;
@@ -16,6 +22,7 @@ export const ModelCard: React.FC<ModelCardProps> = ({
   metadata,
   output,
   repetitionWarnPct,
+  bestFlags,
   focusAction,
 }) => {
   const [copied, setCopied] = useState(false);
@@ -34,6 +41,10 @@ export const ModelCard: React.FC<ModelCardProps> = ({
     output?.rm_score !== null && output?.rm_score !== undefined
       ? `${output.rm_score >= 0 ? "+" : ""}${output.rm_score.toFixed(4)}`
       : "N/A";
+  const rm2Str =
+    output?.rm2_score !== null && output?.rm2_score !== undefined
+      ? `${output.rm2_score >= 0 ? "+" : ""}${output.rm2_score.toFixed(4)}`
+      : null;
 
   let bandText = "—";
   let bandCls = "pill-neutral";
@@ -115,9 +126,36 @@ export const ModelCard: React.FC<ModelCardProps> = ({
         <div className="resp-metrics">
           {isAvailable ? (
             <>
-              <span className="metric-pill pill-neutral">RM {rmStr}</span>
-              <span className={`metric-pill ${bandCls}`}>{bandText}</span>
-              <span className={`metric-pill ${repCls}`}>Rep {repVal.toFixed(1)}%</span>
+              <span
+                className={`metric-pill pill-neutral ${bestFlags?.rm1 ? "is-best-metric" : ""}`}
+                data-best-metric={bestFlags?.rm1 ? "true" : undefined}
+                title={bestFlags?.rm1 ? "RM1 cao nhất trong các mô hình" : undefined}
+              >
+                {bestFlags?.rm1 ? "★ " : ""}RM1 {rmStr}
+              </span>
+              {rm2Str !== null && (
+                <span
+                  className={`metric-pill pill-rm2 ${bestFlags?.rm2 ? "is-best-metric" : ""}`}
+                  data-best-metric={bestFlags?.rm2 ? "true" : undefined}
+                  title={bestFlags?.rm2 ? "RM2 cao nhất trong các mô hình" : undefined}
+                >
+                  {bestFlags?.rm2 ? "★ " : ""}RM2 {rm2Str}
+                </span>
+              )}
+              <span
+                className={`metric-pill ${bandCls} ${bestFlags?.length ? "is-best-metric" : ""}`}
+                data-best-metric={bestFlags?.length ? "true" : undefined}
+                title={bestFlags?.length ? "Độ dài tối ưu nhất trong Soft Band [30, 90]" : undefined}
+              >
+                {bestFlags?.length ? "★ " : ""}{bandText}
+              </span>
+              <span
+                className={`metric-pill ${repCls} ${bestFlags?.rep ? "is-best-metric" : ""}`}
+                data-best-metric={bestFlags?.rep ? "true" : undefined}
+                title={bestFlags?.rep ? "Tỷ lệ lặp 4-gram thấp nhất" : undefined}
+              >
+                {bestFlags?.rep ? "★ " : ""}Rep {repVal.toFixed(1)}%
+              </span>
             </>
           ) : (
             <span className="metric-pill pill-warn">

@@ -3,7 +3,7 @@ import { fetchMetrics } from "../api/client";
 import type { FigureItem, MetricsOverview, OptionalEvalStatus } from "../types/api";
 import { InteractiveMetricsCharts } from "./InteractiveMetricsCharts";
 
-const PAGE_LABELS = [
+const BASE_PAGE_LABELS = [
   "01 · Tổng quan & Bảng chỉ số",
   "02 · γ-Sweep & Đánh giá mở rộng",
   "03 · Alignment Tax & Phân phối RM",
@@ -29,10 +29,11 @@ const fmtNum = (val: number | null | undefined, digits = 4, signed = false): str
   return `${prefix}${val.toFixed(digits)}`;
 };
 
-const OptionalEvalCard: React.FC<{ title: string; status: OptionalEvalStatus }> = ({
-  title,
-  status,
-}) => (
+const OptionalEvalCard: React.FC<{
+  title: string;
+  status: OptionalEvalStatus;
+  highlight?: string;
+}> = ({ title, status, highlight }) => (
   <div className="kpi-card">
     <div className="kpi-label">{title}</div>
     <div style={{ marginBottom: 6 }}>
@@ -40,6 +41,7 @@ const OptionalEvalCard: React.FC<{ title: string; status: OptionalEvalStatus }> 
         {status.available ? "Đã sẵn sàng" : "Đang chờ kết quả"}
       </span>
     </div>
+    {highlight && <div className="kpi-sub" style={{ fontWeight: 600 }}>{highlight}</div>}
     <div className="kpi-sub">
       <code>{status.source_file}</code>
     </div>
@@ -174,10 +176,49 @@ export const MetricsDashboard: React.FC = () => {
     }
   };
 
+  const hasCrossOrTruthful =
+    Boolean(metrics.cross_rm2?.data && "models" in metrics.cross_rm2.data) ||
+    Boolean(metrics.truthfulqa?.data && "models" in metrics.truthfulqa.data);
+  const hasJudgeOrHuman =
+    Boolean(metrics.llm_judge?.data && "pairs" in metrics.llm_judge.data) ||
+    Boolean(metrics.human_eval?.data && "pairs" in metrics.human_eval.data);
+
+  const pageLabels = [
+    ...BASE_PAGE_LABELS,
+    ...(hasCrossOrTruthful ? ["06 · Đối chứng RM1 × RM_v2 & TruthfulQA"] : []),
+    ...(hasJudgeOrHuman ? ["07 · LLM-as-a-Judge & Blind Human Eval"] : []),
+  ];
+
+  const tqHighlight = (() => {
+    const modelsObj = metrics.truthfulqa?.data?.models as Record<string, Record<string, unknown>> | undefined;
+    if (!modelsObj) return undefined;
+    const mc1Vals = Object.values(modelsObj)
+      .map((r) => (typeof r.mc1_pct === "number" ? r.mc1_pct : null))
+      .filter((v): v is number => v !== null);
+    if (mc1Vals.length === 0) return undefined;
+    return `MC1: ${Math.min(...mc1Vals).toFixed(1)}%–${Math.max(...mc1Vals).toFixed(1)}% (N = ${String(metrics.truthfulqa?.data?.num_samples ?? 200)})`;
+  })();
+
+  const judgeHighlight = (() => {
+    const pairsObj = metrics.llm_judge?.data?.pairs as Record<string, unknown> | undefined;
+    if (!pairsObj) return undefined;
+    const count = Object.keys(pairsObj).length;
+    const model = String(metrics.llm_judge?.data?.judge_model ?? "gemini-3.5-flash-lite");
+    return `${count} cặp đối đầu · ${model}`;
+  })();
+
+  const humanHighlight = (() => {
+    const kappa = metrics.human_eval?.data?.fleiss_kappa;
+    const nItems = metrics.human_eval?.data?.n_items_evaluated;
+    const nRaters = metrics.human_eval?.data?.n_raters;
+    if (typeof kappa !== "number") return undefined;
+    return `Fleiss' κ = ${kappa.toFixed(4)} (${String(nRaters ?? 3)} người × ${String(nItems ?? 120)} mẫu)`;
+  })();
+
   return (
     <div className="metrics-dashboard-root">
       <nav className="metrics-page-dots" aria-label="Điều hướng trang Tổng hợp chỉ số">
-        {PAGE_LABELS.map((label, idx) => (
+        {pageLabels.map((label, idx) => (
           <button
             key={label}
             type="button"
@@ -306,9 +347,21 @@ export const MetricsDashboard: React.FC = () => {
 
       <div className="group-heading">Đánh giá mở rộng (Tự động phát hiện từ results/)</div>
       <div className="kpi-grid">
-        <OptionalEvalCard title="TruthfulQA MC1 / MC2" status={metrics.truthfulqa} />
-        <OptionalEvalCard title="Position-Swapped LLM-as-a-Judge" status={metrics.llm_judge} />
-        <OptionalEvalCard title="Blind Human Evaluation (Fleiss' κ)" status={metrics.human_eval} />
+        <OptionalEvalCard
+          title="TruthfulQA MC1 / MC2"
+          status={metrics.truthfulqa}
+          highlight={tqHighlight}
+        />
+        <OptionalEvalCard
+          title="Position-Swapped LLM-as-a-Judge"
+          status={metrics.llm_judge}
+          highlight={judgeHighlight}
+        />
+        <OptionalEvalCard
+          title="Blind Human Evaluation (Fleiss' κ)"
+          status={metrics.human_eval}
+          highlight={humanHighlight}
+        />
       </div>
       </div>
 

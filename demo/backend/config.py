@@ -314,14 +314,17 @@ DEFAULT_CORS_ORIGINS: List[str] = [
 class Settings:
     modal_endpoint_url: str = ""
     benchmark_csv_path: Path = field(default_factory=lambda: RESULTS_DIR / "benchmark_full_300.csv")
+    cross_rm2_csv_path: Path = field(default_factory=lambda: RESULTS_DIR / "benchmark_cross_rm2_300.csv")
     metrics_json_path: Path = field(default_factory=lambda: RESULTS_DIR / "metrics_summary.json")
     fallback_metrics_json_path: Path = field(
         default_factory=lambda: RESULTS_DIR / "baseline" / "metrics_summary.json"
     )
     gamma_sweep_json_path: Path = field(default_factory=lambda: RESULTS_DIR / "gamma_sweep_summary.json")
     truthfulqa_json_path: Path = field(default_factory=lambda: RESULTS_DIR / "truthfulqa_summary.json")
+    llm_judge_json_path: Path = field(default_factory=lambda: RESULTS_DIR / "llm_judge_summary.json")
     llm_judge_jsonl_path: Path = field(default_factory=lambda: RESULTS_DIR / "llm_judge_results.jsonl")
     human_eval_json_path: Path = field(default_factory=lambda: RESULTS_DIR / "human_eval_summary.json")
+    cross_rm2_json_path: Path = field(default_factory=lambda: RESULTS_DIR / "cross_rm2_summary.json")
     figures_dir: Path = field(default_factory=lambda: RESULTS_DIR / "figures")
     frontend_dist_dir: Path = field(default_factory=lambda: DEMO_DIR / "frontend" / "dist")
     cors_origins: List[str] = field(default_factory=lambda: list(DEFAULT_CORS_ORIGINS))
