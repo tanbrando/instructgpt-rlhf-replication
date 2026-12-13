@@ -37,4 +37,15 @@ describe("CALM / SYSTEM Typography, Scrollbar & Borderless Theme", () => {
     expect(css).not.toMatch(/\bborder(?:-(?:top|right|bottom|left))?:\s*[1-9]\d*(?:\.\d+)?px\s+solid/i);
     expect(css).not.toMatch(/\bborder(?:-(?:top|right|bottom|left))?:\s*[1-9]\d*(?:\.\d+)?px\s+dashed/i);
   });
+
+  it("studio.css uses generous page/3-col padding and small-radius paper cards", () => {
+    const css = fs.readFileSync(
+      path.join(FRONTEND_DIR, "src", "styles", "studio.css"),
+      "utf-8"
+    );
+    expect(css).toContain(".spotlight-paper-card");
+    expect(css).toMatch(/\.studio-shell\s*\{[^}]*padding:\s*24px\s+44px\s+28px/s);
+    expect(css).toMatch(/\.h-section-slide\s*\{[^}]*padding:\s*20px\s+6px\s+26px/s);
+    expect(css).toMatch(/\.resp-card\s*\{[^}]*border-radius:\s*8px/s);
+  });
 });
